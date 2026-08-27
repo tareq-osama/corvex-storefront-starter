@@ -12,19 +12,19 @@ import { useProduct } from "@/lib/hooks/use-products"
 import { useProductLiveSync } from "@/lib/hooks/use-live-sync"
 import { useCartContext } from "@/components/store/cart-context"
 import { useAddToCart } from "@/lib/hooks/use-cart"
-import { getFlavorMeta } from "@/lib/flavor-meta"
+import { getDressMeta } from "@/lib/dress-meta"
 import { getProductMedia } from "@/lib/product-media"
 import { normalizeProductDescriptionHtml } from "@/lib/product-description"
-import { Download, Unlock, Sparkles, ArrowRight, Droplets, ShoppingCart, Zap } from "lucide-react"
+import { Download, Unlock, Sparkles, ArrowLeft, Gem, ShoppingCart, Zap } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { ProductVariant, StoreProductDetailResponse } from "@/lib/types/store"
 import type { DownloadFile, MyDownloadsResponse } from "@/lib/types/account"
 
 const TYPE_LABELS: Record<string, string> = {
-  digital: "Digital",
-  package: "Package",
-  gated_content: "Gated Content",
-  physical: "Physical",
+  digital: "رقمي",
+  package: "باقة",
+  gated_content: "محتوى مقفل",
+  physical: "منتج فعلي",
 }
 
 function formatBytes(bytes: number | null): string {
@@ -64,8 +64,8 @@ export function ProductDetailPageClient({
   const [isClaiming, setIsClaiming] = useState(false)
   const [claimError, setClaimError] = useState<string | null>(null)
 
-  const meta = getFlavorMeta(handle)
   const product = data?.product ?? null
+  const meta = getDressMeta(product)
   const relatedProducts = data?.relatedProducts ?? []
   const productId = product?.id ?? null
   const isDigital = product?.type === "digital" || product?.type === "gated_content"
@@ -139,15 +139,15 @@ export function ProductDetailPageClient({
   if (initialNotFound || error || !product) {
     return (
       <div className="site-container py-24 text-center">
-        <h1 className="font-display font-bold text-graphite text-2xl">Flavor not found</h1>
+        <h1 className="font-display font-bold text-graphite text-2xl">المنتج غير موجود</h1>
         <p className="text-sm text-graphite/50 mt-2">
-          This product doesn&apos;t exist or is no longer available.
+          هذا الفستان غير متاح أو تم إزالته من المجموعة.
         </p>
         <Link
           href="/products"
           className="inline-flex items-center gap-2 mt-8 px-6 py-3 rounded-full bg-deep-teal text-mineral-white text-sm font-semibold hover:bg-crystal-aqua hover:text-graphite transition-colors"
         >
-          Browse the lineup <ArrowRight className="h-4 w-4" />
+          تصفحي المجموعة <ArrowLeft className="h-4 w-4" />
         </Link>
       </div>
     )
@@ -155,7 +155,7 @@ export function ProductDetailPageClient({
 
   const hasVariants = (product.variants?.length ?? 0) > 0
   const optionDefs = product.option_definitions ?? []
-  const isFree = product.is_free || product.price === 0
+  const isFree = product.is_free
 
   const displayPrice = selectedVariant ? selectedVariant.price : product.price
   const displayCompareAt = selectedVariant ? selectedVariant.compare_at_price : product.compare_at_price
@@ -191,7 +191,7 @@ export function ProductDetailPageClient({
         return
       }
       if (!res.ok) {
-        setClaimError(data.error ?? "Failed to claim product")
+        setClaimError(data.error ?? "تعذّر تفعيل المنتج")
         return
       }
       setDownloadAccess({
@@ -200,7 +200,7 @@ export function ProductDetailPageClient({
         files: data.files ?? [],
       })
     } catch {
-      setClaimError("Something went wrong. Please try again.")
+      setClaimError("حدث خطأ ما. حاولي مرة أخرى.")
     } finally {
       setIsClaiming(false)
     }
@@ -225,7 +225,7 @@ export function ProductDetailPageClient({
       })
       router.push("/checkout")
     } catch (err: any) {
-      setAddError(err.message ?? "Could not proceed to checkout")
+      setAddError(err.message ?? "تعذّر إتمام الطلب")
       setIsBuyingNow(false)
     }
   }
@@ -233,21 +233,21 @@ export function ProductDetailPageClient({
   return (
     <div className="relative overflow-x-clip">
       <div className="grain-overlay" />
-      <div className="orb bg-deep-teal/10 w-[460px] h-[460px] -top-40 -left-56" />
+      <div className="orb bg-deep-teal/10 w-[460px] h-[460px] -top-40 -right-56" />
 
       <div className="relative site-container py-8 md:py-16 space-y-12 sm:space-y-20">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-[13px] text-graphite/45 min-w-0">
-          <Link href="/" className="hover:text-graphite transition-colors shrink-0">Home</Link>
+          <Link href="/" className="hover:text-graphite transition-colors shrink-0">الرئيسية</Link>
           <span className="shrink-0">/</span>
-          <Link href="/products" className="hover:text-graphite transition-colors shrink-0">Shop</Link>
+          <Link href="/products" className="hover:text-graphite transition-colors shrink-0">المتجر</Link>
           <span className="shrink-0">/</span>
           <span className="text-graphite/70 truncate">{product.name}</span>
         </nav>
 
         {/* Product */}
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-16">
-          {/* Left: Gallery */}
+          {/* Gallery */}
           <ImageGallery
             images={galleryImages}
             thumbnail={product.thumbnail_url}
@@ -257,19 +257,19 @@ export function ProductDetailPageClient({
             iconClassName={meta.accent}
           />
 
-          {/* Right: Info */}
+          {/* Info */}
           <div className="space-y-7">
-            {/* Benefit pill */}
+            {/* Color pill */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-graphite/[0.03] border border-graphite/[0.06]">
-              <Droplets className={cn("h-3.5 w-3.5", meta.accent)} />
+              <Gem className={cn("h-3.5 w-3.5", meta.accent)} />
               <span className={cn("text-[11px] font-semibold uppercase tracking-wider", meta.accent)}>
-                {meta.benefit}
+                {meta.label}
               </span>
             </div>
 
             {/* Title */}
             <div>
-              <h1 className="font-display font-bold text-graphite text-3xl md:text-5xl tracking-[-0.03em] leading-[1.05]">
+              <h1 className="font-display font-bold text-graphite text-3xl md:text-5xl tracking-[-0.02em] leading-[1.3]">
                 {product.name}
               </h1>
               {product.subtitle && (
@@ -294,7 +294,7 @@ export function ProductDetailPageClient({
               </span>
               {product.requires_shipping && (
                 <span className="text-[11px] font-medium px-3 py-1.5 rounded-full bg-graphite/[0.03] border border-graphite/[0.06] text-graphite/60">
-                  Shipping required
+                  يتطلب شحن
                 </span>
               )}
             </div>
@@ -315,11 +315,11 @@ export function ProductDetailPageClient({
                 <div className="flex items-center gap-2">
                   <Unlock className="h-4 w-4 text-mint shrink-0" />
                   <p className="text-sm font-semibold text-graphite">
-                    You own this product
+                    أنتِ تملكين هذا المنتج
                   </p>
                 </div>
                 {downloadFiles.length === 0 ? (
-                  <p className="text-xs text-graphite/50">No downloadable files attached yet.</p>
+                  <p className="text-xs text-graphite/50">لا توجد ملفات متاحة للتحميل بعد.</p>
                 ) : (
                   <div className="space-y-1.5">
                     {downloadFiles.map((file, i) => (
@@ -337,7 +337,7 @@ export function ProductDetailPageClient({
                           )}
                         </div>
                         <span className="text-[10px] text-mint font-semibold shrink-0 group-hover:underline">
-                          Download
+                          تحميل
                         </span>
                       </a>
                     ))}
@@ -363,12 +363,12 @@ export function ProductDetailPageClient({
                     {isClaiming ? (
                       <>
                         <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                        Claiming…
+                        جارٍ التفعيل…
                       </>
                     ) : (
                       <>
                         <Sparkles className="h-4 w-4" />
-                        Get for Free
+                        احصلي عليه مجانًا
                       </>
                     )}
                   </button>
@@ -388,18 +388,18 @@ export function ProductDetailPageClient({
                       {isBuyingNow ? (
                         <>
                           <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                          Redirecting…
+                          جارٍ التحويل…
                         </>
                       ) : isOutOfStock ? (
-                        "Out of stock"
+                        "غير متوفر حاليًا"
                       ) : needsVariantSelection ? (
-                        "Select options first"
+                        "يرجى اختيار الخيارات"
                       ) : (
                         <>
                           <Zap className="h-4 w-4" />
-                          Buy Now
+                          اشتري الآن
                           <span className="opacity-70">
-                            — {new Intl.NumberFormat("en-US", { style: "currency", currency: displayCurrency }).format(displayPrice)}
+                            — {new Intl.NumberFormat("ar", { style: "currency", currency: displayCurrency, maximumFractionDigits: 0 }).format(displayPrice)}
                           </span>
                         </>
                       )}
@@ -419,12 +419,12 @@ export function ProductDetailPageClient({
                         {isAdding ? (
                           <>
                             <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                            Adding…
+                            جارٍ الإضافة…
                           </>
                         ) : (
                           <>
                             <ShoppingCart className="h-4 w-4" />
-                            Add to Cart
+                            أضيفي إلى السلة
                           </>
                         )}
                       </button>
@@ -433,13 +433,13 @@ export function ProductDetailPageClient({
                 )}
 
                 {(addError || claimError) && (
-                  <p className="text-xs text-berry text-center">{addError ?? claimError}</p>
+                  <p className="text-xs text-destructive text-center">{addError ?? claimError}</p>
                 )}
 
                 <p className="text-[11px] text-center text-graphite/40">
                   {isFree && isDigital
-                    ? "Free to download — no credit card required"
-                    : "Secure checkout · Always cold-clear"}
+                    ? "مجاني بالكامل — بدون الحاجة لبطاقة ائتمان"
+                    : "دفع آمن · تجربة تسوق موثوقة"}
                 </p>
               </div>
             )}
@@ -448,7 +448,7 @@ export function ProductDetailPageClient({
             {descriptionHtml && (
               <div className="pt-6 border-t border-graphite/[0.06]">
                 <h2 className="text-[11px] font-semibold uppercase tracking-wider text-graphite/50 mb-3">
-                  About this flavor
+                  تفاصيل الفستان
                 </h2>
                 <div
                   className="prose prose-sm max-w-none text-graphite/60 leading-relaxed prose-img:my-5 prose-img:w-full prose-img:rounded-2xl prose-img:border prose-img:border-graphite/[0.06] prose-img:bg-white prose-img:object-cover"
@@ -465,7 +465,7 @@ export function ProductDetailPageClient({
                     key={tag}
                     className="text-[10px] font-medium uppercase tracking-wide px-2.5 py-1 rounded-full bg-graphite/[0.03] border border-graphite/[0.06] text-graphite/45"
                   >
-                    {tag.replace(/-/g, " ")}
+                    {tag}
                   </span>
                 ))}
               </div>
@@ -476,9 +476,9 @@ export function ProductDetailPageClient({
         {/* Related Products */}
         {relatedProducts && relatedProducts.length > 0 && (
           <section>
-            <div className="section-label mb-6">More flavors</div>
-            <h2 className="font-display font-bold text-graphite text-3xl md:text-4xl tracking-[-0.03em] mb-10">
-              You might also like
+            <div className="section-label mb-6">قد يعجبك أيضًا</div>
+            <h2 className="font-display font-bold text-graphite text-3xl md:text-4xl tracking-[-0.02em] mb-10">
+              فساتين أخرى من المجموعة
             </h2>
             <ProductGrid products={relatedProducts.slice(0, 3)} columns={3} />
           </section>

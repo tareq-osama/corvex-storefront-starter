@@ -10,10 +10,10 @@ import { useCategory } from "@/lib/hooks/use-categories"
 import type { ProductSortOption } from "@/lib/types/store"
 
 const SORT_OPTIONS: { value: ProductSortOption; label: string }[] = [
-  { value: "newest", label: "Newest" },
-  { value: "price_asc", label: "Price: Low to High" },
-  { value: "price_desc", label: "Price: High to Low" },
-  { value: "name_asc", label: "Name: A-Z" },
+  { value: "newest", label: "الأحدث" },
+  { value: "price_asc", label: "السعر: من الأقل للأعلى" },
+  { value: "price_desc", label: "السعر: من الأعلى للأقل" },
+  { value: "name_asc", label: "الاسم: أ – ي" },
 ]
 
 const SELECT_CLASS =
@@ -48,9 +48,9 @@ function CategoryPageContent({ slug }: { slug: string }) {
   if (error || (!isLoading && !data?.category)) {
     return (
       <div className="site-container py-20 text-center">
-        <h1 className="text-xl font-semibold">Category not found</h1>
+        <h1 className="text-xl font-semibold">الفئة غير موجودة</h1>
         <Link href="/products">
-          <Button variant="outline" className="mt-6">Browse Products</Button>
+          <Button variant="outline" className="mt-6">تصفحي المنتجات</Button>
         </Link>
       </div>
     )
@@ -66,11 +66,11 @@ function CategoryPageContent({ slug }: { slug: string }) {
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
         <Link href="/" className="hover:text-foreground transition-colors">
-          Home
+          الرئيسية
         </Link>
         <span>/</span>
         <Link href="/products" className="hover:text-foreground transition-colors">
-          Products
+          المتجر
         </Link>
         <span>/</span>
         {isLoading ? (
@@ -94,7 +94,7 @@ function CategoryPageContent({ slug }: { slug: string }) {
               <p className="text-sm text-muted-foreground mt-1">{category.description}</p>
             )}
             <p className="text-sm text-muted-foreground mt-1">
-              {total} product{total !== 1 ? "s" : ""}
+              {total === 1 ? "منتج واحد" : `${total} منتج`}
             </p>
           </>
         )}
@@ -137,10 +137,10 @@ function CategoryPageContent({ slug }: { slug: string }) {
               router.push(`/categories/${slug}?${params.toString()}`)
             }}
           >
-            Previous
+            السابق
           </Button>
           <span className="text-sm text-muted-foreground px-3">
-            Page {currentPage} of {totalPages}
+            صفحة {currentPage} من {totalPages}
           </span>
           <Button
             variant="outline" size="sm"
@@ -151,7 +151,7 @@ function CategoryPageContent({ slug }: { slug: string }) {
               router.push(`/categories/${slug}?${params.toString()}`)
             }}
           >
-            Next
+            التالي
           </Button>
         </div>
       )}

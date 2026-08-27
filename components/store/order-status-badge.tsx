@@ -17,14 +17,32 @@ const PAYMENT_STYLES: Record<string, string> = {
   refunded: "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400",
 }
 
+const STATUS_LABELS: Record<string, string> = {
+  pending: "قيد الانتظار",
+  confirmed: "تم التأكيد",
+  processing: "قيد التجهيز",
+  shipped: "تم الشحن",
+  delivered: "تم التوصيل",
+  cancelled: "ملغي",
+  refunded: "تم الاسترداد",
+}
+
+const PAYMENT_LABELS: Record<string, string> = {
+  pending: "قيد الانتظار",
+  paid: "مدفوع",
+  failed: "فشل الدفع",
+  refunded: "تم الاسترداد",
+}
+
 export function OrderStatusBadge({ status, type = "order" }: { status: string; type?: "order" | "payment" }) {
   const styles = type === "payment" ? PAYMENT_STYLES : STATUS_STYLES
+  const labels = type === "payment" ? PAYMENT_LABELS : STATUS_LABELS
   return (
     <span className={cn(
-      "inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide",
+      "inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold",
       styles[status] ?? "bg-muted text-muted-foreground"
     )}>
-      {status}
+      {labels[status] ?? status}
     </span>
   )
 }

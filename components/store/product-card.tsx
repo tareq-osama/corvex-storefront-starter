@@ -2,9 +2,9 @@
 
 import { useRef, useState, useCallback } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Droplet } from "lucide-react";
+import { Gem } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { getFlavorMeta } from "@/lib/flavor-meta";
+import { getColorSwatches, getDressMeta } from "@/lib/dress-meta";
 import { toProxiedImageSrc } from "@/lib/image";
 import { getProductMedia } from "@/lib/product-media";
 import type { StoreProduct } from "@/lib/types/store";
@@ -14,10 +14,23 @@ interface ProductCardProps {
   className?: string;
 }
 
+function formatPrice(price: number, currency: string): string {
+  try {
+    return new Intl.NumberFormat("ar", { style: "currency", currency, maximumFractionDigits: 0 }).format(price);
+  } catch {
+    return `${price} ${currency}`;
+  }
+}
+
 export function ProductCard({ product, className }: ProductCardProps) {
-  const meta = getFlavorMeta(product.handle);
+  const meta = getDressMeta(product);
+  const swatches = getColorSwatches(product);
   const media = getProductMedia(product);
   const imageSources = media.map((item) => toProxiedImageSrc(item.url) ?? item.url);
+  const hasDiscount = product.compare_at_price != null && product.compare_at_price > product.price;
+  const discountPct = hasDiscount
+    ? Math.round((1 - product.price / product.compare_at_price!) * 100)
+    : null;
 
   const [isHovering, setIsHovering] = useState(false);
   // float position in image-index space: 0 = first image, 1 = second, etc.
@@ -84,44 +97,33 @@ export function ProductCard({ product, className }: ProductCardProps) {
       onMouseLeave={resetHover}
       onFocus={() => setIsHovering(true)}
       onBlur={resetHover}
-      className={cn(
-        "group relative aspect-[4/5] flex flex-col overflow-hidden transition-all duration-500",
-        className,
-      )}
+      className={cn("group relative flex flex-col", className)}
     >
-      <div className="relative flex items-center justify-between">
-        <span
-          className={cn(
-            "text-[11px] font-semibold uppercase tracking-wider",
-            meta.accent,
-          )}
-        >
-          {meta.benefit}
-        </span>
-        <div className="w-9 h-9 bg-graphite/[0.03] flex items-center justify-center translate-x-1 -translate-y-1 opacity-0 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-          <ArrowUpRight className="h-4 w-4 text-graphite" />
-        </div>
-      </div>
-
       <div
         className={cn(
-          "relative flex-1 my-4 flex items-center justify-center overflow-hidden",
+          "relative aspect-[4/5] overflow-hidden bg-graphite/[0.03]",
           imageSources.length === 0 && meta.tint,
         )}
       >
+        {hasDiscount && (
+          <span className="absolute top-3 start-3 z-10 rounded-full bg-graphite px-2.5 py-1 text-[10px] font-semibold text-mineral-white">
+            خصم {discountPct}٪
+          </span>
+        )}
+
         {imageSources.length > 0 ? (
           <>
             {/* Strip: no CSS transition — RAF lerp handles smoothness */}
             <div
               className="flex h-full w-full"
-              style={{ transform: `translateX(-${position * 100}%)` }}
+              style={{ transform: `translateX(${position * 100}%)` }}
             >
               {imageSources.map((src, index) => (
                 <img
                   key={`${src}-${index}`}
                   src={src}
-                  alt={index === 0 ? product.name : `${product.name} – alternate view`}
-                  className="h-full w-full shrink-0 object-cover object-center"
+                  alt={index === 0 ? product.name : `${product.name} – زاوية أخرى`}
+                  className="h-full w-full shrink-0 object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                   loading={index === 0 ? "eager" : "lazy"}
                   decoding="async"
                 />
@@ -146,28 +148,47 @@ export function ProductCard({ product, className }: ProductCardProps) {
             )}
           </>
         ) : (
-          <Droplet
-            className={cn(
-              "h-14 w-14 transition-transform duration-500 group-hover:scale-110",
-              meta.accent,
-            )}
-            strokeWidth={1.25}
-            fill="currentColor"
-            fillOpacity={0.12}
-          />
+          <div className="flex h-full items-center justify-center">
+            <Gem
+              className={cn("h-14 w-14", meta.accent)}
+              strokeWidth={1.25}
+              fill="currentColor"
+              fillOpacity={0.12}
+            />
+          </div>
         )}
       </div>
 
-      <div className="relative">
-        <h3 className="font-display font-semibold text-graphite text-[15px] sm:text-xl tracking-tight leading-tight">
+      <div className="pt-4">
+        <p className="text-[11px] font-medium uppercase tracking-wide text-graphite/45">
+          بالرين
+        </p>
+        <h3 className="font-display font-semibold text-graphite text-[15px] sm:text-lg leading-snug mt-1">
           {product.name}
         </h3>
-        <div className="flex items-center justify-between mt-1.5 gap-2">
-          <p className="text-graphite/45 text-[11px] sm:text-[13px] truncate min-w-0">{product.subtitle}</p>
-          <span className="text-graphite/70 text-sm font-semibold shrink-0">
-            ${product.price.toFixed(2)}
+        <div className="flex items-center gap-2 mt-1.5">
+          <span className="text-graphite text-sm font-semibold">
+            {formatPrice(product.price, product.currency)}
           </span>
+          {hasDiscount && (
+            <span className="text-graphite/35 text-xs line-through">
+              {formatPrice(product.compare_at_price!, product.currency)}
+            </span>
+          )}
         </div>
+
+        {swatches.length > 0 && (
+          <div className="flex items-center gap-1.5 mt-2.5">
+            {swatches.map((s) => (
+              <span
+                key={s.key}
+                title={s.label}
+                className="h-3.5 w-3.5 rounded-full border border-graphite/15"
+                style={{ backgroundColor: s.swatch }}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </Link>
   );

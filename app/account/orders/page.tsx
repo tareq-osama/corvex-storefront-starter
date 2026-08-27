@@ -26,13 +26,13 @@ export default function OrdersPage() {
 
   return (
     <div>
-      <h1 className="text-xl font-semibold mb-6">Orders</h1>
+      <h1 className="text-xl font-semibold mb-6">الطلبات</h1>
 
       {orders.length === 0 ? (
         <div className="text-center py-16 text-sm text-muted-foreground border border-dashed border-border rounded-xl space-y-3">
-          <p>You haven&apos;t placed any orders yet.</p>
+          <p>لم تقومي بأي طلب بعد.</p>
           <Button variant="outline" size="sm" asChild>
-            <Link href="/products">Browse products</Link>
+            <Link href="/products">تصفحي المنتجات</Link>
           </Button>
         </div>
       ) : (
@@ -40,10 +40,10 @@ export default function OrdersPage() {
           <div className="divide-y divide-border border border-border rounded-xl overflow-hidden">
             {/* Header */}
             <div className="grid grid-cols-[1fr_auto_auto] sm:grid-cols-[1fr_auto_auto_auto] gap-3 sm:gap-4 px-4 py-2.5 bg-muted/40 text-xs font-medium text-muted-foreground uppercase tracking-wide">
-              <span>Order</span>
-              <span className="text-right">Total</span>
-              <span className="hidden sm:block text-right">Payment</span>
-              <span className="text-right">Status</span>
+              <span>الطلب</span>
+              <span className="text-right">الإجمالي</span>
+              <span className="hidden sm:block text-right">الدفع</span>
+              <span className="text-right">الحالة</span>
             </div>
 
             {orders.map((order) => (
@@ -55,7 +55,7 @@ export default function OrdersPage() {
                 <div>
                   <p className="text-sm font-medium">#{order.order_number}</p>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    {new Date(order.created_at).toLocaleDateString(undefined, {
+                    {new Date(order.created_at).toLocaleDateString("ar", {
                       year: "numeric",
                       month: "short",
                       day: "numeric",
@@ -91,10 +91,10 @@ export default function OrdersPage() {
                 onClick={() => setPage((p) => p - 1)}
                 disabled={page === 1}
               >
-                Previous
+                السابق
               </Button>
               <span className="text-sm text-muted-foreground">
-                Page {page} of {totalPages}
+                صفحة {page} من {totalPages}
               </span>
               <Button
                 variant="outline"
@@ -102,7 +102,7 @@ export default function OrdersPage() {
                 onClick={() => setPage((p) => p + 1)}
                 disabled={page >= totalPages}
               >
-                Next
+                التالي
               </Button>
             </div>
           )}

@@ -1,14 +1,15 @@
-# creestal Website
+# LEVELSEVIN Website
 
-The customer-facing website and headless commerce storefront for **creestal**,
-a sugar-free premium vitamin water brand.
+The customer-facing website and headless commerce storefront for
+**LEVELSEVIN**, a boutique specializing in فساتين السهرة (evening dresses) —
+the flagship Balrin (بالرين) collection.
 
 The application combines a brand landing page with product discovery, cart,
 member account, and checkout flows backed by the Corvex commerce API.
 
 ## Implemented Features
 
-- Brand landing page with hero, flavor lineup, brand pillars, story, FAQ, and newsletter sections
+- Arabic (RTL) brand landing page with hero, featured collection, brand pillars, story, FAQ, and newsletter sections
 - Product listing, product details, search, categories, and CMS collections
 - Anonymous and authenticated carts with quantity updates and discount codes
 - Member registration, login, logout, profile, shipping addresses, orders, and purchases
@@ -69,7 +70,6 @@ lib/
 |-- types/                # Account, CMS, and store types
 `-- image.ts              # Corvex/R2 image URL resolver
 public/                   # Runtime images and logos
-brand-assets/             # Source brand assets
 tests/integration/        # Live BFF integration tests
 ```
 
@@ -171,15 +171,12 @@ pnpm test
 
 ## Product Line
 
-| Variant | Flavor | Vitamins | Direction |
-|---|---|---|---|
-| Aqua | Refresh + Revive | B3, B6, B12, C, E | Daily refresh |
-| Yellow | Lemon + Yuzu | C, B6, B12 | Immunity + energy |
-| Berry | Mixed Berries | B3, B5, B12 | Focus + vitality |
-| Orange | Mango + Passionfruit | A, C, E | Glow + defense |
-| Green | Lime + Mint | B3, C, E | Hydrate + refresh |
-| Blue | Blueberry + Acai | D, B6, B12, E | Recovery + balance |
+The **Balrin** (بالرين) collection — 20 evening dresses across four color
+families (gold / ذهبي, silver / فضي, black / اسود, white / ابيض) and two
+lengths (long / طويل, short / قصير). Categories are derived from product tags
+(see `lib/corvex/categories.ts`) rather than a Corvex-managed category table —
+the public Corvex store API only exposes categories as read-only, and no MCP
+tool or write endpoint currently exists to create them.
 
-Functional product claims should remain soft, lifestyle-oriented, and compliant.
-Final claims, labels, ingredients, nutrition facts, and country-specific
-requirements must be reviewed before public sale.
+Prices are currently placeholder (0 TRY) and must be set to real values before
+public sale.

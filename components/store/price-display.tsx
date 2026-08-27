@@ -19,7 +19,7 @@ export function PriceDisplay({
   size = "md",
   className,
 }: PriceDisplayProps) {
-  const formatter = new Intl.NumberFormat("en-US", {
+  const formatter = new Intl.NumberFormat("ar", {
     style: "currency",
     currency: currency.toUpperCase(),
     minimumFractionDigits: price % 1 === 0 ? 0 : 2,
@@ -31,10 +31,10 @@ export function PriceDisplay({
     lg: "text-2xl",
   }
 
-  if (isFree || price === 0) {
+  if (isFree) {
     return (
       <span className={cn(sizeClasses[size], "font-semibold text-green-600 dark:text-green-400", className)}>
-        Free
+        مجاني
       </span>
     )
   }

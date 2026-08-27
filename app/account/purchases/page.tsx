@@ -41,18 +41,18 @@ function PurchaseRow({ purchase }: { purchase: Purchase }) {
         {/* Info */}
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium truncate">
-            {purchase.product?.name ?? `Product #${purchase.product_id}`}
+            {purchase.product?.name ?? `المنتج رقم ${purchase.product_id}`}
           </p>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Purchased{" "}
-            {new Date(purchase.purchased_at).toLocaleDateString(undefined, {
+            تم الشراء في{" "}
+            {new Date(purchase.purchased_at).toLocaleDateString("ar", {
               year: "numeric",
               month: "short",
               day: "numeric",
             })}
             {purchase.files.length > 0 && (
-              <span className="ml-2 text-green-600 dark:text-green-400">
-                · {purchase.files.length} file{purchase.files.length !== 1 ? "s" : ""}
+              <span className="mr-2 text-green-600 dark:text-green-400">
+                · {purchase.files.length} {purchase.files.length !== 1 ? "ملفات" : "ملف"}
               </span>
             )}
           </p>
@@ -62,7 +62,7 @@ function PurchaseRow({ purchase }: { purchase: Purchase }) {
         <div className="shrink-0 flex items-center gap-2">
           {purchase.product?.handle && (
             <Button variant="ghost" size="sm" className="h-8 hidden sm:flex" asChild>
-              <Link href={`/products/${purchase.product.handle}`}>View</Link>
+              <Link href={`/products/${purchase.product.handle}`}>عرض</Link>
             </Button>
           )}
 
@@ -70,7 +70,7 @@ function PurchaseRow({ purchase }: { purchase: Purchase }) {
             <Button size="sm" className="h-8 gap-1.5" asChild>
               <a href={purchase.files[0].download_url} download={purchase.files[0].name}>
                 <Download className="h-3.5 w-3.5" />
-                Download
+                تحميل
               </a>
             </Button>
           ) : hasFiles ? (
@@ -81,15 +81,15 @@ function PurchaseRow({ purchase }: { purchase: Purchase }) {
               onClick={() => setExpanded((v) => !v)}
             >
               <Download className="h-3.5 w-3.5" />
-              {purchase.files.length} files
+              {purchase.files.length} ملفات
               {expanded ? (
-                <ChevronUp className="h-3 w-3 ml-0.5" />
+                <ChevronUp className="h-3 w-3 mr-0.5" />
               ) : (
-                <ChevronDown className="h-3 w-3 ml-0.5" />
+                <ChevronDown className="h-3 w-3 mr-0.5" />
               )}
             </Button>
           ) : (
-            <span className="text-xs text-muted-foreground">No files</span>
+            <span className="text-xs text-muted-foreground">لا توجد ملفات</span>
           )}
         </div>
       </div>
@@ -113,7 +113,7 @@ function PurchaseRow({ purchase }: { purchase: Purchase }) {
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
                 <Download className="h-3.5 w-3.5 text-primary" />
-                <span className="text-xs text-primary font-medium group-hover:underline">Download</span>
+                <span className="text-xs text-primary font-medium group-hover:underline">تحميل</span>
               </div>
             </a>
           ))}
@@ -145,14 +145,14 @@ export default function PurchasesPage() {
 
   return (
     <div>
-      <h1 className="text-xl font-semibold mb-6">Purchases & Downloads</h1>
+      <h1 className="text-xl font-semibold mb-6">المشتريات والتحميلات</h1>
 
       {purchases.length === 0 ? (
         <div className="text-center py-16 text-sm text-muted-foreground border border-dashed border-border rounded-xl space-y-3">
           <Download className="h-10 w-10 mx-auto text-muted-foreground/20" />
-          <p>No digital purchases yet.</p>
+          <p>لا توجد مشتريات رقمية بعد.</p>
           <Button variant="outline" size="sm" asChild>
-            <Link href="/products">Browse products</Link>
+            <Link href="/products">تصفحي المنتجات</Link>
           </Button>
         </div>
       ) : (

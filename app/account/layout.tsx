@@ -14,10 +14,10 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: "Profile", href: "/account", icon: User },
-  { label: "Addresses", href: "/account/addresses", icon: MapPin },
-  { label: "Orders", href: "/account/orders", icon: ShoppingBag },
-  { label: "Purchases", href: "/account/purchases", icon: Download },
+  { label: "الملف الشخصي", href: "/account", icon: User },
+  { label: "العناوين", href: "/account/addresses", icon: MapPin },
+  { label: "الطلبات", href: "/account/orders", icon: ShoppingBag },
+  { label: "المشتريات", href: "/account/purchases", icon: Download },
 ]
 
 export default function AccountLayout({ children }: { children: React.ReactNode }) {
@@ -60,10 +60,10 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
         <Link href="/" className="hover:text-foreground transition-colors">
-          Home
+          الرئيسية
         </Link>
         <span>/</span>
-        <span className="text-foreground">Account</span>
+        <span className="text-foreground">حسابي</span>
       </nav>
 
       <div className="flex flex-col sm:flex-row sm:gap-8">
@@ -106,7 +106,7 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
               className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors w-full text-left text-muted-foreground hover:text-destructive hover:bg-muted mt-2"
             >
               <LogOut className="h-4 w-4 shrink-0" />
-              Sign out
+              تسجيل الخروج
             </button>
           </nav>
         </aside>
@@ -140,7 +140,7 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
                 className="flex items-center gap-1.5 px-3 py-2 rounded-md text-xs whitespace-nowrap transition-colors shrink-0 text-muted-foreground hover:text-destructive hover:bg-muted"
               >
                 <LogOut className="h-3.5 w-3.5" />
-                Sign out
+                تسجيل الخروج
               </button>
             </div>
           </div>

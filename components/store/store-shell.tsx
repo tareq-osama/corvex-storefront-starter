@@ -8,6 +8,7 @@ import { StoreFooter } from "./store-footer"
 import { CartProvider } from "./cart-context"
 import { CartDrawer } from "./cart-drawer"
 import { SmoothScrollProvider } from "./smooth-scroll-provider"
+import { WhatsappButton } from "./whatsapp-button"
 import { Toaster } from "@/components/ui/toaster"
 
 const QUERY_OPTIONS = {
@@ -51,6 +52,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
             <StoreFooter />
           </div>
           <CartDrawer />
+          <WhatsappButton />
           <Toaster />
         </CartProvider>
       </SmoothScrollProvider>

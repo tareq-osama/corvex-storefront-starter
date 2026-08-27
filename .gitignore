@@ -13,6 +13,11 @@
 # testing
 /coverage
 
+#references
+/references
+/output  
+
+
 # next.js
 /.next/
 /out/

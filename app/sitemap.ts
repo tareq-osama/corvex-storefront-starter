@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next"
 import { corvexFetch, storePath } from "@/lib/corvex/client"
 import type { StoreProductListResponse } from "@/lib/types/store"
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://creestal.com"
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://levelsevin.com"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()

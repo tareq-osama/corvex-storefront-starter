@@ -6,74 +6,30 @@ import { cn } from "@/lib/utils"
 import { gsap, ScrollTrigger } from "@/lib/gsap"
 import type { ReactNode } from "react"
 
-const CITE = "text-deep-teal underline decoration-1 underline-offset-2 decoration-deep-teal/40 hover:decoration-deep-teal transition-colors"
-
 const FAQS: { q: string; a: ReactNode }[] = [
   {
-    q: "What's actually in creestal®?",
-    a: <>
-      The good stuff — and nothing else. Each can is built from filtered water,
-      real{" "}
-      <a href="https://ods.od.nih.gov/factsheets/list-all/" target="_blank" rel="noopener noreferrer" className={CITE}>
-        vitamins
-      </a>{" "}
-      (B3, B6, B12, Vitamin C, and more depending on flavor),{" "}
-      <a href="https://www.healthline.com/nutrition/electrolytes" target="_blank" rel="noopener noreferrer" className={CITE}>
-        electrolytes for deep hydration
-      </a>
-      , and natural flavors that actually taste bold and refreshing. Zero sugar,
-      zero artificial dyes, zero fillers. Just clean, functional hydration that
-      tastes incredible.
-    </>,
+    q: "ما هي مجموعة بالرين؟",
+    a: "بالرين هو خط فساتين السهرة الرئيسي لدى LEVELSEVIN — تصاميم طويلة وقصيرة بلمسات ذهبية وفضية وسوداء، كل قطعة مصممة بعناية لتناسب الحفلات والمناسبات الخاصة.",
   },
   {
-    q: "Is every flavor zero sugar and zero calories?",
-    a: <>
-      Yes, every single one. Zero sugar, zero calories — and zero artificial
-      sweeteners too. The bold flavor comes entirely from natural sources, which
-      is why creestal® tastes like a real drink and not a diet substitute.{" "}
-      The{" "}
-      <a href="https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/sugar/added-sugars" target="_blank" rel="noopener noreferrer" className={CITE}>
-        American Heart Association
-      </a>{" "}
-      recommends limiting added sugars to stay at your best — creestal® makes
-      that effortless with zero grams in every can.
-    </>,
+    q: "هل تتوفر الفساتين بمقاسات مختلفة؟",
+    a: "نعمل حاليًا على توفير جدول مقاسات مفصل لكل فستان. إذا كان لديك استفسار عن مقاس محدد قبل الطلب، يسعدنا مساعدتك.",
   },
   {
-    q: "How should I drink creestal®?",
-    a: <>
-      Cold, every time. creestal® is engineered to taste best straight from the
-      fridge — crisp, light, and intensely refreshing. Think of it as your
-      go-to for morning{" "}
-      <a href="https://www.cdc.gov/nutrition/data-statistics/plain-water-the-healthier-choice.html" target="_blank" rel="noopener noreferrer" className={CITE}>
-        hydration
-      </a>
-      , post-workout recovery, or that 3pm pick-me-up when coffee feels like
-      too much.
-    </>,
+    q: "ما الفرق بين القصّات الطويلة والقصيرة؟",
+    a: "الفساتين الطويلة تمنحك إطلالة رسمية تليق بالحفلات الكبرى وحفلات الزفاف، بينما الفساتين القصيرة تمنحك حضورًا عصريًا وخفيفًا يناسب السهرات الأقل رسمية.",
   },
   {
-    q: "Which flavor should I start with?",
-    a: <>
-      Start with what your body needs most: Citrus Boost for an{" "}
-      <a href="https://www.health.harvard.edu/mind-and-mood/what-are-the-benefits-of-vitamin-c" target="_blank" rel="noopener noreferrer" className={CITE}>
-        immunity kick
-      </a>
-      , Berry Charge for mental focus and clarity, Tropical Glow for skin
-      health and radiance, Lime Refresh for deep hydration, Blue Restore for
-      post-workout recovery, or Original Aqua for the purest, most refreshing
-      place to start. Any one of them will change what you think a healthy
-      drink should taste like.
-    </>,
+    q: "كيف أختار اللون المناسب لمناسبتي؟",
+    a: "الذهبي يمنحك حضورًا لافتًا ومهيبًا، الفضي يمنح أناقة كلاسيكية هادئة، والأسود خيار خالد يناسب كل المناسبات تقريبًا. يمكنك أيضًا الجمع بين أكثر من لون في نفس الفستان لإطلالة مميزة.",
   },
   {
-    q: "Do you ship nationwide?",
-    a: "Yes — every order ships nationwide. You'll see exact delivery estimates at checkout once you enter your address.",
+    q: "هل يشمل الطلب التوصيل؟",
+    a: "نعم — يتوفر التوصيل لمعظم المناطق، وستظهر لك تفاصيل الشحن والمدة المتوقعة عند إتمام الطلب.",
   },
   {
-    q: "Can I buy creestal® as a multi-flavor pack?",
-    a: "Yes! Our value packs let you bundle your favorites at up to 51% off versus buying singles. Try the Starter Variety Pack to experience all six flavors, or stock up on the one you can't live without. Either way, your fridge will thank you.",
+    q: "هل يمكنني إرجاع أو استبدال الفستان؟",
+    a: "نعمل على وضع سياسة استبدال وإرجاع واضحة قريبًا. لأي استفسار بخصوص طلب معين، يسعدنا التواصل معك مباشرة.",
   },
 ]
 
@@ -103,12 +59,12 @@ export function FaqSection() {
     <section ref={sectionRef} id="faq" className="relative scroll-mt-24 py-20 md:py-28">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10 sm:mb-14">
-          <h2 className="font-display font-bold text-graphite text-3xl sm:text-4xl md:text-5xl tracking-[-0.03em] leading-[1.05]">
+          <h2 className="font-display font-bold text-graphite text-3xl sm:text-4xl md:text-5xl tracking-[-0.02em] leading-[1.3]">
             <span className="block overflow-hidden pb-1">
-              <span className="faq-line block">Frequently asked</span>
+              <span className="faq-line block">الأسئلة</span>
             </span>
             <span className="block overflow-hidden pb-1">
-              <span className="faq-line block text-graphite/35">questions.</span>
+              <span className="faq-line block text-graphite">الشائعة.</span>
             </span>
           </h2>
         </div>
@@ -128,7 +84,7 @@ export function FaqSection() {
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : i)}
-                  className="w-full flex items-center justify-between gap-4 text-left py-5"
+                  className="w-full flex items-center justify-between gap-4 text-right py-5"
                 >
                   <span className="font-display font-semibold text-graphite text-[15px] md:text-base tracking-tight">
                     {item.q}

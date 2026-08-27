@@ -1,16 +1,19 @@
 import { NextResponse } from 'next/server'
-import { corvexFetch, storePath, CorvexApiError } from '@/lib/corvex/client'
+import { CorvexApiError } from '@/lib/corvex/client'
+import { buildCategoryList, fetchAllActiveProducts } from '@/lib/corvex/categories'
 import type { StoreCategoryListResponse } from '@/lib/types/store'
 
 /**
  * GET /api/bff/categories
  *
- * Public — proxies to Corvex's category listing endpoint.
+ * Public — derives categories from product tags (see lib/corvex/categories.ts
+ * for why this doesn't proxy to Corvex's own /categories endpoint).
  */
 export async function GET() {
   try {
-    const data = await corvexFetch<StoreCategoryListResponse>(storePath('/categories'))
-    return NextResponse.json(data)
+    const products = await fetchAllActiveProducts()
+    const categories: StoreCategoryListResponse['categories'] = buildCategoryList(products)
+    return NextResponse.json({ categories })
   } catch (error) {
     if (error instanceof CorvexApiError) {
       return NextResponse.json(error.body, { status: error.status })

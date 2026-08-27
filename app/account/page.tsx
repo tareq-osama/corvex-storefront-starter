@@ -44,7 +44,7 @@ export default function AccountProfilePage() {
 
   return (
     <div>
-      <h1 className="text-xl font-semibold mb-6">Profile</h1>
+      <h1 className="text-xl font-semibold mb-6">الملف الشخصي</h1>
 
       {/* Avatar */}
       <div className="flex items-center gap-4 mb-8 p-4 rounded-xl bg-muted/30 border border-border max-w-md">
@@ -52,11 +52,11 @@ export default function AccountProfilePage() {
           {initials}
         </div>
         <div>
-          <p className="text-sm font-medium">{member?.full_name || member?.email?.split("@")[0] || "Member"}</p>
+          <p className="text-sm font-medium">{member?.full_name || member?.email?.split("@")[0] || "عضوة"}</p>
           <p className="text-xs text-muted-foreground">{member?.email}</p>
           {member?.created_at && (
             <p className="text-[11px] text-muted-foreground/60 mt-0.5">
-              Member since {new Date(member.created_at).toLocaleDateString(undefined, { year: "numeric", month: "long" })}
+              عضوة منذ {new Date(member.created_at).toLocaleDateString("ar", { year: "numeric", month: "long" })}
             </p>
           )}
         </div>
@@ -65,7 +65,7 @@ export default function AccountProfilePage() {
       <form onSubmit={handleSave} className="space-y-5 max-w-md">
         <div className="space-y-1.5">
           <Label htmlFor="email" className="text-xs font-medium">
-            Email address
+            البريد الإلكتروني
           </Label>
           <Input
             id="email"
@@ -73,30 +73,30 @@ export default function AccountProfilePage() {
             disabled
             className="h-10 bg-muted/50"
           />
-          <p className="text-xs text-muted-foreground">Email cannot be changed.</p>
+          <p className="text-xs text-muted-foreground">لا يمكن تغيير البريد الإلكتروني.</p>
         </div>
 
         <div className="space-y-1.5">
           <Label htmlFor="full_name" className="text-xs font-medium">
-            Full name
+            الاسم الكامل
           </Label>
           <Input
             id="full_name"
             name="full_name"
             defaultValue={member?.full_name ?? ""}
-            placeholder="Jane Smith"
+            placeholder="سارة أحمد"
             className="h-10"
           />
         </div>
 
         <div className="flex items-center gap-3">
           <Button type="submit" disabled={update.isPending} className="h-9">
-            {update.isPending ? "Saving…" : "Save changes"}
+            {update.isPending ? "جارٍ الحفظ…" : "حفظ التغييرات"}
           </Button>
           {saved && (
             <span className="flex items-center gap-1.5 text-xs text-green-600 dark:text-green-400">
               <Check className="h-3.5 w-3.5" />
-              Saved!
+              تم الحفظ!
             </span>
           )}
         </div>

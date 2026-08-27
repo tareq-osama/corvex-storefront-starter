@@ -3,11 +3,12 @@
 import { useLayoutEffect, useRef } from "react"
 import Image from "next/image"
 import { gsap, ScrollTrigger } from "@/lib/gsap"
-import { getUgcMarqueePhotos, UGC_PHOTOS } from "@/lib/ugc-gallery"
+import { toProxiedImageSrc } from "@/lib/image"
+import { getCollectionMarqueePhotos, COLLECTION_PHOTOS } from "@/lib/collection-gallery"
 
-const MARQUEE_PHOTOS = getUgcMarqueePhotos()
+const MARQUEE_PHOTOS = getCollectionMarqueePhotos()
 
-export function UgcGalleryMarquee() {
+export function CollectionMarquee() {
   const sectionRef = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
@@ -36,42 +37,45 @@ export function UgcGalleryMarquee() {
       <div className="relative site-container">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <h2 className="font-display font-bold text-graphite text-3xl sm:text-4xl md:text-6xl tracking-[-0.03em] leading-[1.02]">
+            <h2 className="font-display font-bold text-graphite text-3xl sm:text-4xl md:text-6xl tracking-[-0.02em] leading-[1.3]">
               <span className="block overflow-hidden pb-1">
-                <span className="ugc-line block">Real cold resets,</span>
+                <span className="ugc-line block">لقطات من</span>
               </span>
               <span className="block overflow-hidden pb-1">
-                <span className="ugc-line block text-graphite/35">captured daily.</span>
+                <span className="ugc-line block text-graphite">مجموعة بالرين.</span>
               </span>
             </h2>
           </div>
           <p className="ugc-body text-graphite/55 text-sm md:text-base leading-relaxed max-w-sm">
-            A running gallery of creestal&reg; moments from fridges, desks,
-            bags, and wherever the day needs a clearer sip.
+            جولة سريعة داخل مجموعة بالرين — كل فستان بلونه وقصّته المميزة.
           </p>
         </div>
       </div>
 
       <div
+        dir="ltr"
         className="ugc-track relative"
         style={{
           maskImage:
             "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
         }}
       >
-        <div className="marquee-track gap-4 sm:gap-5 pr-4 sm:pr-5 [animation-duration:54s] hover:[animation-play-state:paused] motion-reduce:animate-none">
+        <div
+          className="marquee-track gap-4 sm:gap-5 pr-4 sm:pr-5 [animation-duration:54s] hover:[animation-play-state:paused] motion-reduce:animate-none"
+        >
           {MARQUEE_PHOTOS.map((photo, index) => (
             <figure
               key={photo.key}
-              aria-hidden={index >= UGC_PHOTOS.length}
+              aria-hidden={index >= COLLECTION_PHOTOS.length}
               className="relative shrink-0 w-[210px] sm:w-[260px] md:w-[310px] aspect-[3/4] overflow-hidden rounded-[28px] bg-white border border-graphite/[0.07] shadow-[0_18px_50px_rgba(18,31,34,0.08)]"
             >
               <Image
-                src={photo.src}
-                alt={index < UGC_PHOTOS.length ? photo.alt : ""}
+                src={toProxiedImageSrc(photo.src) ?? photo.src}
+                alt={index < COLLECTION_PHOTOS.length ? photo.alt : ""}
                 fill
+                unoptimized
                 sizes="(min-width: 768px) 310px, (min-width: 640px) 260px, 210px"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </figure>
           ))}

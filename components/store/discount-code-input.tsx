@@ -61,7 +61,7 @@ export function DiscountCodeInput({
       const data = await res.json()
 
       if (!res.ok) {
-        setError(data.error ?? "Invalid discount code")
+        setError(data.error ?? "كود الخصم غير صالح")
       } else {
         setInput("")
         setJustApplied(true)
@@ -79,7 +79,7 @@ export function DiscountCodeInput({
         setTimeout(() => setJustApplied(false), 2000)
       }
     } catch {
-      setError("Failed to apply code. Please try again.")
+      setError("تعذّر تطبيق الكود. يرجى المحاولة مرة أخرى.")
     } finally {
       setIsLoading(false)
     }
@@ -102,7 +102,7 @@ export function DiscountCodeInput({
         invalidateCart()
       }
     } catch {
-      setError("Failed to remove code.")
+      setError("تعذّر إزالة الكود.")
     } finally {
       setIsLoading(false)
     }
@@ -117,12 +117,12 @@ export function DiscountCodeInput({
       )}>
         <Tag className="h-3.5 w-3.5 text-primary shrink-0" />
         <span className="font-mono font-semibold text-primary tracking-wide">{appliedCode}</span>
-        <span className="text-muted-foreground text-xs">· applied</span>
+        <span className="text-muted-foreground text-xs">· مُطبَّق</span>
         <button
           onClick={handleRemove}
           disabled={isLoading}
           className="ml-auto text-muted-foreground/60 hover:text-destructive transition-colors disabled:opacity-50"
-          aria-label="Remove discount code"
+          aria-label="إزالة كود الخصم"
         >
           {isLoading
             ? <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent inline-block" />
@@ -143,7 +143,7 @@ export function DiscountCodeInput({
               setInput(e.target.value.toUpperCase())
               if (error) setError(null)
             }}
-            placeholder="Discount code"
+            placeholder="كود الخصم"
             className={cn(
               "h-9 text-sm font-mono pr-8",
               error && "border-destructive ring-1 ring-destructive/30",
@@ -164,7 +164,7 @@ export function DiscountCodeInput({
         >
           {isLoading ? (
             <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent inline-block" />
-          ) : "Apply"}
+          ) : "تطبيق"}
         </Button>
       </div>
       {error && (

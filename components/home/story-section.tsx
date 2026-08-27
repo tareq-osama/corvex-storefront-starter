@@ -3,12 +3,13 @@
 import { useLayoutEffect, useRef } from "react"
 import Image from "next/image"
 import { gsap, ScrollTrigger } from "@/lib/gsap"
+import { toProxiedImageSrc } from "@/lib/image"
 import { STORY_GALLERY_PHOTOS } from "@/lib/story-gallery"
 
 const STATS = [
-  { value: "6", label: "Bold flavors, every craving covered" },
-  { value: "0g", label: "Sugar, every single can" },
-  { value: "5+", label: "Real vitamins per can" },
+  { value: "٢٠+", label: "تصميمًا حصريًا في مجموعة بالرين" },
+  { value: "٣", label: "درجات لونية فاخرة: ذهبي، فضي، أسود" },
+  { value: "٢", label: "قصّات: طويلة وقصيرة" },
 ]
 
 const STORY_PHOTO = STORY_GALLERY_PHOTOS[0]
@@ -48,51 +49,26 @@ export function StorySection() {
       <div className="relative site-container grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         {/* Copy */}
         <div className="lg:col-span-6">
-          <h2 className="font-display font-bold text-graphite text-3xl sm:text-4xl md:text-6xl tracking-[-0.03em] leading-[1.05]">
+          <h2 className="font-display font-bold text-graphite text-3xl sm:text-4xl md:text-6xl tracking-[-0.02em] leading-[1.3]">
             <span className="block overflow-hidden pb-1">
-              <span className="story-line block">Good for you</span>
+              <span className="story-line block">الأناقة لا تحتاج</span>
             </span>
             <span className="block overflow-hidden pb-1">
-              <span className="story-line block text-graphite/35">never tasted this good.</span>
+              <span className="story-line block text-graphite">إلى مساومة.</span>
             </span>
           </h2>
 
           <div className="story-body mt-8 space-y-5 text-graphite/60 text-base leading-relaxed max-w-lg">
             <p>
-              Most &ldquo;healthy&rdquo; drinks force a choice: bold flavor or
-              clean ingredients. Either they&rsquo;re loaded with{" "}
-              <a
-                href="https://www.who.int/news-room/fact-sheets/detail/sugars-intake-for-adults-and-children"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-deep-teal underline decoration-1 underline-offset-2 decoration-deep-teal/40 hover:decoration-deep-teal transition-colors"
-              >
-                sugar
-              </a>{" "}
-              to mask the taste, or they taste so medicinal you forget to finish them.
+              فستان السهرة المثالي يجب أن يجمع بين الفخامة والراحة، بين
+              التفاصيل الدقيقة والقصّة التي تليق بك. كثير من الفساتين
+              الجاهزة تقدم أحد الاثنين، ونادرًا ما تقدمهما معًا.
             </p>
             <p>
-              creestal&reg; was built to end that compromise. Six bold, refreshing
-              flavors &mdash; each loaded with real{" "}
-              <a
-                href="https://ods.od.nih.gov/factsheets/list-all/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-deep-teal underline decoration-1 underline-offset-2 decoration-deep-teal/40 hover:decoration-deep-teal transition-colors"
-              >
-                vitamins
-              </a>{" "}
-              and{" "}
-              <a
-                href="https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/water/art-20044256"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-deep-teal underline decoration-1 underline-offset-2 decoration-deep-teal/40 hover:decoration-deep-teal transition-colors"
-              >
-                electrolytes
-              </a>{" "}
-              your body can actually use. Zero sugar. Zero artificial anything.
-              Just the kind of drink that makes you feel as good as it tastes.
+              مجموعة <strong className="text-graphite">بالرين</strong> من
+              LEVELSEVIN وُلدت لتنهي هذا الاختيار الصعب. تصاميم طويلة
+              وقصيرة، بلمسات ذهبية وفضية وسوداء، مصنوعة بعناية لتمنحك
+              إطلالة تُحكى عنها بعد كل مناسبة.
             </p>
           </div>
 
@@ -114,13 +90,13 @@ export function StorySection() {
         <div className="lg:col-span-6 relative">
           <figure className="story-image relative min-h-[360px] sm:min-h-[440px] lg:min-h-[520px] overflow-hidden rounded-[20px] sm:rounded-[28px] bg-white border border-graphite/[0.06] shadow-[0_22px_60px_rgba(18,31,34,0.1)]">
             <Image
-              src={STORY_PHOTO.src}
+              src={toProxiedImageSrc(STORY_PHOTO.src) ?? STORY_PHOTO.src}
               alt={STORY_PHOTO.alt}
               fill
               priority
               unoptimized
               sizes="(min-width: 1024px) 560px, 100vw"
-              className="object-cover"
+              className="object-cover object-top"
             />
           </figure>
         </div>

@@ -2,40 +2,40 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  /* Mineral White */
-  --background: 180 28% 97%;
-  /* Graphite */
-  --foreground: 191 31% 10%;
+  /* Ivory */
+  --background: 40 20% 97%;
+  /* Near-black */
+  --foreground: 0 0% 7%;
 
   --card: 0 0% 100%;
-  --card-foreground: 191 31% 10%;
+  --card-foreground: 0 0% 7%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 191 31% 10%;
+  --popover-foreground: 0 0% 7%;
 
-  /* Deep Teal */
-  --primary: 185 100% 30%;
-  --primary-foreground: 180 28% 97%;
+  /* Black */
+  --primary: 0 0% 0%;
+  --primary-foreground: 40 20% 97%;
 
-  /* pale aqua tint */
-  --secondary: 183 50% 95%;
-  --secondary-foreground: 185 100% 24%;
+  /* Light neutral tint */
+  --secondary: 40 10% 95%;
+  --secondary-foreground: 0 0% 7%;
 
-  /* Ice Silver tint */
-  --muted: 190 20% 95%;
-  --muted-foreground: 191 12% 42%;
+  /* Neutral gray tint */
+  --muted: 40 8% 95%;
+  --muted-foreground: 0 0% 40%;
 
-  /* Crystal Aqua */
-  --accent: 183 66% 62%;
-  --accent-foreground: 191 31% 10%;
+  /* Off-white */
+  --accent: 40 15% 93%;
+  --accent-foreground: 0 0% 7%;
 
   --destructive: 0 70% 50%;
   --destructive-foreground: 0 0% 100%;
 
-  /* Ice Silver */
-  --border: 191 18% 89%;
-  --input: 191 18% 89%;
-  --ring: 183 66% 62%;
+  /* Neutral gray border */
+  --border: 40 10% 89%;
+  --input: 40 10% 89%;
+  --ring: 0 0% 7%;
 
   --success: 150 54% 45%;
   --success-foreground: 150 54% 97%;
@@ -84,28 +84,29 @@
   --radius-md: calc(var(--radius) - 4px);
   --radius-sm: calc(var(--radius) - 8px);
 
-  /* ===== creestal brand palette ===== */
-  --color-crystal-aqua: #5dd8de;
-  --color-deep-teal: #008e9a;
-  --color-deep-teal-dark: #0f8b9a;
-  --color-mineral-white: #f6fafa;
-  --color-ice-silver: #c5d3d6;
-  --color-graphite: #121f22;
+  /* ===== LEVELSEVIN brand palette — black / white only ===== */
+  --color-crystal-aqua: #f0ede6;
+  --color-deep-teal: #000000;
+  --color-deep-teal-dark: #000000;
+  --color-mineral-white: #faf7f0;
+  --color-ice-silver: #e0ded8;
+  --color-graphite: #111111;
 
-  /* ===== flavor accents ===== */
-  --color-citrus: #b8860b;
-  --color-berry: #b41663;
-  --color-tropical: #f68a22;
-  --color-mint: #42c684;
-  --color-restore-blue: #43a8e7;
+  /* ===== dress color-family accents — black only, no hues ===== */
+  --color-citrus: #000000;
+  --color-berry: #000000;
+  --color-tropical: #000000;
+  --color-mint: #000000;
+  --color-restore-blue: #000000;
 
-  --font-display: var(--font-sans, "General Sans", system-ui, sans-serif);
+  --font-display: var(--font-sans, "IBM Plex Sans Arabic", system-ui, sans-serif);
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
   --animate-marquee: marquee 36s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
   --animate-fade-up: fade-up 0.7s ease-out both;
   --animate-glow-pulse: glow-pulse 4s ease-in-out infinite;
+  --animate-whatsapp-spark: whatsapp-spark 2.8s ease-out infinite;
 
   @keyframes marquee {
     from {
@@ -143,6 +144,20 @@
       opacity: 1;
     }
   }
+  @keyframes whatsapp-spark {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    35% {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+  }
 }
 
 body {
@@ -152,13 +167,18 @@ body {
 body {
   background: hsl(var(--background));
   color: hsl(var(--foreground));
-  font-family: var(--font-sans, "General Sans", system-ui, -apple-system, sans-serif);
+  font-family: var(--font-sans, "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .font-display {
-  font-family: var(--font-display, "General Sans", system-ui, sans-serif);
+  font-family: var(--font-display, "IBM Plex Sans Arabic", system-ui, sans-serif);
+}
+
+/* Letter-spacing must always be 0 — no tracking utility anywhere overrides this. */
+* {
+  letter-spacing: 0 !important;
 }
 
 ::selection {

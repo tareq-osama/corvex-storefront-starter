@@ -3,7 +3,7 @@ import { ProductDetailPageClient } from "@/components/store/product-detail-page-
 import { CorvexApiError, corvexFetch, storePath } from "@/lib/corvex/client"
 import type { StoreProductDetailResponse, StoreProductListResponse } from "@/lib/types/store"
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://creestal.com"
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://levelsevin.com"
 
 export const dynamicParams = true
 
@@ -48,8 +48,8 @@ export async function generateMetadata({
 
   const title = product.name
   const description = product.subtitle
-    ? `${product.name} — ${product.subtitle}. Zero sugar, real vitamins, real flavor.`
-    : `${product.name} — Zero sugar vitamin water with real vitamins and electrolytes.`
+    ? `${product.name} — ${product.subtitle}. من مجموعة بالرين، LEVELSEVIN.`
+    : `${product.name} — فستان سهرة من مجموعة بالرين، LEVELSEVIN.`
   const image = product.thumbnail_url
 
   return {
@@ -87,15 +87,15 @@ export default async function ProductDetailPage({
         name: product.name,
         description: product.subtitle ?? product.name,
         image: product.thumbnail_url,
-        brand: { "@type": "Brand", name: "creestal®" },
+        brand: { "@type": "Brand", name: "LEVELSEVIN" },
         dateModified: product.updated_at,
         offers: {
           "@type": "Offer",
           price: product.price.toFixed(2),
-          priceCurrency: product.currency || "USD",
+          priceCurrency: product.currency || "TRY",
           availability: "https://schema.org/InStock",
           url: `${SITE_URL}/products/${handle}`,
-          seller: { "@type": "Organization", name: "creestal®" },
+          seller: { "@type": "Organization", name: "LEVELSEVIN" },
         },
       }
     : null
