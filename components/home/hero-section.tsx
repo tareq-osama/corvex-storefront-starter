@@ -27,6 +27,7 @@ interface SlideMetrics {
  * With more than one slide, this renders a "peek" carousel — the previous
  * and next slides stay partially visible at the edges — that the user can
  * grab and drag to move between slides, in addition to the dot controls.
+ * Navigation stops at the first/last slide (no wraparound).
  */
 export function HeroSection({ slides }: { slides: HeroVideoSlide[] }) {
   const sectionRef = useRef<HTMLElement>(null)
