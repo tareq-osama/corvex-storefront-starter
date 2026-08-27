@@ -104,7 +104,7 @@ export function StoreHeader() {
         <div className="flex h-16 items-center justify-between gap-4">
           {/* Logo / Brand */}
           <Link href="/" className="flex items-center shrink-0">
-            <BrandMark className="text-xl" />
+            <BrandMark className="h-5 sm:h-6" />
           </Link>
 
           {/* Desktop Nav */}

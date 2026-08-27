@@ -1,10 +1,21 @@
+import Image from "next/image"
 import { cn } from "@/lib/utils"
 
-export function BrandMark({ className }: { className?: string }) {
+export function BrandMark({
+  className,
+  variant = "dark",
+}: {
+  className?: string
+  variant?: "dark" | "light"
+}) {
   return (
-    <span className={cn("font-display font-bold tracking-tight text-deep-teal", className)}>
-      creestal
-      <span className="align-super text-[0.5em] ml-0.5">&reg;</span>
-    </span>
+    <Image
+      src={variant === "light" ? "/logo/levelsevin-light.png" : "/logo/levelsevin-dark.png"}
+      alt="LevelSevin"
+      width={2169}
+      height={170}
+      priority
+      className={cn("h-6 w-auto object-contain", className)}
+    />
   )
 }

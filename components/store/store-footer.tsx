@@ -72,7 +72,7 @@ export function StoreFooter() {
           {/* Brand + newsletter */}
           <div className="footer-col md:col-span-5">
             <Link href="/" className="inline-flex items-center mb-5">
-              <BrandMark className="text-2xl" />
+              <BrandMark className="h-7" />
             </Link>
             <p className="text-graphite/55 text-sm leading-relaxed max-w-sm">
               Six bold, refreshing flavors packed with real vitamins and

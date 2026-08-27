@@ -15,7 +15,7 @@ const orgSchema = {
   "@type": "Organization",
   name: "creestal®",
   url: SITE_URL,
-  logo: `${SITE_URL}/logo.png`,
+  logo: `${SITE_URL}/logo/levelsevin-dark.png`,
   description:
     "creestal® is a sugar-free vitamin water brand with 6 bold, refreshing flavors — packed with real vitamins and electrolytes.",
 };
