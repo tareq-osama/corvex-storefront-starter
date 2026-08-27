@@ -1,0 +1,238 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  /* Mineral White */
+  --background: 180 28% 97%;
+  /* Graphite */
+  --foreground: 191 31% 10%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 191 31% 10%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 191 31% 10%;
+
+  /* Deep Teal */
+  --primary: 185 100% 30%;
+  --primary-foreground: 180 28% 97%;
+
+  /* pale aqua tint */
+  --secondary: 183 50% 95%;
+  --secondary-foreground: 185 100% 24%;
+
+  /* Ice Silver tint */
+  --muted: 190 20% 95%;
+  --muted-foreground: 191 12% 42%;
+
+  /* Crystal Aqua */
+  --accent: 183 66% 62%;
+  --accent-foreground: 191 31% 10%;
+
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Ice Silver */
+  --border: 191 18% 89%;
+  --input: 191 18% 89%;
+  --ring: 183 66% 62%;
+
+  --success: 150 54% 45%;
+  --success-foreground: 150 54% 97%;
+  --warning: 49 100% 56%;
+  --warning-foreground: 29 92% 16%;
+  --info: 203 77% 58%;
+  --info-foreground: 203 77% 97%;
+
+  --radius: 1.25rem;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+  --color-info: hsl(var(--info));
+  --color-info-foreground: hsl(var(--info-foreground));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-sm: calc(var(--radius) - 8px);
+
+  /* ===== creestal brand palette ===== */
+  --color-crystal-aqua: #5dd8de;
+  --color-deep-teal: #008e9a;
+  --color-deep-teal-dark: #0f8b9a;
+  --color-mineral-white: #f6fafa;
+  --color-ice-silver: #c5d3d6;
+  --color-graphite: #121f22;
+
+  /* ===== flavor accents ===== */
+  --color-citrus: #b8860b;
+  --color-berry: #b41663;
+  --color-tropical: #f68a22;
+  --color-mint: #42c684;
+  --color-restore-blue: #43a8e7;
+
+  --font-display: var(--font-sans, "General Sans", system-ui, sans-serif);
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.7s ease-out both;
+  --animate-glow-pulse: glow-pulse 4s ease-in-out infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes glow-pulse {
+    0%,
+    100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+body {
+  overflow-x: clip;
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans, "General Sans", system-ui, -apple-system, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display, "General Sans", system-ui, sans-serif);
+}
+
+::selection {
+  background: var(--color-crystal-aqua);
+  color: var(--color-graphite);
+}
+
+/* ===== Grain texture overlay (subtle, for light backgrounds) ===== */
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>");
+}
+
+/* ===== Soft gradient orb decorations ===== */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* ===== Marquee scroll ===== */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+
+
+
+/* ===== Glass card ===== */
+.glass-card {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 30px rgba(18, 60, 64, 0.06);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  label[for],
+  input[type="radio"],
+  input[type="checkbox"] {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .site-container {
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @media (min-width: 640px) {
+    .site-container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-container {
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "corvex": {
+      "type": "http",
+      "url": "https://cms.usecorvex.com/api/mcp/server",
+      "headers": {
+        "Authorization": "Bearer YOUR_CORVEX_MCP_TOKEN"
+      }
+    }
+  }
+}

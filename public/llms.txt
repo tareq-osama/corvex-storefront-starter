@@ -1,0 +1,34 @@
+# creestal®
+> Sugar-free vitamin water with real vitamins, electrolytes, and 6 bold flavors.
+
+creestal® is a premium vitamin water brand. Every flavor is zero sugar, zero calories, and loaded with real vitamins and electrolytes — engineered to taste bold and refreshing, not medicinal. Available for purchase online with nationwide shipping.
+
+## Products
+
+### Single Flavors
+- **Original Aqua** — the clean, pure, mineral-forward baseline
+- **Citrus Boost** — vitamin C-forward, immunity support
+- **Berry Charge** — B-vitamin blend for focus and mental clarity
+- **Tropical Glow** — vitamin E and biotin for skin health and radiance
+- **Lime Refresh** — electrolyte-dense deep hydration
+- **Blue Restore** — magnesium and B12 for post-workout recovery
+
+### Value Packs
+Multi-flavor bundles saving up to 51% vs. buying singles. Available in starter variety packs and bulk performance packs.
+
+## Key facts
+- All flavors: zero sugar, zero calories, zero artificial sweeteners, zero dyes
+- Each can contains 5+ real vitamins and electrolytes
+- Natural flavors only — no artificial anything
+- Ships nationwide
+- Secure online checkout
+
+## Site structure
+- /: Homepage — brand story, flavor lineup, FAQ, newsletter
+- /products: Full product catalog with filtering and sorting
+- /products/[handle]: Individual product pages with ingredients and purchase options
+- /login: Customer login
+- /account: Order history and account management
+
+## Brand
+creestal® was built on the belief that "good for you" and "tastes incredible" don't have to be a trade-off. Six distinct flavors, each designed around a specific health benefit, each tasting exceptional cold.
