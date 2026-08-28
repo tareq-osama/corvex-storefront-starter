@@ -40,7 +40,7 @@ const FAQS = [
   },
   {
     q: "هل يمكن تنسيقه بألوان أخرى من المجموعة؟",
-    a: "بالطبع — تصفحي مجموعة بالرين كاملة لاكتشاف الألوان والقصّات المتوفرة الأخرى.",
+    a: "بالطبع — تصفحي كل الفساتين لاكتشاف الألوان والقصّات المتوفرة الأخرى.",
   },
 ]
 
@@ -212,7 +212,7 @@ export function ProductLandingPageClient({
                   className="font-display text-deep-teal"
                 />
                 <p className="text-left text-[11px] leading-relaxed text-graphite/45">
-                  فستان سهرة<br />مجموعة بالرين
+                  فستان سهرة<br />LEVELSEVIN
                 </p>
               </div>
 

@@ -58,7 +58,7 @@ function LoginContent() {
       <div className="relative hidden lg:block bg-graphite">
         <Image
           src={toProxiedImageSrc(LOGIN_IMAGE) ?? LOGIN_IMAGE}
-          alt="فستان سهرة من مجموعة بالرين"
+          alt="فستان سهرة من LEVELSEVIN"
           fill
           priority
           unoptimized
@@ -71,7 +71,7 @@ function LoginContent() {
             فساتين سهرة تُروى بها القصص.
           </p>
           <p className="mt-3 text-sm text-white/70 max-w-sm leading-relaxed">
-            مجموعة بالرين — تصاميم طويلة وقصيرة بلمسات ذهبية وفضية وسوداء.
+            LEVELSEVIN — تصاميم طويلة وقصيرة بلمسات ذهبية وفضية وسوداء.
           </p>
         </div>
       </div>

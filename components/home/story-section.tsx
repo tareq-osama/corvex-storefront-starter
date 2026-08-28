@@ -7,7 +7,7 @@ import { toProxiedImageSrc } from "@/lib/image"
 import { STORY_GALLERY_PHOTOS } from "@/lib/story-gallery"
 
 const STATS = [
-  { value: "٢٠+", label: "تصميمًا حصريًا في مجموعة بالرين" },
+  { value: "100%", label: "تطريز يدوي دقيق" },
   { value: "٣", label: "درجات لونية فاخرة: ذهبي، فضي، أسود" },
   { value: "٢", label: "قصّات: طويلة وقصيرة" },
 ]
@@ -65,10 +65,9 @@ export function StorySection() {
               الجاهزة تقدم أحد الاثنين، ونادرًا ما تقدمهما معًا.
             </p>
             <p>
-              مجموعة <strong className="text-graphite">بالرين</strong> من
-              LEVELSEVIN وُلدت لتنهي هذا الاختيار الصعب. تصاميم طويلة
-              وقصيرة، بلمسات ذهبية وفضية وسوداء، مصنوعة بعناية لتمنحك
-              إطلالة تُحكى عنها بعد كل مناسبة.
+              تصاميم <strong className="text-graphite">LEVELSEVIN</strong> وُلدت
+              لتنهي هذا الاختيار الصعب. تصاميم طويلة وقصيرة، بلمسات ذهبية وفضية
+              وسوداء، مصنوعة بعناية لتمنحك إطلالة تُحكى عنها بعد كل مناسبة.
             </p>
           </div>
 

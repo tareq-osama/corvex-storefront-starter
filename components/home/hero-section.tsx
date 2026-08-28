@@ -2,16 +2,10 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { ArrowLeft, Gem, Ruler, Sparkles } from "lucide-react"
+import { ArrowLeft } from "lucide-react"
 import gsap from "gsap"
 import { motion, useMotionValue, animate as animateValue, type PanInfo } from "framer-motion"
 import type { HeroVideoSlide } from "@/lib/corvex/hero-videos"
-
-const TRUST_ITEMS = [
-  { icon: Gem, label: "تصاميم أصلية حصرية" },
-  { icon: Sparkles, label: "تطريز يدوي بالخرز" },
-  { icon: Ruler, label: "قصّات طويلة وقصيرة" },
-]
 
 interface SlideMetrics {
   containerWidth: number
@@ -52,11 +46,6 @@ export function HeroSection({ slides }: { slides: HeroVideoSlide[] }) {
           ".hero-btn",
           { opacity: 0, y: 18, duration: 0.6, stagger: 0.1 },
           "-=0.5"
-        )
-        .from(
-          ".hero-trust",
-          { opacity: 0, y: 12, duration: 0.5, stagger: 0.08 },
-          "-=0.4"
         )
     }, sectionRef)
 
@@ -236,21 +225,29 @@ function HeroPanel({ slide, isActive }: { slide: HeroVideoSlide; isActive: boole
             <p className="hero-body text-[11px] font-semibold uppercase tracking-wide text-mineral-white/60 mb-4">
               {slide.eyebrow}
             </p>
-            <h1 className="font-display font-bold text-[34px] sm:text-6xl md:text-7xl lg:text-[76px] leading-[1.3] text-mineral-white">
-              {slide.headingLines.map((line, i) => (
-                <span key={i} className="block overflow-hidden pb-1">
-                  <span
-                    className={
-                      i === slide.headingLines.length - 1
-                        ? "hero-line block text-crystal-aqua"
-                        : "hero-line block"
-                    }
-                  >
-                    {line}
-                  </span>
-                </span>
-              ))}
-            </h1>
+            {/* Only the active slide gets an <h1> — every one of these panels
+                is always present in the DOM (peeking or not), and a page must
+                only ever have exactly one <h1>. */}
+            {(() => {
+              const HeadingTag = isActive ? "h1" : "p"
+              return (
+                <HeadingTag className="font-display font-bold text-[34px] sm:text-6xl md:text-7xl lg:text-[76px] leading-[1.3] text-mineral-white">
+                  {slide.headingLines.map((line, i) => (
+                    <span key={i} className="block overflow-hidden pb-1">
+                      <span
+                        className={
+                          i === slide.headingLines.length - 1
+                            ? "hero-line block text-crystal-aqua"
+                            : "hero-line block"
+                        }
+                      >
+                        {line}
+                      </span>
+                    </span>
+                  ))}
+                </HeadingTag>
+              )
+            })()}
 
             <p className="hero-body text-mineral-white/70 text-sm sm:text-base md:text-lg leading-relaxed mt-6 sm:mt-8 max-w-xl">
               {slide.body}
@@ -268,17 +265,8 @@ function HeroPanel({ slide, isActive }: { slide: HeroVideoSlide; isActive: boole
                 href="/#collection"
                 className="hero-btn inline-flex items-center gap-2 px-7 py-4 bg-white/10 border border-white/25 hover:bg-white/20 text-mineral-white transition-colors font-semibold text-[14px] rounded-full backdrop-blur-sm"
               >
-                اكتشفي بالرين
+                اكتشفي LEVELSEVIN
               </Link>
-            </div>
-
-            <div className="mt-8 sm:mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 text-mineral-white/60 text-[12px]">
-              {TRUST_ITEMS.map((item) => (
-                <div key={item.label} className="hero-trust flex items-center gap-2">
-                  <item.icon className="h-4 w-4 text-crystal-aqua" strokeWidth={1.75} />
-                  <span className="font-medium text-mineral-white/80">{item.label}</span>
-                </div>
-              ))}
             </div>
           </div>
         </div>

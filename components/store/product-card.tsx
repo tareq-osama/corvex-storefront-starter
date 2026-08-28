@@ -161,7 +161,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
 
       <div className="pt-4">
         <p className="text-[11px] font-medium uppercase tracking-wide text-graphite/45">
-          بالرين
+          LEVELSEVIN
         </p>
         <h3 className="font-display font-semibold text-graphite text-[15px] sm:text-lg leading-snug mt-1">
           {product.name}

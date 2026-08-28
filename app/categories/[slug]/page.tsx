@@ -1,160 +1,69 @@
-"use client"
+import type { Metadata } from "next"
+import { CategoryPageClient } from "@/components/store/category-page-client"
+import { buildCategoryList, fetchAllActiveProducts, findCategoryBySlug, sortProducts } from "@/lib/corvex/categories"
+import type { ProductCategory, StoreProductListResponse } from "@/lib/types/store"
 
-import { Suspense, use } from "react"
-import Link from "next/link"
-import { useSearchParams, useRouter } from "next/navigation"
-import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
-import { ProductGrid, ProductGridSkeleton } from "@/components/store/product-grid"
-import { useCategory } from "@/lib/hooks/use-categories"
-import type { ProductSortOption } from "@/lib/types/store"
+const PAGE_SIZE = 20
 
-const SORT_OPTIONS: { value: ProductSortOption; label: string }[] = [
-  { value: "newest", label: "الأحدث" },
-  { value: "price_asc", label: "السعر: من الأقل للأعلى" },
-  { value: "price_desc", label: "السعر: من الأعلى للأقل" },
-  { value: "name_asc", label: "الاسم: أ – ي" },
-]
+async function getInitialCategory(
+  slug: string
+): Promise<({ category: ProductCategory } & StoreProductListResponse) | null> {
+  const def = findCategoryBySlug(slug)
+  if (!def) return null
 
-const SELECT_CLASS =
-  "h-9 px-2 text-sm rounded-md border border-input bg-background focus:outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+  try {
+    const allProducts = await fetchAllActiveProducts()
+    const category = buildCategoryList(allProducts).find((c) => c.slug === slug) as
+      | (ProductCategory & { product_count: number })
+      | undefined
+    if (!category) return null
 
-export default function CategoryPage({
+    const matching = sortProducts(allProducts.filter((p) => p.tags?.includes(def.tag)))
+    const products = matching.slice(0, PAGE_SIZE)
+
+    return { category, products, total: matching.length, page: 1, pageSize: PAGE_SIZE }
+  } catch (error) {
+    console.error("Category preload failed:", error)
+    return null
+  }
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
+  const { slug } = await params
+  const data = await getInitialCategory(slug)
+  if (!data) return {}
+
+  // Length categories ("فساتين طويلة"/"فساتين قصيرة") already say "فساتين" —
+  // only color categories ("ذهبي"، "فضي"، ...) need it prefixed.
+  const categoryLabel = data.category.name.includes("فساتين")
+    ? data.category.name
+    : `فساتين سهرة ${data.category.name}`
+
+  const title = categoryLabel
+  const description =
+    data.category.description ??
+    `تسوّقي ${categoryLabel} من LEVELSEVIN — ${data.total} تصميمًا بتطريز يدوي، لإطلالة استثنائية في كل مناسبة.`
+
+  return {
+    title,
+    description,
+    alternates: { canonical: `/categories/${slug}` },
+    openGraph: { title, description },
+    twitter: { card: "summary_large_image", title, description },
+  }
+}
+
+export default async function CategoryPage({
   params,
 }: {
   params: Promise<{ slug: string }>
 }) {
-  const { slug } = use(params)
+  const { slug } = await params
+  const initialData = await getInitialCategory(slug)
 
-  return (
-    <Suspense fallback={null}>
-      <CategoryPageContent slug={slug} />
-    </Suspense>
-  )
-}
-
-function CategoryPageContent({ slug }: { slug: string }) {
-  const searchParams = useSearchParams()
-  const router = useRouter()
-
-  const currentSort = (searchParams.get("sort") as ProductSortOption) || "newest"
-  const currentPage = parseInt(searchParams.get("page") || "1")
-
-  const { data, isLoading, error } = useCategory(slug, {
-    sort: currentSort,
-    page: currentPage,
-  })
-
-  if (error || (!isLoading && !data?.category)) {
-    return (
-      <div className="site-container py-20 text-center">
-        <h1 className="text-xl font-semibold">الفئة غير موجودة</h1>
-        <Link href="/products">
-          <Button variant="outline" className="mt-6">تصفحي المنتجات</Button>
-        </Link>
-      </div>
-    )
-  }
-
-  const category = data?.category
-  const products = data?.products ?? []
-  const total = data?.total ?? 0
-  const totalPages = Math.ceil(total / (data?.pageSize ?? 20))
-
-  return (
-    <div className="site-container py-8">
-      {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
-        <Link href="/" className="hover:text-foreground transition-colors">
-          الرئيسية
-        </Link>
-        <span>/</span>
-        <Link href="/products" className="hover:text-foreground transition-colors">
-          المتجر
-        </Link>
-        <span>/</span>
-        {isLoading ? (
-          <Skeleton className="h-4 w-20" />
-        ) : (
-          <span className="text-foreground">{category?.name}</span>
-        )}
-      </nav>
-
-      {/* Header */}
-      <div className="mb-8">
-        {isLoading ? (
-          <>
-            <Skeleton className="h-8 w-48 mb-2" />
-            <Skeleton className="h-4 w-32" />
-          </>
-        ) : (
-          <>
-            <h1 className="text-2xl font-bold">{category?.name}</h1>
-            {category?.description && (
-              <p className="text-sm text-muted-foreground mt-1">{category.description}</p>
-            )}
-            <p className="text-sm text-muted-foreground mt-1">
-              {total === 1 ? "منتج واحد" : `${total} منتج`}
-            </p>
-          </>
-        )}
-      </div>
-
-      {/* Sort */}
-      <div className="flex items-center gap-3 mb-6">
-        <select
-          value={currentSort}
-          onChange={e => {
-            const params = new URLSearchParams(searchParams.toString())
-            params.set("sort", e.target.value)
-            params.delete("page")
-            router.push(`/categories/${slug}?${params.toString()}`)
-          }}
-          className={`${SELECT_CLASS} w-full sm:w-auto`}
-        >
-          {SORT_OPTIONS.map(opt => (
-            <option key={opt.value} value={opt.value}>{opt.label}</option>
-          ))}
-        </select>
-      </div>
-
-      {/* Grid */}
-      {isLoading ? (
-        <ProductGridSkeleton count={8} />
-      ) : (
-        <ProductGrid products={products} />
-      )}
-
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-2 mt-10">
-          <Button
-            variant="outline" size="sm"
-            disabled={currentPage <= 1}
-            onClick={() => {
-              const params = new URLSearchParams(searchParams.toString())
-              params.set("page", String(currentPage - 1))
-              router.push(`/categories/${slug}?${params.toString()}`)
-            }}
-          >
-            السابق
-          </Button>
-          <span className="text-sm text-muted-foreground px-3">
-            صفحة {currentPage} من {totalPages}
-          </span>
-          <Button
-            variant="outline" size="sm"
-            disabled={currentPage >= totalPages}
-            onClick={() => {
-              const params = new URLSearchParams(searchParams.toString())
-              params.set("page", String(currentPage + 1))
-              router.push(`/categories/${slug}?${params.toString()}`)
-            }}
-          >
-            التالي
-          </Button>
-        </div>
-      )}
-    </div>
-  )
+  return <CategoryPageClient slug={slug} initialData={initialData} />
 }

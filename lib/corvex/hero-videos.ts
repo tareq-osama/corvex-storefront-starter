@@ -32,9 +32,9 @@ interface MediaGalleryItem {
 /** Shown only if the "Hero Videos" CMS collection has no published items yet. */
 const FALLBACK_SLIDE: HeroVideoSlide = {
   id: 0,
-  eyebrow: "مجموعة بالرين الجديدة",
+  eyebrow: "الجديد من LEVELSEVIN",
   headingLines: ["لحظتكِ الأولى", "تبدأ من هنا."],
-  body: "عشرون تصميمًا حصريًا في مجموعة بالرين، بين الذهبي والفضي والأسود، اخترناها لتكون الفستان الذي يتذكره الحضور طويلًا بعد أن تنتهي الأمسية.",
+  body: "تصاميم حصرية من LEVELSEVIN، بين الذهبي والفضي والأسود، اخترناها لتكون الفستان الذي يتذكره الحضور طويلًا بعد أن تنتهي الأمسية.",
   video: "/videos/hero-vid-1.mp4",
 }
 

@@ -19,7 +19,7 @@ import type { StoreProduct } from "@/lib/types/store"
 const NAV_ITEMS = [
   { title: "الرئيسية", href: "/" },
   { title: "المتجر", href: "/products", hasMegaMenu: true },
-  { title: "مجموعة بالرين", href: "/#collection" },
+  { title: "تشكيلاتنا", href: "/#collection" },
   { title: "قصتنا", href: "/#story" },
 ]
 
@@ -60,7 +60,7 @@ function SearchResultCard({ product, onClick }: { product: StoreProduct; onClick
           </div>
         )}
       </div>
-      <p className="mt-1.5 text-[10px] font-medium uppercase tracking-wide text-graphite/40">بالرين</p>
+      <p className="mt-1.5 text-[10px] font-medium uppercase tracking-wide text-graphite/40">LEVELSEVIN</p>
       <h4 className="text-[12.5px] font-semibold text-graphite leading-snug truncate">{product.name}</h4>
       <PriceDisplay price={product.price} currency={product.currency} size="sm" className="mt-0.5 text-[11px] [&_span]:text-[11px] [&_span]:font-semibold" />
     </Link>
@@ -76,7 +76,7 @@ const MEGA_MENU_PROMOS = [
   },
   {
     title: "المجموعة كاملة",
-    subtitle: "عشرون تصميمًا حصريًا",
+    subtitle: "تصاميم حصرية",
     href: "/products",
     image: "/v/vault-uploads/1787862061204-vlkhki.png",
   },

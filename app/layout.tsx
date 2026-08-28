@@ -11,7 +11,7 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://levelsevin.com";
 const CORVEX_URL = (process.env.NEXT_PUBLIC_CORVEX_API_URL ?? "").replace(/\/$/, "");
-const OG_IMAGE = `${CORVEX_URL}/v/vault-uploads/1787851258917-hd3eqe.jpg`;
+const OG_IMAGE = `${CORVEX_URL}/v/vault-uploads/1787873878089-oeq4yp.jpg`;
 
 const orgSchema = {
   "@context": "https://schema.org",
@@ -20,7 +20,7 @@ const orgSchema = {
   url: SITE_URL,
   logo: `${SITE_URL}/logo/levelsevin-dark.png`,
   description:
-    "LEVELSEVIN — دار أزياء متخصصة في فساتين السهرة الفاخرة، مجموعة بالرين من التصاميم الطويلة والقصيرة بلمسات ذهبية وفضية وسوداء.",
+    "LEVELSEVIN — دار أزياء تركية في إسطنبول متخصصة في فساتين السهرة الفاخرة، بتفاصيل مطرزة يدويًا وألوان ذهبية وفضية وسوداء.",
 };
 
 const websiteSchema = {
@@ -37,34 +37,36 @@ export const viewport: Viewport = {
   maximumScale: 5,
 }
 
+const DEFAULT_TITLE = "LEVELSEVIN — فساتين سهرة فاخرة";
+const DEFAULT_DESCRIPTION =
+  "LEVELSEVIN دار أزياء تركية متخصصة في فساتين السهرة الفاخرة — تصاميم طويلة وقصيرة بتطريز يدوي وبلمسات ذهبية وفضية وسوداء، لإطلالة استثنائية في كل مناسبة.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "LEVELSEVIN — فساتين السهرة | مجموعة بالرين",
+    default: DEFAULT_TITLE,
     template: "%s · LEVELSEVIN",
   },
-  description:
-    "دار أزياء متخصصة في فساتين السهرة الفاخرة. اكتشفي مجموعة بالرين — تصاميم طويلة وقصيرة بلمسات ذهبية وفضية وسوداء، لإطلالة استثنائية في كل مناسبة.",
+  description: DEFAULT_DESCRIPTION,
   openGraph: {
     siteName: "LEVELSEVIN",
     type: "website",
     locale: "ar_AR",
-    title: "LEVELSEVIN — فساتين السهرة | مجموعة بالرين",
-    description:
-      "دار أزياء متخصصة في فساتين السهرة الفاخرة. اكتشفي مجموعة بالرين — تصاميم طويلة وقصيرة بلمسات ذهبية وفضية وسوداء.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     images: [
       {
         url: OG_IMAGE,
         width: 1200,
-        height: 630,
-        alt: "LEVELSEVIN — فساتين السهرة",
+        height: 675,
+        alt: "LEVELSEVIN — فساتين سهرة فاخرة",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LEVELSEVIN — فساتين السهرة | مجموعة بالرين",
-    description: "دار أزياء متخصصة في فساتين السهرة الفاخرة.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     images: [OG_IMAGE],
   },
   robots: {

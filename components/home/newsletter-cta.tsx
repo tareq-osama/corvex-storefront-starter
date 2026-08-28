@@ -11,7 +11,7 @@ import { toProxiedImageSrc } from "@/lib/image"
 const NEWSLETTER_IMAGE = "/v/vault-uploads/1787862052755-i6qv32.png"
 
 const PERKS = [
-  "أول من يعلم بكل تصميم جديد في مجموعة بالرين",
+  "أول من يعلم بكل تصميم جديد من LEVELSEVIN",
   "دعوات حصرية لعروض ومجموعات محدودة",
   "خصومات خاصة بالمشتركين فقط",
 ]
@@ -80,7 +80,7 @@ export function NewsletterCta() {
             </h2>
 
             <p className="nl-body mt-5 max-w-md text-[15px] leading-relaxed text-white/80">
-              كوني أول من يعلم بكل تصميم جديد من مجموعة بالرين، واحصلي على
+              كوني أول من يعلم بكل تصميم جديد من LEVELSEVIN، واحصلي على
               خصم ترحيبي عند الاشتراك.
             </p>
 

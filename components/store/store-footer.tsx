@@ -94,7 +94,7 @@ export function StoreFooter() {
               <BrandMark className="h-7" />
             </Link>
             <p className="text-graphite/55 text-sm leading-relaxed max-w-sm">
-              دار أزياء متخصصة في فساتين السهرة الفاخرة. مجموعة بالرين —
+              دار أزياء متخصصة في فساتين السهرة الفاخرة —
               تصاميم طويلة وقصيرة بلمسات ذهبية وفضية وسوداء.
             </p>
 

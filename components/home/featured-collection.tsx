@@ -86,12 +86,12 @@ export function FeaturedCollection() {
                   <span className="lineup-line block">مختارات</span>
                 </span>
                 <span className="block overflow-hidden pb-1">
-                  <span className="lineup-line block text-graphite">بالرين.</span>
+                  <span className="lineup-line block text-graphite">LEVELSEVIN.</span>
                 </span>
               </h2>
             </div>
             <p className="lineup-sub text-graphite/55 text-sm md:text-base leading-relaxed max-w-sm">
-              تصاميم مختارة من مجموعة بالرين — فساتين سهرة طويلة وقصيرة
+              تصاميم مختارة من LEVELSEVIN — فساتين سهرة طويلة وقصيرة
               بلمسات ذهبية وفضية وسوداء، لكل مناسبة تستحق إطلالة مميزة.
             </p>
           </div>
@@ -128,12 +128,12 @@ export function FeaturedCollection() {
                     <span className="rest-line block">اكتشفي كل</span>
                   </span>
                   <span className="block overflow-hidden pb-1">
-                    <span className="rest-line block text-graphite">فساتين بالرين.</span>
+                    <span className="rest-line block text-graphite">فساتين LEVELSEVIN.</span>
                   </span>
                 </h2>
               </div>
               <p className="rest-sub text-graphite/55 text-sm md:text-base leading-relaxed max-w-sm">
-                عشرون تصميمًا حصريًا — كل فستان بقصّته وتفاصيله الخاصة.
+                تصاميم حصرية — كل فستان بقصّته وتفاصيله الخاصة.
               </p>
             </div>
           </div>

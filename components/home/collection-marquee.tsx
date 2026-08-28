@@ -42,12 +42,12 @@ export function CollectionMarquee() {
                 <span className="ugc-line block">لقطات من</span>
               </span>
               <span className="block overflow-hidden pb-1">
-                <span className="ugc-line block text-graphite">مجموعة بالرين.</span>
+                <span className="ugc-line block text-graphite">LEVELSEVIN.</span>
               </span>
             </h2>
           </div>
           <p className="ugc-body text-graphite/55 text-sm md:text-base leading-relaxed max-w-sm">
-            جولة سريعة داخل مجموعة بالرين — كل فستان بلونه وقصّته المميزة.
+            جولة سريعة داخل LEVELSEVIN — كل فستان بلونه وقصّته المميزة.
           </p>
         </div>
       </div>

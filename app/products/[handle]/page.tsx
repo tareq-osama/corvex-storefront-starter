@@ -48,8 +48,8 @@ export async function generateMetadata({
 
   const title = product.name
   const description = product.subtitle
-    ? `${product.name} — ${product.subtitle}. من مجموعة بالرين، LEVELSEVIN.`
-    : `${product.name} — فستان سهرة من مجموعة بالرين، LEVELSEVIN.`
+    ? `${product.name} — ${product.subtitle}. من LEVELSEVIN.`
+    : `${product.name} — فستان سهرة من LEVELSEVIN.`
   const image = product.thumbnail_url
 
   return {
