@@ -6,12 +6,6 @@ import { gsap, ScrollTrigger } from "@/lib/gsap"
 import { toProxiedImageSrc } from "@/lib/image"
 import { STORY_GALLERY_PHOTOS } from "@/lib/story-gallery"
 
-const STATS = [
-  { value: "100%", label: "تطريز يدوي دقيق" },
-  { value: "٣", label: "درجات لونية فاخرة: ذهبي، فضي، أسود" },
-  { value: "٢", label: "قصّات: طويلة وقصيرة" },
-]
-
 const STORY_PHOTO = STORY_GALLERY_PHOTOS[0]
 
 export function StorySection() {
@@ -30,7 +24,6 @@ export function StorySection() {
 
       tl.from(".story-line", { y: "105%", duration: 0.9, stagger: 0.13 })
         .from(".story-body", { opacity: 0, y: 22, duration: 0.7 }, "-=0.5")
-        .from(".story-stat", { opacity: 0, y: 20, duration: 0.55, stagger: 0.1 }, "-=0.45")
         .from(
           ".story-image",
           { clipPath: "inset(0 100% 0 0)", duration: 1.1, ease: "power3.inOut" },
@@ -69,19 +62,6 @@ export function StorySection() {
               لتنهي هذا الاختيار الصعب. تصاميم طويلة وقصيرة، بلمسات ذهبية وفضية
               وسوداء، مصنوعة بعناية لتمنحك إطلالة تُحكى عنها بعد كل مناسبة.
             </p>
-          </div>
-
-          <div className="mt-10 sm:mt-12 grid grid-cols-3 gap-4 sm:gap-6 max-w-lg">
-            {STATS.map((stat) => (
-              <div key={stat.label} className="story-stat">
-                <div className="font-display font-bold text-deep-teal text-3xl md:text-4xl tracking-tight">
-                  {stat.value}
-                </div>
-                <p className="mt-1.5 text-graphite/50 text-[12px] leading-snug">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
           </div>
         </div>
 
