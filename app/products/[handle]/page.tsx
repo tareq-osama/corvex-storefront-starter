@@ -1,56 +1,67 @@
-import type { Metadata } from "next"
-import { ProductDetailPageClient } from "@/components/store/product-detail-page-client"
-import { CorvexApiError, corvexFetch, storePath } from "@/lib/corvex/client"
-import type { StoreProductDetailResponse, StoreProductListResponse } from "@/lib/types/store"
+import type { Metadata } from "next";
+import { ProductDetailPageClient } from "@/components/store/product-detail-page-client";
+import { CorvexApiError, corvexFetch, storePath } from "@/lib/corvex/client";
+import type {
+  StoreProductDetailResponse,
+  StoreProductListResponse,
+} from "@/lib/types/store";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://levelsevin.com"
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://levelsevin.com";
 
-export const dynamicParams = true
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   try {
-    const data = await corvexFetch<StoreProductListResponse>(storePath("/products"), {
-      searchParams: { limit: 100 },
-      next: { revalidate: 3600 },
-    })
-    return (data?.products ?? []).map((p) => ({ handle: p.handle }))
+    const data = await corvexFetch<StoreProductListResponse>(
+      storePath("/products"),
+      {
+        searchParams: { limit: 100 },
+        next: { revalidate: 3600 },
+      },
+    );
+    return (data?.products ?? []).map((p) => ({ handle: p.handle }));
   } catch {
-    return []
+    return [];
   }
 }
 
-async function getInitialProduct(handle: string): Promise<StoreProductDetailResponse | null | undefined> {
+async function getInitialProduct(
+  handle: string,
+): Promise<StoreProductDetailResponse | null | undefined> {
   try {
-    return await corvexFetch<StoreProductDetailResponse>(storePath(`/products/${handle}`), {
-      next: {
-        revalidate: 10,
-        tags: [`product:${handle}`],
+    return await corvexFetch<StoreProductDetailResponse>(
+      storePath(`/products/${handle}`),
+      {
+        next: {
+          revalidate: 10,
+          tags: [`product:${handle}`],
+        },
       },
-    })
+    );
   } catch (error) {
     if (error instanceof CorvexApiError && error.status === 404) {
-      return null
+      return null;
     }
-    console.error("Product detail preload failed:", error)
-    return undefined
+    console.error("Product detail preload failed:", error);
+    return undefined;
   }
 }
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ handle: string }>
+  params: Promise<{ handle: string }>;
 }): Promise<Metadata> {
-  const { handle } = await params
-  const data = await getInitialProduct(handle)
-  const product = data?.product
-  if (!product) return {}
+  const { handle } = await params;
+  const data = await getInitialProduct(handle);
+  const product = data?.product;
+  if (!product) return {};
 
-  const title = product.name
+  const title = product.name;
   const description = product.subtitle
-    ? `${product.name} — ${product.subtitle}. من LEVELSEVIN.`
-    : `${product.name} — فستان سهرة من LEVELSEVIN.`
-  const image = product.thumbnail_url
+    ? `${product.name} — ${product.subtitle}. من LEVELSEVIN`
+    : `${product.name} — فستان سهرة من LEVELSEVIN`;
+  const image = product.thumbnail_url;
 
   return {
     title,
@@ -68,17 +79,17 @@ export async function generateMetadata({
       description,
       images: image ? [image] : [],
     },
-  }
+  };
 }
 
 export default async function ProductDetailPage({
   params,
 }: {
-  params: Promise<{ handle: string }>
+  params: Promise<{ handle: string }>;
 }) {
-  const { handle } = await params
-  const initialData = await getInitialProduct(handle)
-  const product = initialData?.product ?? null
+  const { handle } = await params;
+  const initialData = await getInitialProduct(handle);
+  const product = initialData?.product ?? null;
 
   const productSchema = product
     ? {
@@ -98,7 +109,7 @@ export default async function ProductDetailPage({
           seller: { "@type": "Organization", name: "LEVELSEVIN" },
         },
       }
-    : null
+    : null;
 
   return (
     <>
@@ -114,5 +125,5 @@ export default async function ProductDetailPage({
         initialNotFound={initialData === null}
       />
     </>
-  )
+  );
 }

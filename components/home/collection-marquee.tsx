@@ -1,15 +1,18 @@
-"use client"
+"use client";
 
-import { useLayoutEffect, useRef } from "react"
-import Image from "next/image"
-import { gsap, ScrollTrigger } from "@/lib/gsap"
-import { toProxiedImageSrc } from "@/lib/image"
-import { getCollectionMarqueePhotos, COLLECTION_PHOTOS } from "@/lib/collection-gallery"
+import { useLayoutEffect, useRef } from "react";
+import Image from "next/image";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { toProxiedImageSrc } from "@/lib/image";
+import {
+  getCollectionMarqueePhotos,
+  COLLECTION_PHOTOS,
+} from "@/lib/collection-gallery";
 
-const MARQUEE_PHOTOS = getCollectionMarqueePhotos()
+const MARQUEE_PHOTOS = getCollectionMarqueePhotos();
 
 export function CollectionMarquee() {
-  const sectionRef = useRef<HTMLElement>(null)
+  const sectionRef = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -20,18 +23,21 @@ export function CollectionMarquee() {
           once: true,
         },
         defaults: { ease: "power3.out" },
-      })
+      });
 
       tl.from(".ugc-line", { y: "105%", duration: 0.9, stagger: 0.13 })
         .from(".ugc-body", { opacity: 0, y: 20, duration: 0.65 }, "-=0.5")
-        .from(".ugc-track", { opacity: 0, y: 30, duration: 0.7 }, "-=0.4")
-    }, sectionRef)
+        .from(".ugc-track", { opacity: 0, y: 30, duration: 0.7 }, "-=0.4");
+    }, sectionRef);
 
-    return () => ctx.revert()
-  }, [])
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section ref={sectionRef} className="relative overflow-x-clip py-20 md:py-28 bg-mineral-white">
+    <section
+      ref={sectionRef}
+      className="relative overflow-x-clip py-20 md:py-28 bg-mineral-white"
+    >
       <div className="grain-overlay" />
 
       <div className="relative site-container">
@@ -42,7 +48,7 @@ export function CollectionMarquee() {
                 <span className="ugc-line block">لقطات من</span>
               </span>
               <span className="block overflow-hidden pb-1">
-                <span className="ugc-line block text-graphite">LEVELSEVIN.</span>
+                <span className="ugc-line block text-graphite">LEVELSEVIN</span>
               </span>
             </h2>
           </div>
@@ -60,9 +66,7 @@ export function CollectionMarquee() {
             "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
         }}
       >
-        <div
-          className="marquee-track gap-4 sm:gap-5 pr-4 sm:pr-5 [animation-duration:54s] hover:[animation-play-state:paused] motion-reduce:animate-none"
-        >
+        <div className="marquee-track gap-4 sm:gap-5 pr-4 sm:pr-5 [animation-duration:54s] hover:[animation-play-state:paused] motion-reduce:animate-none">
           {MARQUEE_PHOTOS.map((photo, index) => (
             <figure
               key={photo.key}
@@ -82,5 +86,5 @@ export function CollectionMarquee() {
         </div>
       </div>
     </section>
-  )
+  );
 }

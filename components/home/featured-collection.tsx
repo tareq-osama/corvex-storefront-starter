@@ -1,21 +1,21 @@
-"use client"
+"use client";
 
-import { useLayoutEffect, useEffect, useRef } from "react"
-import { useProducts } from "@/lib/hooks/use-products"
-import { useProductLiveSync } from "@/lib/hooks/use-live-sync"
-import { ProductCard } from "@/components/store/product-card"
-import { gsap, ScrollTrigger } from "@/lib/gsap"
+import { useLayoutEffect, useEffect, useRef } from "react";
+import { useProducts } from "@/lib/hooks/use-products";
+import { useProductLiveSync } from "@/lib/hooks/use-live-sync";
+import { ProductCard } from "@/components/store/product-card";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 export function FeaturedCollection() {
-  useProductLiveSync()
-  const { data, isLoading } = useProducts({ limit: 20 })
-  const sectionRef = useRef<HTMLElement>(null)
-  const featuredGridRef = useRef<HTMLDivElement>(null)
-  const restGridRef = useRef<HTMLDivElement>(null)
+  useProductLiveSync();
+  const { data, isLoading } = useProducts({ limit: 20 });
+  const sectionRef = useRef<HTMLElement>(null);
+  const featuredGridRef = useRef<HTMLDivElement>(null);
+  const restGridRef = useRef<HTMLDivElement>(null);
 
-  const allProducts = data?.products ?? []
-  const featured = allProducts.filter(p => p.is_featured)
-  const rest = allProducts.filter(p => !p.is_featured)
+  const allProducts = data?.products ?? [];
+  const featured = allProducts.filter((p) => p.is_featured);
+  const rest = allProducts.filter((p) => !p.is_featured);
 
   // Headings animate on scroll-enter
   useLayoutEffect(() => {
@@ -27,35 +27,43 @@ export function FeaturedCollection() {
           once: true,
         },
         defaults: { ease: "power3.out" },
-      })
+      });
 
-      tl.from(".lineup-line", { y: "105%", duration: 0.9, stagger: 0.13 })
-        .from(".lineup-sub", { opacity: 0, y: 18, duration: 0.65 }, "-=0.5")
-    }, sectionRef)
+      tl.from(".lineup-line", { y: "105%", duration: 0.9, stagger: 0.13 }).from(
+        ".lineup-sub",
+        { opacity: 0, y: 18, duration: 0.65 },
+        "-=0.5",
+      );
+    }, sectionRef);
 
-    return () => ctx.revert()
-  }, [])
+    return () => ctx.revert();
+  }, []);
 
   useEffect(() => {
-    if (isLoading || featured.length === 0 || !featuredGridRef.current) return
-    const cards = featuredGridRef.current.querySelectorAll(".product-card-item")
+    if (isLoading || featured.length === 0 || !featuredGridRef.current) return;
+    const cards =
+      featuredGridRef.current.querySelectorAll(".product-card-item");
     gsap.fromTo(
       cards,
       { opacity: 0, y: 36, scale: 0.97 },
       {
-        opacity: 1, y: 0, scale: 1,
-        duration: 0.6, stagger: 0.07, ease: "power2.out",
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.6,
+        stagger: 0.07,
+        ease: "power2.out",
         scrollTrigger: {
           trigger: featuredGridRef.current,
           start: "top 85%",
           once: true,
         },
-      }
-    )
-  }, [isLoading, featured.length])
+      },
+    );
+  }, [isLoading, featured.length]);
 
   useEffect(() => {
-    if (isLoading || rest.length === 0 || !restGridRef.current) return
+    if (isLoading || rest.length === 0 || !restGridRef.current) return;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -64,16 +72,24 @@ export function FeaturedCollection() {
           once: true,
         },
         defaults: { ease: "power3.out" },
-      })
+      });
       tl.from(".rest-line", { y: "105%", duration: 0.9, stagger: 0.13 })
         .from(".rest-sub", { opacity: 0, y: 18, duration: 0.65 }, "-=0.5")
-        .from(".rest-card-item", { opacity: 0, y: 36, scale: 0.97, duration: 0.6, stagger: 0.06 }, "-=0.4")
-    }, restGridRef)
-    return () => ctx.revert()
-  }, [isLoading, rest.length])
+        .from(
+          ".rest-card-item",
+          { opacity: 0, y: 36, scale: 0.97, duration: 0.6, stagger: 0.06 },
+          "-=0.4",
+        );
+    }, restGridRef);
+    return () => ctx.revert();
+  }, [isLoading, rest.length]);
 
   return (
-    <section ref={sectionRef} id="collection" className="relative scroll-mt-24 py-20 md:py-28 overflow-x-clip">
+    <section
+      ref={sectionRef}
+      id="collection"
+      className="relative scroll-mt-24 py-20 md:py-28 overflow-x-clip"
+    >
       <div className="orb bg-crystal-aqua/15 w-[480px] h-[480px] top-1/2 -right-56 -translate-y-1/2" />
 
       {/* ── Featured ── */}
@@ -86,13 +102,15 @@ export function FeaturedCollection() {
                   <span className="lineup-line block">مختارات</span>
                 </span>
                 <span className="block overflow-hidden pb-1">
-                  <span className="lineup-line block text-graphite">LEVELSEVIN.</span>
+                  <span className="lineup-line block text-graphite">
+                    LEVELSEVIN
+                  </span>
                 </span>
               </h2>
             </div>
             <p className="lineup-sub text-graphite/55 text-sm md:text-base leading-relaxed max-w-sm">
-              تصاميم مختارة من LEVELSEVIN — فساتين سهرة طويلة وقصيرة
-              بلمسات ذهبية وفضية وسوداء، لكل مناسبة تستحق إطلالة مميزة.
+              تصاميم مختارة من LEVELSEVIN — فساتين سهرة طويلة وقصيرة بلمسات
+              ذهبية وفضية وسوداء، لكل مناسبة تستحق إطلالة مميزة.
             </p>
           </div>
         </div>
@@ -101,17 +119,22 @@ export function FeaturedCollection() {
           {isLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-2">
               {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="aspect-[4/5] bg-graphite/[0.03] border border-graphite/[0.06] animate-pulse" />
+                <div
+                  key={i}
+                  className="aspect-[4/5] bg-graphite/[0.03] border border-graphite/[0.06] animate-pulse"
+                />
               ))}
             </div>
-          ) : featured.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-2">
-              {featured.map(product => (
-                <div key={product.id} className="product-card-item">
-                  <ProductCard product={product} />
-                </div>
-              ))}
-            </div>
+          ) : (
+            featured.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-2">
+                {featured.map((product) => (
+                  <div key={product.id} className="product-card-item">
+                    <ProductCard product={product} />
+                  </div>
+                ))}
+              </div>
+            )
           )}
         </div>
       </div>
@@ -128,7 +151,9 @@ export function FeaturedCollection() {
                     <span className="rest-line block">اكتشفي كل</span>
                   </span>
                   <span className="block overflow-hidden pb-1">
-                    <span className="rest-line block text-graphite">فساتين LEVELSEVIN.</span>
+                    <span className="rest-line block text-graphite">
+                      فساتين LEVELSEVIN.
+                    </span>
                   </span>
                 </h2>
               </div>
@@ -142,12 +167,15 @@ export function FeaturedCollection() {
             {isLoading ? (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="aspect-[4/5] bg-graphite/[0.03] border border-graphite/[0.06] animate-pulse" />
+                  <div
+                    key={i}
+                    className="aspect-[4/5] bg-graphite/[0.03] border border-graphite/[0.06] animate-pulse"
+                  />
                 ))}
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-2">
-                {rest.map(product => (
+                {rest.map((product) => (
                   <div key={product.id} className="rest-card-item">
                     <ProductCard product={product} />
                   </div>
@@ -158,5 +186,5 @@ export function FeaturedCollection() {
         </div>
       )}
     </section>
-  )
+  );
 }
