@@ -1,21 +1,23 @@
-# LEVELSEVIN Website
+# Corvex Default Storefront Template
 
-The customer-facing website and headless commerce storefront for
-**LEVELSEVIN**, a boutique specializing in فساتين السهرة (evening dresses) —
-the flagship Balrin (بالرين) collection.
-
-The application combines a brand landing page with product discovery, cart,
-member account, and checkout flows backed by the Corvex commerce API.
+The default customer-facing storefront template for Corvex — a headless
+commerce and CMS platform. This is a complete, production-quality Next.js
+storefront: brand landing page, product discovery, cart, member accounts, and
+Stripe checkout, all wired to the Corvex commerce API. It ships brand-neutral
+and reads its name, logo, categories, and products live from whichever Corvex
+workspace it's deployed against (see `NEXT_PUBLIC_WORKSPACE_ID` below) — no
+source edits needed to launch a new store with it.
 
 ## Implemented Features
 
-- Arabic (RTL) brand landing page with hero, featured collection, brand pillars, story, FAQ, and newsletter sections
+- Landing page with hero, featured collection, category showcase, marquee, FAQ, and newsletter sections
 - Product listing, product details, search, categories, and CMS collections
 - Anonymous and authenticated carts with quantity updates and discount codes
 - Member registration, login, logout, profile, shipping addresses, orders, and purchases
 - Stripe checkout for paid orders and instant claims for free digital products
 - Download access for purchased digital products
 - Responsive storefront shell, cart drawer, loading states, and toast notifications
+- Configurable locale/text-direction (ltr or rtl), so the same template serves right-to-left storefronts too
 
 ## Technical Stack
 
@@ -39,10 +41,13 @@ calling Corvex directly. The BFF sends server-to-server requests to Corvex and
 keeps member and anonymous-cart tokens in first-party `httpOnly` cookies.
 
 - `lib/corvex/client.ts` is the typed, server-only Corvex fetch wrapper.
+- `lib/corvex/workspace.ts` fetches the workspace's live name/logo/favicon for branding.
+- `lib/corvex/categories.ts` fetches real Corvex product categories (`/categories`, `/categories/[slug]`).
 - `lib/corvex/cookies.ts` manages member and cart session cookies.
 - `lib/corvex/cart-proxy.ts` reads cart credentials and persists anonymous cart sessions.
 - `lib/hooks/` contains React Query hooks used by client components.
 - `lib/image.ts` resolves Corvex and R2 image paths through the backend `/v/` proxy.
+- `lib/locale.ts` and `lib/product-accent.ts` are the two small levers a deployment can use to adapt number/date formatting and product color-tag styling without touching component code.
 - Stripe PaymentIntents are created through Corvex; the browser confirms payment with Stripe.js.
 - React Query uses a two-minute default stale time and does not refetch on window focus.
 
@@ -59,13 +64,13 @@ app/
 |-- products/             # Product listing and detail pages
 |-- search/               # Product search
 |-- layout.tsx            # Root metadata, fonts, and store shell
-`-- page.tsx              # Brand landing page
+`-- page.tsx              # Landing page
 components/
 |-- home/                 # Landing-page sections
 |-- store/                # Commerce UI and cart state
 `-- ui/                   # Shared UI primitives
 lib/
-|-- corvex/               # Corvex API client, cookies, and cart helpers
+|-- corvex/               # Corvex API client, cookies, cart, workspace, and category helpers
 |-- hooks/                # React Query hooks
 |-- types/                # Account, CMS, and store types
 `-- image.ts              # Corvex/R2 image URL resolver
@@ -77,7 +82,7 @@ tests/integration/        # Live BFF integration tests
 
 | Route | Purpose |
 |---|---|
-| `/` | Brand landing page |
+| `/` | Landing page |
 | `/products` | Product catalog |
 | `/products/[handle]` | Product details, claim, and downloads |
 | `/categories/[slug]` | Category product listing |
@@ -128,9 +133,14 @@ Copy `.env.local.example` to `.env.local` and configure:
 |---|---|---|
 | `CORVEX_API_URL` | Yes | Server-only Corvex backend base URL |
 | `NEXT_PUBLIC_CORVEX_API_URL` | Yes | Public Corvex origin used for proxied product images |
-| `NEXT_PUBLIC_WORKSPACE_ID` | Yes | Corvex workspace/client portal slug |
+| `NEXT_PUBLIC_WORKSPACE_ID` | Yes | Corvex workspace/client portal slug — this deployment's store |
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | For paid checkout | Stripe publishable test or live key |
-| `NEXT_PUBLIC_SITE_NAME` | No | Store name shown in shared storefront UI |
+| `NEXT_PUBLIC_SITE_NAME` | No | Fallback store name if the workspace's real name can't be fetched |
+| `NEXT_PUBLIC_SITE_URL` | No | Base URL for metadata/canonical links |
+| `NEXT_PUBLIC_LOCALE` | No | `<html lang>` + number/date formatting locale (default `en`); `ar`/`he`/`fa`/`ur` switch the template to RTL |
+| `NEXT_PUBLIC_DEFAULT_CURRENCY` | No | Cosmetic currency label in the footer region indicator |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | No | Shows a floating WhatsApp contact button when set |
+| `NEXT_PUBLIC_INSTAGRAM_HANDLE` | No | Shows the homepage Instagram section when set (also needs post data in `lib/instagram-posts.ts`) |
 
 Do not expose Corvex member/cart tokens or Stripe secret keys through
 `NEXT_PUBLIC_*` variables.
@@ -168,15 +178,3 @@ Then run:
 ```bash
 pnpm test
 ```
-
-## Product Line
-
-The **Balrin** (بالرين) collection — 20 evening dresses across four color
-families (gold / ذهبي, silver / فضي, black / اسود, white / ابيض) and two
-lengths (long / طويل, short / قصير). Categories are derived from product tags
-(see `lib/corvex/categories.ts`) rather than a Corvex-managed category table —
-the public Corvex store API only exposes categories as read-only, and no MCP
-tool or write endpoint currently exists to create them.
-
-Prices are currently placeholder (0 TRY) and must be set to real values before
-public sale.

@@ -175,7 +175,7 @@ function PeekCarousel({
           <button
             key={i}
             onClick={() => goTo(i)}
-            aria-label={`الشريحة ${i + 1}`}
+            aria-label={`Slide ${i + 1}`}
             className={
               i === active
                 ? "h-1.5 w-6 rounded-full bg-mineral-white transition-all pointer-events-auto"
@@ -213,7 +213,6 @@ function HeroPanel({ slide, isActive }: { slide: HeroVideoSlide; isActive: boole
       <div className="grain-overlay" />
 
       <div
-        dir="rtl"
         className={
           isActive
             ? "relative h-full flex items-center py-14 sm:py-16 opacity-100 transition-opacity duration-500"
@@ -258,14 +257,14 @@ function HeroPanel({ slide, isActive }: { slide: HeroVideoSlide; isActive: boole
                 href="/products"
                 className="hero-btn group inline-flex items-center gap-2 px-7 py-4 bg-mineral-white text-graphite hover:bg-crystal-aqua transition-colors font-semibold text-[14px] rounded-full"
               >
-                تسوقي المجموعة
+                Shop the Collection
                 <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
               </Link>
               <Link
                 href="/#collection"
                 className="hero-btn inline-flex items-center gap-2 px-7 py-4 bg-white/10 border border-white/25 hover:bg-white/20 text-mineral-white transition-colors font-semibold text-[14px] rounded-full backdrop-blur-sm"
               >
-                اكتشفي LEVELSEVIN
+                Discover More
               </Link>
             </div>
           </div>

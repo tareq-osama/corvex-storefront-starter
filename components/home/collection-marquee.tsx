@@ -15,6 +15,8 @@ export function CollectionMarquee() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
+    if (COLLECTION_PHOTOS.length === 0) return;
+
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -33,6 +35,8 @@ export function CollectionMarquee() {
     return () => ctx.revert();
   }, []);
 
+  if (COLLECTION_PHOTOS.length === 0) return null;
+
   return (
     <section
       ref={sectionRef}
@@ -45,15 +49,15 @@ export function CollectionMarquee() {
           <div>
             <h2 className="font-display font-bold text-graphite text-3xl sm:text-4xl md:text-6xl tracking-[-0.02em] leading-[1.3]">
               <span className="block overflow-hidden pb-1">
-                <span className="ugc-line block">لقطات من</span>
+                <span className="ugc-line block">A closer look</span>
               </span>
               <span className="block overflow-hidden pb-1">
-                <span className="ugc-line block text-graphite">LEVELSEVIN</span>
+                <span className="ugc-line block text-graphite">at the collection.</span>
               </span>
             </h2>
           </div>
           <p className="ugc-body text-graphite/55 text-sm md:text-base leading-relaxed max-w-sm">
-            جولة سريعة داخل LEVELSEVIN — كل فستان بلونه وقصّته المميزة.
+            A quick tour through the shelves — every piece with its own look and detail.
           </p>
         </div>
       </div>

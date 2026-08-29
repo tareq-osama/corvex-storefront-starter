@@ -60,10 +60,10 @@ export default function AddressesPage() {
 
   function validate(): boolean {
     const errs: Record<string, string> = {}
-    if (!form.address_line1.trim()) errs.address_line1 = "مطلوب"
-    if (!form.city.trim()) errs.city = "مطلوب"
-    if (!form.postal_code.trim()) errs.postal_code = "مطلوب"
-    if (!form.country.trim()) errs.country = "مطلوب"
+    if (!form.address_line1.trim()) errs.address_line1 = "Required"
+    if (!form.city.trim()) errs.city = "Required"
+    if (!form.postal_code.trim()) errs.postal_code = "Required"
+    if (!form.country.trim()) errs.country = "Required"
     setErrors(errs)
     return Object.keys(errs).length === 0
   }
@@ -86,7 +86,7 @@ export default function AddressesPage() {
   }
 
   async function handleDelete(id: number) {
-    if (!confirm("هل تريدين حذف هذا العنوان؟")) return
+    if (!confirm("Delete this address?")) return
     await del.mutateAsync(id)
   }
 
@@ -106,19 +106,19 @@ export default function AddressesPage() {
             onClick={() => setMode("list")}
             className="text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
-            → العناوين
+            → Addresses
           </button>
           <span className="text-muted-foreground">/</span>
-          <h1 className="text-lg font-semibold">{mode === "add" ? "عنوان جديد" : "تعديل العنوان"}</h1>
+          <h1 className="text-lg font-semibold">{mode === "add" ? "New Address" : "Edit Address"}</h1>
         </div>
 
         <div className="max-w-md space-y-5">
           <div className="space-y-1.5">
-            <Label className="text-xs font-medium text-muted-foreground">التسمية (اختياري)</Label>
+            <Label className="text-xs font-medium text-muted-foreground">Label (optional)</Label>
             <Input
               value={label}
               onChange={(e) => setLabel(e.target.value)}
-              placeholder="المنزل، العمل، …"
+              placeholder="Home, Work, …"
               className="h-10"
             />
           </div>
@@ -132,7 +132,7 @@ export default function AddressesPage() {
               onChange={(e) => setIsDefault(e.target.checked)}
               className="rounded"
             />
-            تعيين كعنوان افتراضي
+            Set as default address
           </label>
 
           <div className="flex gap-3 pt-2">
@@ -141,10 +141,10 @@ export default function AddressesPage() {
               disabled={create.isPending || update.isPending}
               className="h-9"
             >
-              {create.isPending || update.isPending ? "جارٍ الحفظ…" : "حفظ العنوان"}
+              {create.isPending || update.isPending ? "Saving…" : "Save Address"}
             </Button>
             <Button variant="ghost" onClick={() => setMode("list")} className="h-9">
-              إلغاء
+              Cancel
             </Button>
           </div>
         </div>
@@ -155,16 +155,16 @@ export default function AddressesPage() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-xl font-semibold">العناوين</h1>
+        <h1 className="text-xl font-semibold">Addresses</h1>
         <Button onClick={openAdd} size="sm" className="h-8 gap-1.5">
           <Plus className="h-3.5 w-3.5" />
-          إضافة عنوان
+          Add Address
         </Button>
       </div>
 
       {addresses.length === 0 ? (
         <div className="text-center py-16 text-sm text-muted-foreground border border-dashed border-border rounded-xl">
-          لا توجد عناوين محفوظة بعد.
+          No addresses saved yet.
         </div>
       ) : (
         <div className="space-y-3">
@@ -183,7 +183,7 @@ export default function AddressesPage() {
                     {addr.is_default && (
                       <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-primary">
                         <BadgeCheck className="h-3 w-3" />
-                        افتراضي
+                        Default
                       </span>
                     )}
                   </p>
@@ -206,7 +206,7 @@ export default function AddressesPage() {
                     className="h-7 px-2 text-xs"
                     onClick={() => handleSetDefault(addr.id)}
                   >
-                    تعيين كافتراضي
+                    Set as Default
                   </Button>
                 )}
                 <Button

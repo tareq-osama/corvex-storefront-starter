@@ -32,9 +32,9 @@ interface MediaGalleryItem {
 /** Shown only if the "Hero Videos" CMS collection has no published items yet. */
 const FALLBACK_SLIDE: HeroVideoSlide = {
   id: 0,
-  eyebrow: "الجديد من LEVELSEVIN",
-  headingLines: ["لحظتكِ الأولى", "تبدأ من هنا."],
-  body: "تصاميم حصرية من LEVELSEVIN، بين الذهبي والفضي والأسود، اخترناها لتكون الفستان الذي يتذكره الحضور طويلًا بعد أن تنتهي الأمسية.",
+  eyebrow: "Welcome",
+  headingLines: ["Shop the", "collection."],
+  body: "Quality products, thoughtfully curated. Explore what's new and find something you'll love.",
   video: "/videos/hero-vid-1.mp4",
 }
 

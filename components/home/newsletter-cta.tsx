@@ -1,19 +1,15 @@
 "use client"
 
 import { useLayoutEffect, useRef, useState } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { toast } from "sonner"
 import { ArrowLeft, Check } from "lucide-react"
 import { gsap } from "@/lib/gsap"
-import { toProxiedImageSrc } from "@/lib/image"
-
-const NEWSLETTER_IMAGE = "/v/vault-uploads/1787862052755-i6qv32.png"
 
 const PERKS = [
-  "أول من يعلم بكل تصميم جديد من LEVELSEVIN",
-  "دعوات حصرية لعروض ومجموعات محدودة",
-  "خصومات خاصة بالمشتركين فقط",
+  "Be the first to know about new arrivals",
+  "Exclusive invites to limited-run drops",
+  "Subscriber-only discounts",
 ]
 
 export function NewsletterCta() {
@@ -47,7 +43,7 @@ export function NewsletterCta() {
     if (!email.trim()) return
     setSubmitting(true)
     setTimeout(() => {
-      toast.success("تم تسجيلك بنجاح — أهلًا بك في LEVELSEVIN.")
+      toast.success("You're subscribed — welcome!")
       setSubmitted(true)
       setSubmitting(false)
       setEmail("")
@@ -57,31 +53,20 @@ export function NewsletterCta() {
   return (
     <section ref={sectionRef} className="relative overflow-x-clip py-14 md:py-20">
       <div className="site-container">
-        <div className="grid overflow-hidden rounded-[32px] bg-graphite md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-          <div className="relative min-h-[240px] sm:min-h-[320px] overflow-hidden md:order-2 md:min-h-[520px]">
-            <Image
-              src={toProxiedImageSrc(NEWSLETTER_IMAGE) ?? NEWSLETTER_IMAGE}
-              alt=""
-              fill
-              unoptimized
-              sizes="(min-width: 1280px) 620px, (min-width: 768px) 52vw, 100vw"
-              className="object-cover object-top"
-            />
-          </div>
-
-          <div className="flex min-h-[360px] sm:min-h-[420px] flex-col justify-center p-6 sm:p-8 md:min-h-[520px] md:p-10 lg:p-14">
+        <div className="overflow-hidden rounded-[32px] bg-graphite">
+          <div className="flex min-h-[360px] sm:min-h-[420px] flex-col justify-center p-6 sm:p-8 md:min-h-[420px] md:p-10 lg:p-14">
             <h2 className="font-display text-2xl sm:text-3xl font-bold leading-[1.3] tracking-[-0.02em] text-mineral-white md:text-4xl lg:text-5xl">
               <span className="block overflow-hidden pb-1">
-                <span className="nl-line block">فستانك القادم</span>
+                <span className="nl-line block">Something new</span>
               </span>
               <span className="block overflow-hidden pb-1">
-                <span className="nl-line block">في انتظارك.</span>
+                <span className="nl-line block">is on the way.</span>
               </span>
             </h2>
 
             <p className="nl-body mt-5 max-w-md text-[15px] leading-relaxed text-white/80">
-              كوني أول من يعلم بكل تصميم جديد من LEVELSEVIN، واحصلي على
-              خصم ترحيبي عند الاشتراك.
+              Be the first to know about new arrivals, and get a welcome
+              discount when you subscribe.
             </p>
 
             <ul className="mt-7 space-y-3">
@@ -100,12 +85,13 @@ export function NewsletterCta() {
                 <div className="rounded-2xl border border-white/18 bg-white/14 p-4 text-white backdrop-blur-md">
                   <div className="mb-2 flex items-center gap-2 text-sm font-semibold">
                     <Check className="h-4 w-4" strokeWidth={2.5} />
-                    تم تسجيلك بنجاح.
+                    You're subscribed.
                   </div>
                   <p className="text-xs leading-relaxed text-white/72">
-                    فستانك القادم أقرب مما تتخيلين. في هذه الأثناء،{" "}
+                    We'll let you know as soon as there's something new. In the
+                    meantime,{" "}
                     <Link href="/products" className="font-semibold text-white underline underline-offset-4">
-                      تصفحي المجموعة كاملة
+                      browse the full collection
                     </Link>
                     .
                   </p>
@@ -113,7 +99,7 @@ export function NewsletterCta() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3">
                   <label htmlFor="newsletter-email" className="sr-only">
-                    البريد الإلكتروني
+                    Your email
                   </label>
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center rounded-2xl sm:rounded-full bg-white/90 p-1.5 shadow-[0_14px_38px_rgba(4,24,29,0.14)] backdrop-blur-md">
                     <input
@@ -122,7 +108,7 @@ export function NewsletterCta() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="بريدك الإلكتروني"
+                      placeholder="Your email"
                       className="min-h-10 flex-1 bg-transparent px-4 py-2 text-[13px] text-graphite placeholder:text-graphite/40 focus:outline-none"
                     />
                     <button
@@ -130,14 +116,14 @@ export function NewsletterCta() {
                       disabled={submitting}
                       className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-deep-teal px-5 text-[12px] font-semibold text-mineral-white transition-colors hover:bg-crystal-aqua hover:text-graphite disabled:opacity-60"
                     >
-                      {submitting ? "جارٍ الاشتراك..." : "اشتراك"}
+                      {submitting ? "Subscribing..." : "Subscribe"}
                       {!submitting && <ArrowLeft className="h-4 w-4" />}
                     </button>
                   </div>
                   <p className="text-[11px] text-white/56">
-                    تفضلين التصفح أولًا؟{" "}
+                    Prefer to browse first?{" "}
                     <Link href="/products" className="text-white underline underline-offset-4">
-                      تسوقي المجموعة
+                      Shop the collection
                     </Link>
                   </p>
                 </form>

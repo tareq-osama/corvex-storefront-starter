@@ -18,20 +18,20 @@ const PAYMENT_STYLES: Record<string, string> = {
 }
 
 const STATUS_LABELS: Record<string, string> = {
-  pending: "قيد الانتظار",
-  confirmed: "تم التأكيد",
-  processing: "قيد التجهيز",
-  shipped: "تم الشحن",
-  delivered: "تم التوصيل",
-  cancelled: "ملغي",
-  refunded: "تم الاسترداد",
+  pending: "Pending",
+  confirmed: "Confirmed",
+  processing: "Processing",
+  shipped: "Shipped",
+  delivered: "Delivered",
+  cancelled: "Cancelled",
+  refunded: "Refunded",
 }
 
 const PAYMENT_LABELS: Record<string, string> = {
-  pending: "قيد الانتظار",
-  paid: "مدفوع",
-  failed: "فشل الدفع",
-  refunded: "تم الاسترداد",
+  pending: "Pending",
+  paid: "Paid",
+  failed: "Payment Failed",
+  refunded: "Refunded",
 }
 
 export function OrderStatusBadge({ status, type = "order" }: { status: string; type?: "order" | "payment" }) {

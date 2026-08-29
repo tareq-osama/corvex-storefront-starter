@@ -8,28 +8,28 @@ import type { ReactNode } from "react"
 
 const FAQS: { q: string; a: ReactNode }[] = [
   {
-    q: "ما الذي يميز فساتين LEVELSEVIN؟",
-    a: "كل فستان مصمم ومطرّز يدويًا بعناية، بلمسات ذهبية وفضية وسوداء، ليمنحك إطلالة فاخرة تليق بأهم لحظاتك.",
+    q: "How long does shipping take?",
+    a: "Most orders ship within 1–3 business days. Delivery times vary by destination, and you'll see an estimated arrival window at checkout before you complete your order.",
   },
   {
-    q: "هل تتوفر الفساتين بمقاسات مختلفة؟",
-    a: "نعمل حاليًا على توفير جدول مقاسات مفصل لكل فستان. إذا كان لديك استفسار عن مقاس محدد قبل الطلب، يسعدنا مساعدتك.",
+    q: "Can I track my order?",
+    a: "Yes — once your order ships, you'll receive a confirmation with tracking details so you can follow it every step of the way.",
   },
   {
-    q: "ما الفرق بين القصّات الطويلة والقصيرة؟",
-    a: "الفساتين الطويلة تمنحك إطلالة رسمية تليق بالحفلات الكبرى وحفلات الزفاف، بينما الفساتين القصيرة تمنحك حضورًا عصريًا وخفيفًا يناسب السهرات الأقل رسمية.",
+    q: "What payment methods do you accept?",
+    a: "We accept all major credit and debit cards, along with other secure payment options available at checkout.",
   },
   {
-    q: "كيف أختار اللون المناسب لمناسبتي؟",
-    a: "الذهبي يمنحك حضورًا لافتًا ومهيبًا، الفضي يمنح أناقة كلاسيكية هادئة، والأسود خيار خالد يناسب كل المناسبات تقريبًا. يمكنك أيضًا الجمع بين أكثر من لون في نفس الفستان لإطلالة مميزة.",
+    q: "Can I return or exchange an item?",
+    a: "Absolutely. If something isn't right, reach out within our return window and we'll help you sort out a return or exchange.",
   },
   {
-    q: "هل يشمل الطلب التوصيل؟",
-    a: "نعم — يتوفر التوصيل لمعظم المناطق، وستظهر لك تفاصيل الشحن والمدة المتوقعة عند إتمام الطلب.",
+    q: "How do I know if an item is in stock?",
+    a: "Product pages always reflect live availability. If an item is shown as available, it's ready to order.",
   },
   {
-    q: "هل يمكنني إرجاع أو استبدال الفستان؟",
-    a: "نعمل على وضع سياسة استبدال وإرجاع واضحة قريبًا. لأي استفسار بخصوص طلب معين، يسعدنا التواصل معك مباشرة.",
+    q: "Do you ship internationally?",
+    a: "We ship to a wide range of destinations. Enter your address at checkout to see available shipping options and rates for your location.",
   },
 ]
 
@@ -61,10 +61,10 @@ export function FaqSection() {
         <div className="text-center mb-10 sm:mb-14">
           <h2 className="font-display font-bold text-graphite text-3xl sm:text-4xl md:text-5xl tracking-[-0.02em] leading-[1.3]">
             <span className="block overflow-hidden pb-1">
-              <span className="faq-line block">الأسئلة</span>
+              <span className="faq-line block">Frequently</span>
             </span>
             <span className="block overflow-hidden pb-1">
-              <span className="faq-line block text-graphite">الشائعة.</span>
+              <span className="faq-line block text-graphite">asked questions.</span>
             </span>
           </h2>
         </div>

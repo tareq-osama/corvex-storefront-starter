@@ -22,6 +22,8 @@ export function InstagramSection() {
   const gridRef = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {
+    if (INSTAGRAM_POSTS.length === 0) return
+
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -40,6 +42,8 @@ export function InstagramSection() {
     return () => ctx.revert()
   }, [])
 
+  if (INSTAGRAM_POSTS.length === 0) return null
+
   return (
     <section ref={sectionRef} className="relative overflow-x-clip py-20 md:py-28">
       <div className="site-container">
@@ -47,10 +51,10 @@ export function InstagramSection() {
           <div>
             <h2 className="font-display font-bold text-graphite text-3xl sm:text-4xl md:text-6xl leading-[1.3]">
               <span className="block overflow-hidden pb-1">
-                <span className="ig-line block">تابعينا على</span>
+                <span className="ig-line block">Follow us on</span>
               </span>
               <span className="block overflow-hidden pb-1">
-                <span className="ig-line block text-graphite">إنستغرام.</span>
+                <span className="ig-line block text-graphite">Instagram.</span>
               </span>
             </h2>
           </div>
@@ -77,7 +81,7 @@ export function InstagramSection() {
             >
               <Image
                 src={toProxiedImageSrc(post.src) ?? post.src}
-                alt="منشور من إنستغرام LEVELSEVIN"
+                alt="Instagram post"
                 fill
                 unoptimized
                 sizes="(min-width: 640px) 25vw, 50vw"

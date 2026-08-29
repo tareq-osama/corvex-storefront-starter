@@ -39,14 +39,14 @@ export function CategoryShowcase() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
           <div>
             <p className="cat-body text-[11px] font-semibold uppercase tracking-wide text-graphite/45 mb-3">
-              الفئات
+              Categories
             </p>
             <h2 className="font-display font-bold text-graphite text-3xl sm:text-4xl md:text-5xl leading-[1.3]">
               <span className="block overflow-hidden pb-1">
-                <span className="cat-line block">اكتشفي فستانك</span>
+                <span className="cat-line block">Shop by</span>
               </span>
               <span className="block overflow-hidden pb-1">
-                <span className="cat-line block text-graphite">المثالي.</span>
+                <span className="cat-line block text-graphite">category.</span>
               </span>
             </h2>
           </div>
@@ -54,7 +54,7 @@ export function CategoryShowcase() {
             href="/products"
             className="cat-body inline-flex items-center gap-1.5 text-sm font-semibold text-graphite hover:text-graphite/60 transition-colors shrink-0"
           >
-            عرض كل الفئات
+            View all categories
             <ArrowUpLeft className="h-4 w-4" />
           </Link>
         </div>
@@ -90,7 +90,7 @@ export function CategoryShowcase() {
                     </div>
                   </div>
                   <p className="mt-4 font-display text-xl font-semibold text-graphite">{cat.name}</p>
-                  <p className="text-xs text-graphite/45 mt-0.5">{cat.product_count} قطعة</p>
+                  <p className="text-xs text-graphite/45 mt-0.5">{cat.product_count} items</p>
                 </Link>
               ))}
         </div>

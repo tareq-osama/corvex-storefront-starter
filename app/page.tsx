@@ -20,34 +20,34 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "ما الذي يميز فساتين LEVELSEVIN؟",
+      name: "What makes your products stand out?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "كل فستان مصمم ومطرّز يدويًا بعناية، بلمسات ذهبية وفضية وسوداء، ليمنحك إطلالة فاخرة تليق بأهم لحظاتك.",
+        text: "Every product in our store is carefully selected and quality-checked, so you can shop with confidence.",
       },
     },
     {
       "@type": "Question",
-      name: "هل يمكنني اختيار المقاس المناسب لي؟",
+      name: "Can I get help finding the right product for me?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "نعمل على توفير جدول مقاسات مفصل لكل فستان قريبًا. للاستفسار عن مقاس محدد، تواصلي معنا مباشرة قبل إتمام الطلب.",
+        text: "Of course — if you have questions about a specific product, reach out to us directly before completing your order.",
       },
     },
     {
       "@type": "Question",
-      name: "هل التوصيل متاح لجميع المناطق؟",
+      name: "Is delivery available in my area?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "نعم، نوفر التوصيل لمعظم المناطق. ستظهر لك تفاصيل الشحن والمدة المتوقعة عند إتمام الطلب.",
+        text: "Yes, we offer delivery to most areas. Shipping details and estimated delivery times are shown at checkout.",
       },
     },
     {
       "@type": "Question",
-      name: "ما الفرق بين الفساتين الطويلة والقصيرة في المجموعة؟",
+      name: "What is your return policy?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "الفساتين الطويلة مثالية للحفلات الرسمية والمناسبات الكبرى، بينما الفساتين القصيرة تمنحك إطلالة عصرية وخفيفة تناسب السهرات الأقل رسمية.",
+        text: "If you're not satisfied with your order, contact us and we'll be happy to help with a return or exchange.",
       },
     },
   ],

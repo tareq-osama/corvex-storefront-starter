@@ -13,6 +13,8 @@ import { ShoppingBag, X } from "lucide-react"
 import { toProxiedImageSrc } from "@/lib/image"
 import type { CartItem } from "@/lib/types/store"
 
+const DEFAULT_CURRENCY = process.env.NEXT_PUBLIC_DEFAULT_CURRENCY || "USD"
+
 // ─── Single cart item row ─────────────────────────────────────────────────────
 
 function CartItemRow({
@@ -47,7 +49,7 @@ function CartItemRow({
       {/* Details */}
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium truncate leading-tight">
-          {item.product?.name ?? `فستان رقم ${item.product_id}`}
+          {item.product?.name ?? `Product #${item.product_id}`}
         </p>
         {item.variant && (
           <p className="text-xs text-muted-foreground mt-0.5">{item.variant.title}</p>
@@ -59,7 +61,7 @@ function CartItemRow({
             onClick={() => onRemove(item.id)}
             className="text-xs text-muted-foreground/60 hover:text-destructive transition-colors"
           >
-            إزالة
+            Remove
           </motion.button>
         </div>
       </div>
@@ -105,7 +107,7 @@ export function CartDrawer() {
   const isEmpty = items.length === 0
   const appliedCode = cart?.discount_code ?? null
   const discountAmount = cart?.discount_amount ?? 0
-  const currency = items[0]?.currency ?? "TRY"
+  const currency = items[0]?.currency ?? DEFAULT_CURRENCY
 
   return (
     <AnimatePresence>
@@ -133,13 +135,13 @@ export function CartDrawer() {
             className="fixed right-0 top-0 z-50 h-full w-full sm:max-w-md bg-background shadow-2xl flex flex-col"
             role="dialog"
             aria-modal="true"
-            aria-label="سلة المشتريات"
+            aria-label="Cart"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-5 pt-5 pb-4 border-b border-border flex-shrink-0">
               <div className="flex items-center gap-2">
                 <ShoppingBag className="h-4 w-4 text-muted-foreground" />
-                <span className="text-base font-semibold">السلة</span>
+                <span className="text-base font-semibold">Cart</span>
                 <AnimatePresence mode="wait">
                   {cart && cart.item_count > 0 && (
                     <motion.span
@@ -159,7 +161,7 @@ export function CartDrawer() {
                 whileTap={{ scale: 0.9 }}
                 onClick={closeDrawer}
                 className="h-8 w-8 flex items-center justify-center rounded-full hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
-                aria-label="إغلاق السلة"
+                aria-label="Close cart"
               >
                 <X className="h-4 w-4" />
               </motion.button>
@@ -194,11 +196,11 @@ export function CartDrawer() {
                       <ShoppingBag className="h-7 w-7 text-muted-foreground/40" />
                     </motion.div>
                     <div>
-                      <p className="text-sm font-medium">سلتك فارغة</p>
-                      <p className="text-xs text-muted-foreground mt-1">أضيفي فستانك المفضل لتبدئي</p>
+                      <p className="text-sm font-medium">Your cart is empty</p>
+                      <p className="text-xs text-muted-foreground mt-1">Add your favorite products to get started</p>
                     </div>
                     <Button variant="outline" size="sm" onClick={closeDrawer} asChild>
-                      <Link href="/products">تصفحي المنتجات</Link>
+                      <Link href="/products">Browse Products</Link>
                     </Button>
                   </motion.div>
                 ) : (
@@ -224,7 +226,7 @@ export function CartDrawer() {
                       {/* Totals */}
                       <div className="space-y-1.5 text-sm">
                         <div className="flex justify-between text-muted-foreground">
-                          <span>المجموع الفرعي</span>
+                          <span>Subtotal</span>
                           <PriceDisplay price={cart!.subtotal} currency={currency} size="sm" />
                         </div>
                         <AnimatePresence>
@@ -235,28 +237,28 @@ export function CartDrawer() {
                               exit={{ opacity: 0, height: 0 }}
                               className="flex justify-between text-primary"
                             >
-                              <span>الخصم</span>
+                              <span>Discount</span>
                               <span>−<PriceDisplay price={discountAmount} currency={currency} size="sm" /></span>
                             </motion.div>
                           )}
                         </AnimatePresence>
                         <div className="flex justify-between font-semibold text-base pt-2 border-t border-border">
-                          <span>الإجمالي</span>
+                          <span>Total</span>
                           <PriceDisplay price={cart!.total} currency={currency} size="sm" className="font-semibold text-base" />
                         </div>
                       </div>
 
                       <p className="text-xs text-muted-foreground">
-                        الشحن والضرائب تُحتسب عند الدفع.
+                        Shipping and taxes calculated at checkout.
                       </p>
 
                       <div className="grid grid-cols-2 gap-2 pt-1">
                         <Button variant="outline" className="w-full" onClick={closeDrawer} asChild>
-                          <Link href="/cart">عرض السلة</Link>
+                          <Link href="/cart">View Cart</Link>
                         </Button>
                         <motion.div whileTap={{ scale: 0.97 }} className="w-full">
                           <Button className="w-full" onClick={handleCheckout}>
-                            الدفع
+                            Checkout
                           </Button>
                         </motion.div>
                       </div>

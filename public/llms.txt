@@ -1,27 +1,13 @@
-# LEVELSEVIN
-> دار أزياء متخصصة في فساتين السهرة الفاخرة — Luxury evening-dress boutique.
+# Storefront
 
-LEVELSEVIN specializes in فساتين السهرة (evening/gala dresses). Its flagship line, Balrin (بالرين), features long and short evening gowns in gold, silver, black, and white — designed for weddings, galas, and formal occasions. Available for purchase online.
+> A storefront built on Corvex CMS — a headless commerce and content platform.
 
-## Products
-
-### Balrin Collection (مجموعة بالرين)
-20 designs across four color families — gold (ذهبي), silver (فضي), black (اسود), and white (ابيض) — in both long (طويل) and short (قصير) cuts.
-
-## Key facts
-- Category: women's evening wear / gala dresses
-- Line: Balrin (بالرين)
-- Color families: gold, silver, black, white (and combinations)
-- Lengths: long and short
-- Currency: TRY
+This site's products, pages, and content are managed by the store owner through their Corvex CMS dashboard and served through this template. Product names, descriptions, and categories reflect that store's own catalog, not this template's default content.
 
 ## Site structure
-- /: Homepage — brand story, featured collection, FAQ, newsletter
+- /: Homepage — featured collection and store highlights
 - /products: Full product catalog with filtering and sorting
-- /products/[handle]: Individual dress pages with details and purchase options
-- /categories/[gold|silver|black|white|short|long]: Browse by color family or length
-- /login: Customer login
-- /account: Order history and account management
-
-## Brand
-LEVELSEVIN is a boutique fashion house built around one idea: an evening dress should be as memorable as the night it's worn. The Balrin collection brings together rich gold, silver, and black tones with careful tailoring for both long, formal silhouettes and shorter, modern cuts.
+- /categories/[slug]: Category browsing
+- /search: Product search
+- /cart, /checkout: Purchase flow
+- /account: Order history, addresses, digital downloads

@@ -84,7 +84,7 @@
   --radius-md: calc(var(--radius) - 4px);
   --radius-sm: calc(var(--radius) - 8px);
 
-  /* ===== LEVELSEVIN brand palette — black / white only ===== */
+  /* ===== Default template palette — monochrome chrome, ivory/black/white ===== */
   --color-crystal-aqua: #f0ede6;
   --color-deep-teal: #000000;
   --color-deep-teal-dark: #000000;
@@ -92,14 +92,15 @@
   --color-ice-silver: #e0ded8;
   --color-graphite: #111111;
 
-  /* ===== dress color-family accents — black only, no hues ===== */
-  --color-citrus: #000000;
-  --color-berry: #000000;
-  --color-tropical: #000000;
-  --color-mint: #000000;
-  --color-restore-blue: #000000;
+  /* ===== Product color-tag accents (see lib/product-accent.ts) — real hues so
+     a color-tagged product's placeholder card is actually distinguishable ===== */
+  --color-citrus: #c7822e;
+  --color-berry: #a83b5c;
+  --color-tropical: #2c8c8c;
+  --color-mint: #3f9169;
+  --color-restore-blue: #3a6ea5;
 
-  --font-display: var(--font-sans, "IBM Plex Sans Arabic", system-ui, sans-serif);
+  --font-display: var(--font-sans, "Inter", system-ui, sans-serif);
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
   --animate-marquee: marquee 36s linear infinite;
@@ -167,13 +168,13 @@ body {
 body {
   background: hsl(var(--background));
   color: hsl(var(--foreground));
-  font-family: var(--font-sans, "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif);
+  font-family: var(--font-sans, "Inter", system-ui, -apple-system, sans-serif);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .font-display {
-  font-family: var(--font-display, "IBM Plex Sans Arabic", system-ui, sans-serif);
+  font-family: var(--font-display, "Inter", system-ui, sans-serif);
 }
 
 /* Letter-spacing must always be 0 — no tracking utility anywhere overrides this. */

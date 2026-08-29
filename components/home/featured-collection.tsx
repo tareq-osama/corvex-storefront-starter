@@ -99,18 +99,18 @@ export function FeaturedCollection() {
             <div>
               <h2 className="font-display font-bold text-graphite text-3xl sm:text-4xl md:text-6xl tracking-[-0.02em] leading-[1.3]">
                 <span className="block overflow-hidden pb-1">
-                  <span className="lineup-line block">مختارات</span>
+                  <span className="lineup-line block">Featured</span>
                 </span>
                 <span className="block overflow-hidden pb-1">
                   <span className="lineup-line block text-graphite">
-                    LEVELSEVIN
+                    picks.
                   </span>
                 </span>
               </h2>
             </div>
             <p className="lineup-sub text-graphite/55 text-sm md:text-base leading-relaxed max-w-sm">
-              تصاميم مختارة من LEVELSEVIN — فساتين سهرة طويلة وقصيرة بلمسات
-              ذهبية وفضية وسوداء، لكل مناسبة تستحق إطلالة مميزة.
+              A curated edit of our favorite pieces — handpicked for quality,
+              versatility, and everyday appeal.
             </p>
           </div>
         </div>
@@ -145,20 +145,20 @@ export function FeaturedCollection() {
           <div className="site-container">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-14 gap-4 sm:gap-6">
               <div>
-                <div className="section-label mb-4 sm:mb-6">المجموعة كاملة</div>
+                <div className="section-label mb-4 sm:mb-6">Full Collection</div>
                 <h2 className="font-display font-bold text-graphite text-3xl sm:text-4xl md:text-5xl tracking-[-0.02em] leading-[1.3]">
                   <span className="block overflow-hidden pb-1">
-                    <span className="rest-line block">اكتشفي كل</span>
+                    <span className="rest-line block">Explore the</span>
                   </span>
                   <span className="block overflow-hidden pb-1">
                     <span className="rest-line block text-graphite">
-                      فساتين LEVELSEVIN.
+                      entire collection.
                     </span>
                   </span>
                 </h2>
               </div>
               <p className="rest-sub text-graphite/55 text-sm md:text-base leading-relaxed max-w-sm">
-                تصاميم حصرية — كل فستان بقصّته وتفاصيله الخاصة.
+                Every item in our catalog — each with its own design and details.
               </p>
             </div>
           </div>

@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
@@ -10,33 +9,23 @@ import { useCartContext } from "./cart-context"
 import { BrandMark } from "./brand-mark"
 import { useSession, useLogout } from "@/lib/hooks/use-auth"
 import { useProductSearch } from "@/lib/hooks/use-products"
+import { useCategories } from "@/lib/hooks/use-categories"
 import { toProxiedImageSrc } from "@/lib/image"
-import { getDressMeta } from "@/lib/dress-meta"
+import { getProductAccent } from "@/lib/product-accent"
 import { PriceDisplay } from "./price-display"
-import { Search, ShoppingBag, Menu, X, User, ArrowLeft, ArrowUpLeft, ChevronDown, Gem } from "lucide-react"
+import { Search, ShoppingBag, Menu, X, User, ArrowLeft, ArrowUpLeft, ChevronDown, Package } from "lucide-react"
 import type { StoreProduct } from "@/lib/types/store"
+import type { WorkspaceInfo } from "@/lib/corvex/workspace"
 
 const NAV_ITEMS = [
-  { title: "الرئيسية", href: "/" },
-  { title: "المتجر", href: "/products", hasMegaMenu: true },
-  { title: "تشكيلاتنا", href: "/#collection" },
-  { title: "قصتنا", href: "/#story" },
+  { title: "Home", href: "/" },
+  { title: "Shop", href: "/products", hasMegaMenu: true },
+  { title: "Our Collection", href: "/#collection" },
+  { title: "Our Story", href: "/#story" },
 ]
 
-const SHOP_BY_COLOR = [
-  { title: "ذهبي", href: "/categories/gold" },
-  { title: "فضي", href: "/categories/silver" },
-  { title: "أسود", href: "/categories/black" },
-  { title: "أبيض", href: "/categories/white" },
-]
-
-const SHOP_BY_LENGTH = [
-  { title: "فساتين طويلة", href: "/categories/long" },
-  { title: "فساتين قصيرة", href: "/categories/short" },
-]
-
-function SearchResultCard({ product, onClick }: { product: StoreProduct; onClick: () => void }) {
-  const meta = getDressMeta(product)
+function SearchResultCard({ product, onClick, brandName }: { product: StoreProduct; onClick: () => void; brandName: string }) {
+  const meta = getProductAccent(product)
   const imageSrc = product.thumbnail_url ? toProxiedImageSrc(product.thumbnail_url) ?? product.thumbnail_url : null
 
   return (
@@ -56,11 +45,11 @@ function SearchResultCard({ product, onClick }: { product: StoreProduct; onClick
           />
         ) : (
           <div className="flex h-full items-center justify-center">
-            <Gem className={cn("h-6 w-6", meta.accent)} strokeWidth={1.25} fill="currentColor" fillOpacity={0.12} />
+            <Package className={cn("h-6 w-6", meta.accent)} strokeWidth={1.25} fill="currentColor" fillOpacity={0.12} />
           </div>
         )}
       </div>
-      <p className="mt-1.5 text-[10px] font-medium uppercase tracking-wide text-graphite/40">LEVELSEVIN</p>
+      <p className="mt-1.5 text-[10px] font-medium uppercase tracking-wide text-graphite/40">{brandName}</p>
       <h4 className="text-[12.5px] font-semibold text-graphite leading-snug truncate">{product.name}</h4>
       <PriceDisplay price={product.price} currency={product.currency} size="sm" className="mt-0.5 text-[11px] [&_span]:text-[11px] [&_span]:font-semibold" />
     </Link>
@@ -69,20 +58,18 @@ function SearchResultCard({ product, onClick }: { product: StoreProduct; onClick
 
 const MEGA_MENU_PROMOS = [
   {
-    title: "المختارات المميزة",
-    subtitle: "أحدث ما أضيف إلى المجموعة",
+    title: "Featured Picks",
+    subtitle: "The newest additions to the collection",
     href: "/products?featured=true",
-    image: "/v/vault-uploads/1787862059133-ufvjpg.png",
   },
   {
-    title: "المجموعة كاملة",
-    subtitle: "تصاميم حصرية",
+    title: "Full Collection",
+    subtitle: "Browse everything we offer",
     href: "/products",
-    image: "/v/vault-uploads/1787862061204-vlkhki.png",
   },
 ]
 
-export function StoreHeader() {
+export function StoreHeader({ workspace }: { workspace: WorkspaceInfo }) {
   const pathname = usePathname()
   const router = useRouter()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -102,6 +89,12 @@ export function StoreHeader() {
 
   const { data: searchResults, isFetching: isSearching } = useProductSearch(debouncedQuery)
   const searchProducts = searchResults?.products.slice(0, 6) ?? []
+
+  const { data: categoriesData } = useCategories()
+  const categories = categoriesData?.categories ?? []
+  const categoryMidpoint = Math.ceil(categories.length / 2)
+  const categoriesColA = categories.slice(0, categoryMidpoint)
+  const categoriesColB = categories.slice(categoryMidpoint)
 
   // Debounce the query before it hits the search API.
   useEffect(() => {
@@ -217,7 +210,14 @@ export function StoreHeader() {
         <div className="flex h-16 items-center justify-between gap-4">
           {/* Logo / Brand */}
           <Link href="/" className="flex items-center shrink-0">
-            <BrandMark className="h-4 sm:h-5" variant={isOverlay ? "light" : "dark"} />
+            <BrandMark
+              className="h-4 sm:h-5"
+              variant={isOverlay ? "light" : "dark"}
+              name={workspace.name}
+              logoUrl={workspace.logo_url}
+              logoLightUrl={workspace.logo_light_url}
+              logoDarkUrl={workspace.logo_dark_url}
+            />
           </Link>
 
           {/* Desktop Nav */}
@@ -266,7 +266,7 @@ export function StoreHeader() {
               onClick={() => setSearchOpen(v => !v)}
             >
               <Search className="h-4 w-4" />
-              <span className="sr-only">بحث</span>
+              <span className="sr-only">Search</span>
             </Button>
 
             <Button
@@ -286,28 +286,28 @@ export function StoreHeader() {
                   {itemCount > 99 ? "99+" : itemCount}
                 </span>
               )}
-              <span className="sr-only">سلة المشتريات</span>
+              <span className="sr-only">Cart</span>
             </Button>
 
             {member ? (
               <>
                 <Button variant="ghost" size="sm" className={cn("h-9 text-[13px] rounded-full hidden sm:inline-flex transition-all duration-500", isOverlay ? "bg-white/30 border-white/40 hover:bg-white/50 text-white" : "bg-graphite/[0.03] border-graphite/[0.06] hover:bg-graphite/[0.06] text-graphite")} asChild>
                   <Link href="/account" className="flex items-center gap-1.5">
-                    <User className="h-3.5 w-3.5" /> حسابي
+                    <User className="h-3.5 w-3.5" /> My Account
                   </Link>
                 </Button>
                 <Button variant="ghost" size="sm" className={cn("h-9 text-[13px] rounded-full hidden sm:inline-flex transition-all duration-500", isOverlay ? "bg-white/30 border-white/40 hover:bg-white/50 text-white" : "bg-graphite/[0.03] border-graphite/[0.06] hover:bg-graphite/[0.06] text-graphite")} onClick={handleSignOut}>
-                  تسجيل الخروج
+                  Log Out
                 </Button>
               </>
             ) : (
               <>
                 <Button variant="ghost" size="sm" className={cn("h-9 text-[13px] rounded-full hidden sm:inline-flex transition-all duration-500", isOverlay ? "bg-white/30 border-white/40 hover:bg-white/50 text-white" : "bg-graphite/[0.03] border-graphite/[0.06] hover:bg-graphite/[0.06] text-graphite")} asChild>
-                  <Link href="/login">تسجيل الدخول</Link>
+                  <Link href="/login">Log In</Link>
                 </Button>
                 <Button size="sm" className="h-9 text-[13px] rounded-full bg-crystal-aqua text-graphite hover:bg-deep-teal hover:text-mineral-white hidden sm:inline-flex" asChild>
                   <Link href="/products" className="flex items-center gap-1.5">
-                    تسوقي الآن <ArrowLeft className="h-3.5 w-3.5" />
+                    Shop Now <ArrowLeft className="h-3.5 w-3.5" />
                   </Link>
                 </Button>
               </>
@@ -328,7 +328,7 @@ export function StoreHeader() {
           </div>
         </div>
 
-        {/* Mega menu: المتجر */}
+        {/* Mega menu: Shop */}
         {shopMenuOpen && (
           <div
             className="hidden md:block absolute inset-x-0 top-full border-t border-graphite/[0.06] bg-mineral-white shadow-[0_24px_50px_rgba(17,17,17,0.08)]"
@@ -338,45 +338,56 @@ export function StoreHeader() {
             <div className="site-container grid grid-cols-[1fr_1fr_2fr] gap-10 py-10">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-graphite/45 mb-4">
-                  حسب اللون
+                  Categories
                 </p>
                 <ul className="space-y-2.5">
-                  {SHOP_BY_COLOR.map(item => (
-                    <li key={item.href}>
+                  {categories.length > 0 ? (
+                    categoriesColA.map(category => (
+                      <li key={category.slug}>
+                        <Link
+                          href={`/categories/${category.slug}`}
+                          onClick={() => setShopMenuOpen(false)}
+                          className="text-sm text-graphite/70 hover:text-graphite transition-colors"
+                        >
+                          {category.name}
+                        </Link>
+                      </li>
+                    ))
+                  ) : (
+                    <li>
                       <Link
-                        href={item.href}
+                        href="/products"
                         onClick={() => setShopMenuOpen(false)}
                         className="text-sm text-graphite/70 hover:text-graphite transition-colors"
                       >
-                        {item.title}
+                        Shop All
                       </Link>
                     </li>
-                  ))}
+                  )}
                 </ul>
               </div>
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-graphite/45 mb-4">
-                  حسب القصّة
-                </p>
-                <ul className="space-y-2.5">
-                  {SHOP_BY_LENGTH.map(item => (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        onClick={() => setShopMenuOpen(false)}
-                        className="text-sm text-graphite/70 hover:text-graphite transition-colors"
-                      >
-                        {item.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                {categoriesColB.length > 0 && (
+                  <ul className="space-y-2.5">
+                    {categoriesColB.map(category => (
+                      <li key={category.slug}>
+                        <Link
+                          href={`/categories/${category.slug}`}
+                          onClick={() => setShopMenuOpen(false)}
+                          className="text-sm text-graphite/70 hover:text-graphite transition-colors"
+                        >
+                          {category.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <Link
                   href="/products"
                   onClick={() => setShopMenuOpen(false)}
                   className="inline-block mt-6 text-sm font-semibold text-graphite hover:text-graphite/60 transition-colors"
                 >
-                  كل الفساتين
+                  All Products
                 </Link>
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -385,22 +396,11 @@ export function StoreHeader() {
                     key={promo.href}
                     href={promo.href}
                     onClick={() => setShopMenuOpen(false)}
-                    className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-graphite/[0.04]"
+                    className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl bg-graphite p-4"
                   >
-                    <Image
-                      src={toProxiedImageSrc(promo.image) ?? promo.image}
-                      alt={promo.title}
-                      fill
-                      unoptimized
-                      sizes="220px"
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-4">
-                      <p className="font-display font-semibold text-white text-base leading-[1.3]">{promo.title}</p>
-                      <p className="text-[11px] text-white/70 mt-0.5">{promo.subtitle}</p>
-                    </div>
-                    <ArrowUpLeft className="absolute top-3 end-3 h-4 w-4 text-white/80" />
+                    <p className="font-display font-semibold text-white text-base leading-[1.3]">{promo.title}</p>
+                    <p className="text-[11px] text-white/70 mt-0.5">{promo.subtitle}</p>
+                    <ArrowUpLeft className="absolute top-3 end-3 h-4 w-4 text-white/80 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </Link>
                 ))}
               </div>
@@ -416,13 +416,13 @@ export function StoreHeader() {
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="ابحثي عن فستان..."
+                placeholder="Search products..."
                 className="w-full h-11 ps-4 pe-11 text-[15px] rounded-full border border-graphite/[0.08] bg-white focus:outline-none focus:ring-2 focus:ring-crystal-aqua"
               />
               <button
                 type="button"
                 onClick={closeSearch}
-                aria-label="إغلاق البحث"
+                aria-label="Close search"
                 className="absolute end-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full text-graphite/40 hover:bg-graphite/[0.06] hover:text-graphite transition-colors"
               >
                 <X className="h-4 w-4" />
@@ -445,7 +445,7 @@ export function StoreHeader() {
                   <>
                     <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 p-4">
                       {searchProducts.map((product) => (
-                        <SearchResultCard key={product.id} product={product} onClick={closeSearch} />
+                        <SearchResultCard key={product.id} product={product} onClick={closeSearch} brandName={workspace.name} />
                       ))}
                     </div>
                     <button
@@ -453,12 +453,12 @@ export function StoreHeader() {
                       onClick={submitSearch}
                       className="block w-full border-t border-graphite/[0.06] py-3 text-center text-[13px] font-semibold text-graphite hover:bg-graphite/[0.03] transition-colors"
                     >
-                      عرض كل النتائج لـ «{debouncedQuery}»
+                      View all results for &ldquo;{debouncedQuery}&rdquo;
                     </button>
                   </>
                 ) : (
                   <p className="p-4 text-center text-sm text-graphite/45">
-                    لا توجد نتائج لـ «{debouncedQuery}»
+                    No results found for &ldquo;{debouncedQuery}&rdquo;
                   </p>
                 )}
               </div>
@@ -479,7 +479,7 @@ export function StoreHeader() {
     >
       <div className="flex h-16 items-center justify-between px-6 border-b border-graphite/[0.06]">
         <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center">
-          <BrandMark className="h-5" />
+          <BrandMark className="h-5" name={workspace.name} logoUrl={workspace.logo_url} />
         </Link>
         <Button
           variant="ghost"
@@ -488,7 +488,7 @@ export function StoreHeader() {
           onClick={() => setMobileMenuOpen(false)}
         >
           <X className="h-4 w-4" />
-          <span className="sr-only">إغلاق القائمة</span>
+          <span className="sr-only">Close menu</span>
         </Button>
       </div>
 
@@ -511,11 +511,11 @@ export function StoreHeader() {
           ))}
           {member ? (
             <>
-              <Link href="/account" onClick={() => setMobileMenuOpen(false)} className="block px-4 py-3.5 text-2xl font-display font-semibold rounded-2xl text-graphite hover:bg-graphite/[0.03] transition-colors">حسابي</Link>
-              <button onClick={handleSignOut} className="block w-full text-right px-4 py-3.5 text-2xl font-display font-semibold rounded-2xl text-destructive hover:bg-graphite/[0.03] transition-colors">تسجيل الخروج</button>
+              <Link href="/account" onClick={() => setMobileMenuOpen(false)} className="block px-4 py-3.5 text-2xl font-display font-semibold rounded-2xl text-graphite hover:bg-graphite/[0.03] transition-colors">My Account</Link>
+              <button onClick={handleSignOut} className="block w-full text-right px-4 py-3.5 text-2xl font-display font-semibold rounded-2xl text-destructive hover:bg-graphite/[0.03] transition-colors">Log Out</button>
             </>
           ) : (
-            <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="block px-4 py-3.5 text-2xl font-display font-semibold rounded-2xl text-graphite hover:bg-graphite/[0.03] transition-colors">تسجيل الدخول</Link>
+            <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="block px-4 py-3.5 text-2xl font-display font-semibold rounded-2xl text-graphite hover:bg-graphite/[0.03] transition-colors">Log In</Link>
           )}
         </div>
 
@@ -524,7 +524,7 @@ export function StoreHeader() {
           onClick={() => setMobileMenuOpen(false)}
           className="mt-auto flex items-center justify-center gap-2 px-4 py-4 text-base font-semibold rounded-full bg-crystal-aqua text-graphite hover:bg-deep-teal hover:text-mineral-white"
         >
-          تسوقي الآن <ArrowLeft className="h-4 w-4" />
+          Shop Now <ArrowLeft className="h-4 w-4" />
         </Link>
       </nav>
     </div>

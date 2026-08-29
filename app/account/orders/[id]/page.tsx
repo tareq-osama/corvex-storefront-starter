@@ -7,7 +7,10 @@ import { OrderStatusBadge } from "@/components/store/order-status-badge"
 import { PriceDisplay } from "@/components/store/price-display"
 import { useOrder } from "@/lib/hooks/use-orders"
 import { toProxiedImageSrc } from "@/lib/image"
+import { getLocale } from "@/lib/locale"
 import type { ShippingAddressSnapshot } from "@/lib/types/account"
+
+const DEFAULT_CURRENCY = process.env.NEXT_PUBLIC_DEFAULT_CURRENCY || "USD"
 
 function AddressBlock({ address, label }: { address: ShippingAddressSnapshot | null; label: string }) {
   if (!address) return null
@@ -45,9 +48,9 @@ export default function OrderDetailPage({
   if (isError || !data?.order) {
     return (
       <div className="text-center py-20 space-y-4">
-        <p className="text-muted-foreground">الطلب غير موجود.</p>
+        <p className="text-muted-foreground">Order not found.</p>
         <Button variant="outline" size="sm" asChild>
-          <Link href="/account/orders">العودة إلى الطلبات</Link>
+          <Link href="/account/orders">Back to Orders</Link>
         </Button>
       </div>
     )
@@ -55,7 +58,7 @@ export default function OrderDetailPage({
 
   const order = data.order
   const items = order.items ?? []
-  const currency = order.currency ?? "TRY"
+  const currency = order.currency ?? DEFAULT_CURRENCY
 
   return (
     <div>
@@ -65,10 +68,10 @@ export default function OrderDetailPage({
           href="/account/orders"
           className="text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
-          → الطلبات
+          → Orders
         </Link>
         <span className="text-muted-foreground">/</span>
-        <h1 className="text-lg font-semibold">الطلب رقم {order.order_number}</h1>
+        <h1 className="text-lg font-semibold">Order #{order.order_number}</h1>
       </div>
 
       {/* Status row */}
@@ -76,7 +79,7 @@ export default function OrderDetailPage({
         <OrderStatusBadge status={order.status} />
         <OrderStatusBadge status={order.payment_status} type="payment" />
         <span className="text-xs text-muted-foreground mr-auto">
-          تم الطلب في {new Date(order.created_at).toLocaleDateString("ar", {
+          Ordered on {new Date(order.created_at).toLocaleDateString(getLocale(), {
             year: "numeric", month: "long", day: "numeric",
           })}
         </span>
@@ -85,7 +88,7 @@ export default function OrderDetailPage({
       {/* Items */}
       <div className="border border-border rounded-xl overflow-hidden mb-6">
         <div className="px-4 py-3 border-b border-border bg-muted/40">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">المنتجات</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Products</p>
         </div>
         <div className="divide-y divide-border">
           {items.map((item) => {
@@ -110,13 +113,13 @@ export default function OrderDetailPage({
                   {item.variant_title && (
                     <p className="text-xs text-muted-foreground mt-0.5">{item.variant_title}</p>
                   )}
-                  <p className="text-xs text-muted-foreground mt-1">الكمية: {item.quantity}</p>
+                  <p className="text-xs text-muted-foreground mt-1">Qty: {item.quantity}</p>
                 </div>
 
                 <div className="text-right shrink-0">
                   <PriceDisplay price={item.total} currency={item.currency ?? currency} size="sm" className="font-medium" />
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    <PriceDisplay price={item.unit_price} currency={item.currency ?? currency} size="sm" /> للقطعة
+                    <PriceDisplay price={item.unit_price} currency={item.currency ?? currency} size="sm" /> each
                   </p>
                 </div>
               </div>
@@ -129,32 +132,32 @@ export default function OrderDetailPage({
       <div className="grid sm:grid-cols-2 gap-6">
         {/* Totals */}
         <div className="border border-border rounded-xl p-4 space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-3">الملخص</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-3">Summary</p>
           <div className="space-y-1.5 text-sm">
             <div className="flex justify-between">
-              <span className="text-muted-foreground">المجموع الفرعي</span>
+              <span className="text-muted-foreground">Subtotal</span>
               <PriceDisplay price={order.subtotal} currency={currency} size="sm" />
             </div>
             {Number(order.discount_amount) > 0 && (
               <div className="flex justify-between text-green-600 dark:text-green-400">
-                <span>الخصم</span>
+                <span>Discount</span>
                 <span>−<PriceDisplay price={order.discount_amount} currency={currency} size="sm" /></span>
               </div>
             )}
             {Number(order.shipping_amount) > 0 && (
               <div className="flex justify-between">
-                <span className="text-muted-foreground">الشحن</span>
+                <span className="text-muted-foreground">Shipping</span>
                 <PriceDisplay price={order.shipping_amount} currency={currency} size="sm" />
               </div>
             )}
             {Number(order.tax_amount) > 0 && (
               <div className="flex justify-between">
-                <span className="text-muted-foreground">الضريبة</span>
+                <span className="text-muted-foreground">Tax</span>
                 <PriceDisplay price={order.tax_amount} currency={currency} size="sm" />
               </div>
             )}
             <div className="flex justify-between border-t border-border pt-2 font-semibold">
-              <span>الإجمالي</span>
+              <span>Total</span>
               <PriceDisplay price={order.total} currency={currency} size="sm" className="font-semibold" />
             </div>
           </div>
@@ -163,20 +166,20 @@ export default function OrderDetailPage({
         {/* Addresses */}
         <div className="border border-border rounded-xl p-4 space-y-4">
           {order.shipping_address && (
-            <AddressBlock address={order.shipping_address} label="عنوان الشحن" />
+            <AddressBlock address={order.shipping_address} label="Shipping Address" />
           )}
           {order.billing_address && (
-            <AddressBlock address={order.billing_address} label="الفواتير" />
+            <AddressBlock address={order.billing_address} label="Billing" />
           )}
           {!order.shipping_address && !order.billing_address && (
-            <p className="text-sm text-muted-foreground">لا يوجد عنوان مسجّل (طلب رقمي).</p>
+            <p className="text-sm text-muted-foreground">No address on file (digital order).</p>
           )}
         </div>
       </div>
 
       <div className="mt-6 flex gap-3">
         <Button variant="outline" size="sm" asChild>
-          <Link href="/products">متابعة التسوق</Link>
+          <Link href="/products">Continue Shopping</Link>
         </Button>
       </div>
     </div>

@@ -4,20 +4,17 @@ import { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { ArrowLeft, MapPin } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useSession, useLogout } from "@/lib/hooks/use-auth";
+import { useCategories } from "@/lib/hooks/use-categories";
 import { BrandMark } from "./brand-mark";
 import { PaymentIcons } from "./payment-icons";
 import { RegionSwitcher } from "./region-switcher";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
+import type { WorkspaceInfo } from "@/lib/corvex/workspace";
 
-const SHOP_LINKS = [
-  { title: "ذهبي", href: "/categories/gold" },
-  { title: "فضي", href: "/categories/silver" },
-  { title: "أسود", href: "/categories/black" },
-  { title: "أبيض", href: "/categories/white" },
-  { title: "كل الفساتين", href: "/products" },
-];
+const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+const INSTAGRAM_HANDLE = process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE;
 
 function InstagramGlyph({ className }: { className?: string }) {
   return (
@@ -55,7 +52,7 @@ function WhatsappGlyph({ className }: { className?: string }) {
   );
 }
 
-export function StoreFooter() {
+export function StoreFooter({ workspace }: { workspace: WorkspaceInfo }) {
   const router = useRouter();
   const { data: session } = useSession();
   const logout = useLogout();
@@ -63,6 +60,8 @@ export function StoreFooter() {
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const footerRef = useRef<HTMLElement>(null);
+  const { data: categoriesData } = useCategories();
+  const categories = categoriesData?.categories ?? [];
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -94,7 +93,7 @@ export function StoreFooter() {
     if (!email.trim()) return;
     setSubmitting(true);
     setTimeout(() => {
-      toast.success("تم تسجيلك بنجاح — أهلًا بك في LEVELSEVIN.");
+      toast.success(`You're subscribed — welcome to ${workspace.name}.`);
       setEmail("");
       setSubmitting(false);
     }, 400);
@@ -112,42 +111,42 @@ export function StoreFooter() {
           {/* Brand + newsletter */}
           <div className="footer-col md:col-span-5">
             <Link href="/" className="inline-flex items-center mb-5">
-              <BrandMark className="h-7" />
+              <BrandMark className="h-7" name={workspace.name} logoUrl={workspace.logo_url} />
             </Link>
             <p className="text-graphite/55 text-sm leading-relaxed max-w-sm">
-              دار أزياء متخصصة في فساتين السهرة الفاخرة — تصاميم طويلة وقصيرة
-              بلمسات ذهبية وفضية وسوداء.
+              Quality products, thoughtfully curated — explore the full collection and find something made for you.
             </p>
 
-            <div className="mt-5 flex items-center gap-1.5 text-[13px] text-graphite/50">
-              <MapPin className="h-3.5 w-3.5 shrink-0" />
-              اسطنبول، تركيا
-            </div>
-
-            <div className="mt-5 flex items-center gap-3">
-              <a
-                href="https://wa.me/905352295609"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="واتساب"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-graphite/[0.04] border border-graphite/[0.08] text-graphite hover:bg-graphite hover:text-mineral-white transition-colors"
-              >
-                <WhatsappGlyph className="h-4 w-4" />
-              </a>
-              <a
-                href="https://www.instagram.com/levelsevin/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="إنستغرام"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-graphite/[0.04] border border-graphite/[0.08] text-graphite hover:bg-graphite hover:text-mineral-white transition-colors"
-              >
-                <InstagramGlyph className="h-4 w-4" />
-              </a>
-            </div>
+            {(WHATSAPP_NUMBER || INSTAGRAM_HANDLE) && (
+              <div className="mt-5 flex items-center gap-3">
+                {WHATSAPP_NUMBER && (
+                  <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp"
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-graphite/[0.04] border border-graphite/[0.08] text-graphite hover:bg-graphite hover:text-mineral-white transition-colors"
+                  >
+                    <WhatsappGlyph className="h-4 w-4" />
+                  </a>
+                )}
+                {INSTAGRAM_HANDLE && (
+                  <a
+                    href={`https://www.instagram.com/${INSTAGRAM_HANDLE}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-graphite/[0.04] border border-graphite/[0.08] text-graphite hover:bg-graphite hover:text-mineral-white transition-colors"
+                  >
+                    <InstagramGlyph className="h-4 w-4" />
+                  </a>
+                )}
+              </div>
+            )}
 
             <form onSubmit={handleSubscribe} className="mt-8 max-w-sm">
               <div className="text-[11px] text-graphite/50 mb-2.5 font-semibold uppercase tracking-wider">
-                اشتركي في نشرتنا
+                Subscribe to our newsletter
               </div>
               <div className="flex bg-white border border-graphite/[0.08] rounded-full overflow-hidden focus-within:border-crystal-aqua transition-colors">
                 <input
@@ -155,7 +154,7 @@ export function StoreFooter() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="بريدك الإلكتروني"
+                  placeholder="Your email"
                   className="flex-1 min-w-0 bg-transparent px-5 py-3 text-[13px] text-graphite placeholder:text-graphite/35 focus:outline-none"
                 />
                 <button
@@ -163,7 +162,7 @@ export function StoreFooter() {
                   disabled={submitting}
                   className="flex items-center gap-1.5 bg-deep-teal text-mineral-white px-5 text-[12px] font-semibold hover:bg-crystal-aqua hover:text-graphite transition-colors disabled:opacity-60 shrink-0"
                 >
-                  {submitting ? "…" : "اشتراك"}
+                  {submitting ? "…" : "Subscribe"}
                   <ArrowLeft className="h-3.5 w-3.5" />
                 </button>
               </div>
@@ -173,26 +172,34 @@ export function StoreFooter() {
           {/* Shop */}
           <div className="footer-col md:col-span-3">
             <p className="text-[11px] font-semibold text-deep-teal uppercase tracking-wider mb-4">
-              تسوقي حسب اللون
+              Shop
             </p>
             <ul className="space-y-2.5">
-              {SHOP_LINKS.map((item) => (
-                <li key={item.href}>
+              {categories.slice(0, 5).map((category) => (
+                <li key={category.slug}>
                   <Link
-                    href={item.href}
+                    href={`/categories/${category.slug}`}
                     className="text-[13px] text-graphite/60 hover:text-graphite transition-colors"
                   >
-                    {item.title}
+                    {category.name}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/products"
+                  className="text-[13px] text-graphite/60 hover:text-graphite transition-colors"
+                >
+                  {categories.length > 0 ? "All Products" : "Shop All"}
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Company */}
           <div className="footer-col md:col-span-2">
             <p className="text-[11px] font-semibold text-deep-teal uppercase tracking-wider mb-4">
-              الشركة
+              Company
             </p>
             <ul className="space-y-2.5">
               <li>
@@ -200,7 +207,7 @@ export function StoreFooter() {
                   href="/"
                   className="text-[13px] text-graphite/60 hover:text-graphite transition-colors"
                 >
-                  الرئيسية
+                  Home
                 </Link>
               </li>
               <li>
@@ -208,7 +215,7 @@ export function StoreFooter() {
                   href="/products"
                   className="text-[13px] text-graphite/60 hover:text-graphite transition-colors"
                 >
-                  كل المنتجات
+                  All Products
                 </Link>
               </li>
               <li>
@@ -216,7 +223,7 @@ export function StoreFooter() {
                   href="/#story"
                   className="text-[13px] text-graphite/60 hover:text-graphite transition-colors"
                 >
-                  قصتنا
+                  Our Story
                 </Link>
               </li>
               <li>
@@ -224,26 +231,28 @@ export function StoreFooter() {
                   href="/#faq"
                   className="text-[13px] text-graphite/60 hover:text-graphite transition-colors"
                 >
-                  الأسئلة الشائعة
+                  FAQ
                 </Link>
               </li>
-              <li>
-                <a
-                  href="https://www.instagram.com/levelsevin/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[13px] text-graphite/60 hover:text-graphite transition-colors"
-                >
-                  إنستغرام
-                </a>
-              </li>
+              {INSTAGRAM_HANDLE && (
+                <li>
+                  <a
+                    href={`https://www.instagram.com/${INSTAGRAM_HANDLE}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[13px] text-graphite/60 hover:text-graphite transition-colors"
+                  >
+                    Instagram
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
 
           {/* Account */}
           <div className="footer-col md:col-span-2">
             <p className="text-[11px] font-semibold text-deep-teal uppercase tracking-wider mb-4">
-              الحساب
+              Account
             </p>
             <ul className="space-y-2.5">
               {member ? (
@@ -253,7 +262,7 @@ export function StoreFooter() {
                       href="/account"
                       className="text-[13px] text-graphite/60 hover:text-graphite transition-colors"
                     >
-                      حسابي
+                      My Account
                     </Link>
                   </li>
                   <li>
@@ -261,7 +270,7 @@ export function StoreFooter() {
                       onClick={handleSignOut}
                       className="text-[13px] text-graphite/60 hover:text-graphite transition-colors"
                     >
-                      تسجيل الخروج
+                      Log Out
                     </button>
                   </li>
                 </>
@@ -272,7 +281,7 @@ export function StoreFooter() {
                       href="/login"
                       className="text-[13px] text-graphite/60 hover:text-graphite transition-colors"
                     >
-                      تسجيل الدخول
+                      Log In
                     </Link>
                   </li>
                   <li>
@@ -280,7 +289,7 @@ export function StoreFooter() {
                       href="/signup"
                       className="text-[13px] text-graphite/60 hover:text-graphite transition-colors"
                     >
-                      إنشاء حساب
+                      Sign Up
                     </Link>
                   </li>
                 </>
@@ -290,7 +299,7 @@ export function StoreFooter() {
                   href="/cart"
                   className="text-[13px] text-graphite/60 hover:text-graphite transition-colors"
                 >
-                  سلة المشتريات
+                  Cart
                 </Link>
               </li>
             </ul>
@@ -305,16 +314,18 @@ export function StoreFooter() {
 
           <div className="flex flex-col md:flex-row justify-between items-center gap-3 pt-6 border-t border-graphite/[0.06]">
             <p className="text-[12px] text-graphite/40 text-center md:text-right">
-              {new Date().getFullYear()} &copy; LEVELSEVIN. جميع الحقوق محفوظة.
+              {new Date().getFullYear()} &copy; {workspace.name}. All rights reserved.
             </p>
-            <a
-              href="https://wa.me/905352295609"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[12px] text-graphite/40 hover:text-graphite transition-colors"
-            >
-              تواصلي معنا عبر واتساب
-            </a>
+            {WHATSAPP_NUMBER && (
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[12px] text-graphite/40 hover:text-graphite transition-colors"
+              >
+                Contact us on WhatsApp
+              </a>
+            )}
           </div>
         </div>
       </div>

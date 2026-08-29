@@ -2,9 +2,9 @@ import type { Metadata } from "next"
 import { ProductsPageClient } from "@/components/store/products-page-client"
 
 export const metadata: Metadata = {
-  title: "تسوّقي فساتين السهرة",
+  title: "Shop All Products",
   description:
-    "تصفّحي مجموعة فساتين السهرة من LEVELSEVIN — تصاميم طويلة وقصيرة بتطريز يدوي وبلمسات ذهبية وفضية وسوداء، لإطلالة استثنائية في كل مناسبة.",
+    "Browse our full product catalog — quality items across every category, with fast, secure checkout.",
   alternates: { canonical: "/products" },
 }
 

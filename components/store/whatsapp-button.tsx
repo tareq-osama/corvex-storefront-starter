@@ -7,12 +7,16 @@ function WhatsappGlyph({ className }: { className?: string }) {
 }
 
 export function WhatsappButton() {
+  const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
+
+  if (!number) return null
+
   return (
     <a
-      href="https://wa.me/905352295609"
+      href={`https://wa.me/${number}`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="تواصلي معنا عبر واتساب"
+      aria-label="Contact us on WhatsApp"
       className="fixed bottom-5 left-5 sm:bottom-6 sm:left-6 z-[70] flex h-13 w-13 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgba(37,211,102,0.45)] transition-transform hover:scale-105 active:scale-95"
     >
       <span className="absolute inset-0 rounded-full bg-[#25D366] animate-whatsapp-spark" />

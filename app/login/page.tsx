@@ -42,9 +42,9 @@ function LoginContent() {
       await login.mutateAsync({ email: email.trim().toLowerCase(), password })
       router.push(next)
     } catch (err) {
-      const message = err instanceof Error ? err.message : "حدث خطأ ما. حاولي مرة أخرى."
+      const message = err instanceof Error ? err.message : "Something went wrong. Please try again."
       if (message.toLowerCase().includes("invalid email or password")) {
-        setError("البريد الإلكتروني أو كلمة المرور غير صحيحة.")
+        setError("Incorrect email or password.")
         setFieldErrors({ email: true, password: true })
       } else {
         setError(message)
@@ -58,7 +58,7 @@ function LoginContent() {
       <div className="relative hidden lg:block bg-graphite">
         <Image
           src={toProxiedImageSrc(LOGIN_IMAGE) ?? LOGIN_IMAGE}
-          alt="فستان سهرة من LEVELSEVIN"
+          alt="Featured product"
           fill
           priority
           unoptimized
@@ -68,10 +68,10 @@ function LoginContent() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-10 xl:p-14">
           <p className="font-display text-2xl xl:text-3xl font-bold text-white leading-[1.3] max-w-md">
-            فساتين سهرة تُروى بها القصص.
+            Quality products, delivered with care.
           </p>
           <p className="mt-3 text-sm text-white/70 max-w-sm leading-relaxed">
-            LEVELSEVIN — تصاميم طويلة وقصيرة بلمسات ذهبية وفضية وسوداء.
+            Sign in to continue shopping and manage your account.
           </p>
         </div>
       </div>
@@ -85,9 +85,9 @@ function LoginContent() {
               <BrandMark className="h-7" />
             </Link>
             <div>
-              <h1 className="font-display text-xl font-semibold text-graphite">مرحبًا بعودتك</h1>
+              <h1 className="font-display text-xl font-semibold text-graphite">Welcome back</h1>
               <p className="text-sm text-graphite/50 mt-1">
-                سجّلي الدخول لمتابعة تسوقك
+                Log in to continue shopping
               </p>
             </div>
           </div>
@@ -97,7 +97,7 @@ function LoginContent() {
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Email */}
               <div className="space-y-1.5">
-                <Label htmlFor="email" className="text-xs font-medium">البريد الإلكتروني</Label>
+                <Label htmlFor="email" className="text-xs font-medium">Your email</Label>
                 <div className="relative">
                   <Mail className={cn(
                     "absolute end-3 top-1/2 -translate-y-1/2 h-4 w-4 transition-colors",
@@ -122,7 +122,7 @@ function LoginContent() {
 
               {/* Password */}
               <div className="space-y-1.5">
-                <Label htmlFor="password" className="text-xs font-medium">كلمة المرور</Label>
+                <Label htmlFor="password" className="text-xs font-medium">Password</Label>
                 <div className="relative">
                   <Lock className={cn(
                     "absolute end-3 top-1/2 -translate-y-1/2 h-4 w-4 transition-colors",
@@ -133,7 +133,7 @@ function LoginContent() {
                     type={showPassword ? "text" : "password"}
                     value={password}
                     onChange={e => { setPassword(e.target.value); clearErrors() }}
-                    placeholder="كلمة المرور"
+                    placeholder="Password"
                     className={cn(
                       "pe-9 ps-10 h-11",
                       fieldErrors.password && "border-destructive focus-visible:ring-destructive/30"
@@ -147,7 +147,7 @@ function LoginContent() {
                     onClick={() => setShowPassword(v => !v)}
                     className="absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                     tabIndex={-1}
-                    aria-label={showPassword ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword
                       ? <EyeOff className="h-4 w-4" />
@@ -171,11 +171,11 @@ function LoginContent() {
                 {login.isPending ? (
                   <span className="flex items-center gap-2">
                     <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                    جارٍ تسجيل الدخول…
+                    Logging in…
                   </span>
                 ) : (
                   <span className="flex items-center gap-2">
-                    تسجيل الدخول
+                    Log In
                     <ArrowLeft className="h-4 w-4" />
                   </span>
                 )}
@@ -188,14 +188,14 @@ function LoginContent() {
               </div>
               <div className="relative flex justify-center">
                 <span className="bg-white px-2 text-[11px] text-muted-foreground">
-                  جديدة هنا؟
+                  New here?
                 </span>
               </div>
             </div>
 
             <Button variant="outline" className="w-full h-10" asChild>
               <Link href={`/signup${nextParam ? `?next=${encodeURIComponent(nextParam)}` : ""}`}>
-                إنشاء حساب
+                Sign Up
               </Link>
             </Button>
           </div>

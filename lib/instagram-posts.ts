@@ -1,7 +1,10 @@
-// Snapshot of recent posts from https://www.instagram.com/levelsevin/
-// Instagram has no public API for arbitrary accounts, so this is a manual
-// snapshot (image + permalink) rather than a live feed. Refresh periodically
-// by re-capturing the profile grid.
+// Instagram has no public API for arbitrary accounts, so there's no way to
+// show a live feed generically. This starts empty; a workspace that wants an
+// Instagram section fills in its handle and a manual snapshot of post
+// images/permalinks (image + permalink pairs, re-captured periodically from
+// the profile grid). `instagram-section.tsx` hides itself entirely when
+// `INSTAGRAM_POSTS` is empty, so leaving this unset is a normal, supported
+// state — not a placeholder to "fix".
 
 export interface InstagramPost {
   id: string
@@ -9,12 +12,7 @@ export interface InstagramPost {
   href: string
 }
 
-export const INSTAGRAM_HANDLE = "levelsevin"
-export const INSTAGRAM_PROFILE_URL = "https://www.instagram.com/levelsevin/"
+export const INSTAGRAM_HANDLE = process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE || ""
+export const INSTAGRAM_PROFILE_URL = INSTAGRAM_HANDLE ? `https://www.instagram.com/${INSTAGRAM_HANDLE}/` : ""
 
-export const INSTAGRAM_POSTS: InstagramPost[] = [
-  { id: "1", src: "/v/vault-uploads/1787856543373-bw69gc.png", href: "https://www.instagram.com/levelsevin/reel/DcgvklmIl7F/" },
-  { id: "2", src: "/v/vault-uploads/1787856543974-8ae879.png", href: "https://www.instagram.com/levelsevin/reel/DcgSw7dIo-C/" },
-  { id: "3", src: "/v/vault-uploads/1787856544471-wlmc0s.png", href: "https://www.instagram.com/levelsevin/reel/Dcf8-jCIhzi/" },
-  { id: "4", src: "/v/vault-uploads/1787856545118-ugg4ww.png", href: "https://www.instagram.com/levelsevin/reel/DcbvVLSRofd/" },
-]
+export const INSTAGRAM_POSTS: InstagramPost[] = []

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { OrderStatusBadge } from "@/components/store/order-status-badge"
 import { PriceDisplay } from "@/components/store/price-display"
 import { useOrders } from "@/lib/hooks/use-orders"
+import { getLocale } from "@/lib/locale"
 
 export default function OrdersPage() {
   const [page, setPage] = useState(1)
@@ -26,13 +27,13 @@ export default function OrdersPage() {
 
   return (
     <div>
-      <h1 className="text-xl font-semibold mb-6">الطلبات</h1>
+      <h1 className="text-xl font-semibold mb-6">Orders</h1>
 
       {orders.length === 0 ? (
         <div className="text-center py-16 text-sm text-muted-foreground border border-dashed border-border rounded-xl space-y-3">
-          <p>لم تقومي بأي طلب بعد.</p>
+          <p>You haven&apos;t placed any orders yet.</p>
           <Button variant="outline" size="sm" asChild>
-            <Link href="/products">تصفحي المنتجات</Link>
+            <Link href="/products">Browse Products</Link>
           </Button>
         </div>
       ) : (
@@ -40,10 +41,10 @@ export default function OrdersPage() {
           <div className="divide-y divide-border border border-border rounded-xl overflow-hidden">
             {/* Header */}
             <div className="grid grid-cols-[1fr_auto_auto] sm:grid-cols-[1fr_auto_auto_auto] gap-3 sm:gap-4 px-4 py-2.5 bg-muted/40 text-xs font-medium text-muted-foreground uppercase tracking-wide">
-              <span>الطلب</span>
-              <span className="text-right">الإجمالي</span>
-              <span className="hidden sm:block text-right">الدفع</span>
-              <span className="text-right">الحالة</span>
+              <span>Order</span>
+              <span className="text-right">Total</span>
+              <span className="hidden sm:block text-right">Payment</span>
+              <span className="text-right">Status</span>
             </div>
 
             {orders.map((order) => (
@@ -55,7 +56,7 @@ export default function OrdersPage() {
                 <div>
                   <p className="text-sm font-medium">#{order.order_number}</p>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    {new Date(order.created_at).toLocaleDateString("ar", {
+                    {new Date(order.created_at).toLocaleDateString(getLocale(), {
                       year: "numeric",
                       month: "short",
                       day: "numeric",
@@ -91,10 +92,10 @@ export default function OrdersPage() {
                 onClick={() => setPage((p) => p - 1)}
                 disabled={page === 1}
               >
-                السابق
+                Previous
               </Button>
               <span className="text-sm text-muted-foreground">
-                صفحة {page} من {totalPages}
+                Page {page} of {totalPages}
               </span>
               <Button
                 variant="outline"
@@ -102,7 +103,7 @@ export default function OrdersPage() {
                 onClick={() => setPage((p) => p + 1)}
                 disabled={page >= totalPages}
               >
-                التالي
+                Next
               </Button>
             </div>
           )}

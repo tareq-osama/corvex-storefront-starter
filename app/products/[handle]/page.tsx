@@ -6,7 +6,7 @@ import type {
   StoreProductListResponse,
 } from "@/lib/types/store";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://levelsevin.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
 
 export const dynamicParams = true;
 
@@ -59,8 +59,8 @@ export async function generateMetadata({
 
   const title = product.name;
   const description = product.subtitle
-    ? `${product.name} — ${product.subtitle}. من LEVELSEVIN`
-    : `${product.name} — فستان سهرة من LEVELSEVIN`;
+    ? `${product.name} — ${product.subtitle}`
+    : `${product.name} — shop now`;
   const image = product.thumbnail_url;
 
   return {
@@ -98,15 +98,13 @@ export default async function ProductDetailPage({
         name: product.name,
         description: product.subtitle ?? product.name,
         image: product.thumbnail_url,
-        brand: { "@type": "Brand", name: "LEVELSEVIN" },
         dateModified: product.updated_at,
         offers: {
           "@type": "Offer",
           price: product.price.toFixed(2),
-          priceCurrency: product.currency || "TRY",
+          priceCurrency: product.currency || "USD",
           availability: "https://schema.org/InStock",
           url: `${SITE_URL}/products/${handle}`,
-          seller: { "@type": "Organization", name: "LEVELSEVIN" },
         },
       }
     : null;

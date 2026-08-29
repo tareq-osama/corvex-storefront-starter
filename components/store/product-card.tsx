@@ -2,11 +2,12 @@
 
 import { useRef, useState, useCallback } from "react";
 import Link from "next/link";
-import { Gem } from "lucide-react";
+import { Package } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { getColorSwatches, getDressMeta } from "@/lib/dress-meta";
+import { getColorSwatches, getProductAccent } from "@/lib/product-accent";
 import { toProxiedImageSrc } from "@/lib/image";
 import { getProductMedia } from "@/lib/product-media";
+import { getLocale } from "@/lib/locale";
 import type { StoreProduct } from "@/lib/types/store";
 
 interface ProductCardProps {
@@ -16,14 +17,14 @@ interface ProductCardProps {
 
 function formatPrice(price: number, currency: string): string {
   try {
-    return new Intl.NumberFormat("ar", { style: "currency", currency, maximumFractionDigits: 0 }).format(price);
+    return new Intl.NumberFormat(getLocale(), { style: "currency", currency, maximumFractionDigits: 0 }).format(price);
   } catch {
     return `${price} ${currency}`;
   }
 }
 
 export function ProductCard({ product, className }: ProductCardProps) {
-  const meta = getDressMeta(product);
+  const meta = getProductAccent(product);
   const swatches = getColorSwatches(product);
   const media = getProductMedia(product);
   const imageSources = media.map((item) => toProxiedImageSrc(item.url) ?? item.url);
@@ -107,7 +108,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
       >
         {hasDiscount && (
           <span className="absolute top-3 start-3 z-10 rounded-full bg-graphite px-2.5 py-1 text-[10px] font-semibold text-mineral-white">
-            خصم {discountPct}٪
+            {discountPct}% Off
           </span>
         )}
 
@@ -122,7 +123,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
                 <img
                   key={`${src}-${index}`}
                   src={src}
-                  alt={index === 0 ? product.name : `${product.name} – زاوية أخرى`}
+                  alt={index === 0 ? product.name : `${product.name} – alternate view`}
                   className="h-full w-full shrink-0 object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                   loading={index === 0 ? "eager" : "lazy"}
                   decoding="async"
@@ -149,7 +150,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
           </>
         ) : (
           <div className="flex h-full items-center justify-center">
-            <Gem
+            <Package
               className={cn("h-14 w-14", meta.accent)}
               strokeWidth={1.25}
               fill="currentColor"
@@ -160,10 +161,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
       </div>
 
       <div className="pt-4">
-        <p className="text-[11px] font-medium uppercase tracking-wide text-graphite/45">
-          LEVELSEVIN
-        </p>
-        <h3 className="font-display font-semibold text-graphite text-[15px] sm:text-lg leading-snug mt-1">
+        <h3 className="font-display font-semibold text-graphite text-[15px] sm:text-lg leading-snug">
           {product.name}
         </h3>
         <div className="flex items-center gap-2 mt-1.5">

@@ -19,22 +19,13 @@ import {
 } from "@/components/ui/select";
 
 const SORT_OPTIONS: { value: ProductSortOption; label: string }[] = [
-  { value: "newest", label: "الأحدث" },
-  { value: "oldest", label: "الأقدم" },
-  { value: "price_asc", label: "السعر: من الأقل للأعلى" },
-  { value: "price_desc", label: "السعر: من الأعلى للأقل" },
-  { value: "name_asc", label: "الاسم: أ – ي" },
-  { value: "name_desc", label: "الاسم: ي – أ" },
+  { value: "newest", label: "Newest" },
+  { value: "oldest", label: "Oldest" },
+  { value: "price_asc", label: "Price: Low to High" },
+  { value: "price_desc", label: "Price: High to Low" },
+  { value: "name_asc", label: "Name: A – Z" },
+  { value: "name_desc", label: "Name: Z – A" },
 ];
-
-const COLOR_SWATCHES: Record<string, string> = {
-  gold: "#C7A252",
-  silver: "#BFBFBF",
-  black: "#111111",
-  white: "#F5F1E8",
-};
-
-const LENGTH_CATEGORIES = ["long", "short"];
 
 function FilterSection({
   title,
@@ -92,8 +83,6 @@ function ProductsPageContent() {
   useProductLiveSync();
   const { data: categoriesData } = useCategories();
   const categories = categoriesData?.categories ?? [];
-  const colorCategories = categories.filter((c) => c.slug in COLOR_SWATCHES);
-  const lengthCategories = categories.filter((c) => LENGTH_CATEGORIES.includes(c.slug));
   const activeCategory = categories.find((c) => c.slug === currentCategory);
 
   const updateParam = useCallback(
@@ -125,7 +114,7 @@ function ProductsPageContent() {
 
       <div className="relative site-container py-12 md:py-16">
         <h1 className="font-display font-bold text-graphite text-3xl md:text-4xl leading-[1.3] mb-10">
-          {featured ? "المختارات المميزة من فساتين السهرة." : "تسوّقي فساتين السهرة."}
+          {featured ? "Featured picks from our collection." : "Shop all products."}
         </h1>
 
         <div className="grid lg:grid-cols-[240px_1fr] gap-10 lg:gap-14">
@@ -133,39 +122,14 @@ function ProductsPageContent() {
           <aside>
             {total > 0 && (
               <span className="inline-flex items-center rounded-full border border-graphite/[0.12] px-4 py-1.5 text-sm font-medium text-graphite/70">
-                {total} منتج
+                {total} products
               </span>
             )}
 
             <div className="mt-6">
-              <FilterSection title="اللون">
-                <div className="flex flex-wrap gap-3">
-                  {colorCategories.map((cat) => {
-                    const isActive = currentCategory === cat.slug;
-                    return (
-                      <button
-                        key={cat.slug}
-                        type="button"
-                        title={`${cat.name} (${cat.product_count})`}
-                        onClick={() => toggleCategory(cat.slug)}
-                        className={cn(
-                          "h-8 w-8 rounded-full border-2 transition-all",
-                          isActive
-                            ? "border-graphite ring-2 ring-offset-2 ring-graphite/20"
-                            : "border-graphite/15 hover:border-graphite/40"
-                        )}
-                        style={{ backgroundColor: COLOR_SWATCHES[cat.slug] }}
-                      >
-                        <span className="sr-only">{cat.name}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </FilterSection>
-
-              <FilterSection title="القصّة">
+              <FilterSection title="Categories">
                 <div className="space-y-3.5">
-                  {lengthCategories.map((cat) => {
+                  {categories.map((cat) => {
                     const isActive = currentCategory === cat.slug;
                     return (
                       <button
@@ -215,7 +179,7 @@ function ProductsPageContent() {
                     onClick={() => updateParam("featured", null)}
                     className="inline-flex items-center gap-2 rounded-full border border-graphite/[0.15] px-3.5 py-1.5 text-xs font-medium text-graphite"
                   >
-                    المختارات المميزة
+                    Featured
                     <X className="h-3 w-3" />
                   </button>
                 )}
@@ -224,14 +188,14 @@ function ProductsPageContent() {
                     onClick={() => router.push("/products")}
                     className="text-xs font-semibold text-graphite/50 hover:text-graphite transition-colors"
                   >
-                    إزالة الكل
+                    Clear all
                   </button>
                 )}
               </div>
 
               <Select value={currentSort} onValueChange={(v) => updateParam("sort", v)}>
                 <SelectTrigger className="w-full sm:w-[200px]">
-                  <SelectValue placeholder="ترتيب حسب" />
+                  <SelectValue placeholder="Sort by" />
                 </SelectTrigger>
                 <SelectContent>
                   {SORT_OPTIONS.map((opt) => (
@@ -253,7 +217,7 @@ function ProductsPageContent() {
               </div>
             ) : (
               <div className="text-center py-20">
-                <p className="text-graphite/50 text-sm">لا توجد فساتين مطابقة.</p>
+                <p className="text-graphite/50 text-sm">No products found.</p>
               </div>
             )}
 
@@ -270,10 +234,10 @@ function ProductsPageContent() {
                       : "text-graphite hover:bg-graphite/[0.03]",
                   )}
                 >
-                  السابق
+                  Previous
                 </button>
                 <span className="text-[13px] text-graphite/50 px-2">
-                  صفحة {currentPage} من {totalPages}
+                  Page {currentPage} of {totalPages}
                 </span>
                 <button
                   disabled={currentPage >= totalPages}
@@ -285,7 +249,7 @@ function ProductsPageContent() {
                       : "text-graphite hover:bg-graphite/[0.03]",
                   )}
                 >
-                  التالي
+                  Next
                 </button>
               </div>
             )}

@@ -70,9 +70,9 @@ export function VariantSelector({
   const stockInfo = useMemo(() => {
     if (!selectedVariant) return null
     if (selectedVariant.inventory_quantity === null) return null
-    if (selectedVariant.inventory_quantity <= 0) return { text: "غير متوفر حاليًا", color: "text-destructive" }
-    if (selectedVariant.inventory_quantity <= 5) return { text: `تبقّى ${selectedVariant.inventory_quantity} فقط`, color: "text-tropical" }
-    return { text: "متوفر", color: "text-mint" }
+    if (selectedVariant.inventory_quantity <= 0) return { text: "Out of Stock", color: "text-destructive" }
+    if (selectedVariant.inventory_quantity <= 5) return { text: `Only ${selectedVariant.inventory_quantity} left`, color: "text-tropical" }
+    return { text: "In Stock", color: "text-mint" }
   }, [selectedVariant])
 
   if (optionDefinitions.length === 0) return null

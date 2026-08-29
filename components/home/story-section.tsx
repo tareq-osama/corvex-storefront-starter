@@ -12,6 +12,8 @@ export function StorySection() {
   const sectionRef = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
+    if (!STORY_PHOTO) return
+
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -34,6 +36,8 @@ export function StorySection() {
     return () => ctx.revert()
   }, [])
 
+  if (!STORY_PHOTO) return null
+
   return (
     <section ref={sectionRef} id="story" className="relative scroll-mt-24 py-20 md:py-28 overflow-x-clip">
       <div className="grain-overlay" />
@@ -44,23 +48,23 @@ export function StorySection() {
         <div className="lg:col-span-6">
           <h2 className="font-display font-bold text-graphite text-3xl sm:text-4xl md:text-6xl tracking-[-0.02em] leading-[1.3]">
             <span className="block overflow-hidden pb-1">
-              <span className="story-line block">الأناقة لا تحتاج</span>
+              <span className="story-line block">Quality shouldn't</span>
             </span>
             <span className="block overflow-hidden pb-1">
-              <span className="story-line block text-graphite">إلى مساومة.</span>
+              <span className="story-line block text-graphite">be a compromise.</span>
             </span>
           </h2>
 
           <div className="story-body mt-8 space-y-5 text-graphite/60 text-base leading-relaxed max-w-lg">
             <p>
-              فستان السهرة المثالي يجب أن يجمع بين الفخامة والراحة، بين
-              التفاصيل الدقيقة والقصّة التي تليق بك. كثير من الفساتين
-              الجاهزة تقدم أحد الاثنين، ونادرًا ما تقدمهما معًا.
+              The right product should bring together great design and everyday
+              usability — the small details and the story behind them. Too
+              often, off-the-shelf options give you one or the other, rarely both.
             </p>
             <p>
-              تصاميم <strong className="text-graphite">LEVELSEVIN</strong> وُلدت
-              لتنهي هذا الاختيار الصعب. تصاميم طويلة وقصيرة، بلمسات ذهبية وفضية
-              وسوداء، مصنوعة بعناية لتمنحك إطلالة تُحكى عنها بعد كل مناسبة.
+              Every piece in <strong className="text-graphite">this collection</strong> is
+              made to end that trade-off. Thoughtfully designed and carefully
+              made, so it holds up to how you actually use it.
             </p>
           </div>
         </div>

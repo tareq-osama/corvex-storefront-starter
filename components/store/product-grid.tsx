@@ -20,7 +20,7 @@ export function ProductGrid({ products, columns = 3, className }: ProductGridPro
   if (products.length === 0) {
     return (
       <div className="text-center py-20">
-        <p className="text-graphite/50 text-sm">لا توجد فساتين مطابقة.</p>
+        <p className="text-graphite/50 text-sm">No products found.</p>
       </div>
     )
   }

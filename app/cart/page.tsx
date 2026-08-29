@@ -14,6 +14,8 @@ import { cartKeys, applyCartTotals, useRemoveCartItem } from "@/lib/hooks/use-ca
 import { toProxiedImageSrc } from "@/lib/image"
 import type { Cart } from "@/lib/types/store"
 
+const DEFAULT_CURRENCY = process.env.NEXT_PUBLIC_DEFAULT_CURRENCY || "USD"
+
 export default function CartPage() {
   const { cart, isLoading } = useCartContext()
   const queryClient = useQueryClient()
@@ -34,18 +36,18 @@ export default function CartPage() {
   const discountAmount = cart?.discount_amount ?? 0
   const items = cart?.items ?? []
   const isEmpty = items.length === 0
-  const currency = items[0]?.currency ?? "TRY"
+  const currency = items[0]?.currency ?? DEFAULT_CURRENCY
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
-        <Link href="/" className="hover:text-foreground transition-colors">الرئيسية</Link>
+        <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
         <span>/</span>
-        <span className="text-foreground">السلة</span>
+        <span className="text-foreground">Cart</span>
       </nav>
 
-      <h1 className="text-2xl font-bold mb-8">سلة المشتريات</h1>
+      <h1 className="text-2xl font-bold mb-8">Cart</h1>
 
       {isLoading ? (
         <div className="flex items-center justify-center py-20">
@@ -65,9 +67,9 @@ export default function CartPage() {
           <div className="w-20 h-20 rounded-2xl bg-muted flex items-center justify-center mx-auto">
             <ShoppingBag className="h-9 w-9 text-muted-foreground/30" />
           </div>
-          <p className="text-muted-foreground">سلتك فارغة</p>
+          <p className="text-muted-foreground">Your cart is empty</p>
           <Button variant="outline" asChild>
-            <Link href="/products">متابعة التسوق</Link>
+            <Link href="/products">Continue Shopping</Link>
           </Button>
         </motion.div>
       ) : (
@@ -75,11 +77,11 @@ export default function CartPage() {
           {/* Order summary — shown first on mobile, last on desktop */}
           <div className="lg:col-span-1 lg:order-last order-first">
             <div className="sticky top-20 bg-muted/30 rounded-xl p-6 space-y-4">
-              <h2 className="text-sm font-semibold">ملخص الطلب</h2>
+              <h2 className="text-sm font-semibold">Order Summary</h2>
 
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">المجموع الفرعي</span>
+                  <span className="text-muted-foreground">Subtotal</span>
                   <PriceDisplay price={cart!.subtotal} currency={currency} size="sm" />
                 </div>
                 <AnimatePresence>
@@ -90,14 +92,14 @@ export default function CartPage() {
                       exit={{ opacity: 0, height: 0 }}
                       className="flex justify-between text-primary"
                     >
-                      <span>الخصم</span>
+                      <span>Discount</span>
                       <span>−<PriceDisplay price={discountAmount} currency={currency} size="sm" /></span>
                     </motion.div>
                   )}
                 </AnimatePresence>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">الشحن</span>
-                  <span className="text-xs text-muted-foreground">يُحتسب عند الدفع</span>
+                  <span className="text-muted-foreground">Shipping</span>
+                  <span className="text-xs text-muted-foreground">Calculated at checkout</span>
                 </div>
               </div>
 
@@ -105,13 +107,13 @@ export default function CartPage() {
               <DiscountCodeInput appliedCode={appliedCode} />
 
               <div className="border-t border-border pt-3 flex justify-between items-baseline">
-                <span className="font-semibold">الإجمالي</span>
+                <span className="font-semibold">Total</span>
                 <PriceDisplay price={cart!.total} currency={currency} size="md" className="font-semibold" />
               </div>
 
               <motion.div whileTap={{ scale: 0.98 }}>
                 <Button className="w-full h-11" asChild>
-                  <Link href="/checkout">المتابعة إلى الدفع</Link>
+                  <Link href="/checkout">Proceed to Checkout</Link>
                 </Button>
               </motion.div>
 
@@ -119,7 +121,7 @@ export default function CartPage() {
                 href="/products"
                 className="block text-center text-xs text-muted-foreground hover:text-foreground transition-colors"
               >
-                متابعة التسوق
+                Continue Shopping
               </Link>
             </div>
           </div>
@@ -160,7 +162,7 @@ export default function CartPage() {
                           href={item.product?.handle ? `/products/${item.product.handle}` : "#"}
                           className="text-sm font-medium hover:underline truncate block"
                         >
-                          {item.product?.name ?? `فستان رقم ${item.product_id}`}
+                          {item.product?.name ?? `Product #${item.product_id}`}
                         </Link>
                         {item.variant && (
                           <p className="text-xs text-muted-foreground mt-0.5">{item.variant.title}</p>
@@ -176,7 +178,7 @@ export default function CartPage() {
                             onClick={() => handleRemove(item.id)}
                             className="text-xs text-muted-foreground/60 hover:text-destructive transition-colors"
                           >
-                            إزالة
+                            Remove
                           </motion.button>
                         </div>
                       </div>

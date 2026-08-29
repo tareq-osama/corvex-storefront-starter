@@ -1,6 +1,7 @@
 "use client"
 
 import { cn } from "@/lib/utils"
+import { getLocale } from "@/lib/locale"
 
 interface PriceDisplayProps {
   price: number
@@ -19,7 +20,7 @@ export function PriceDisplay({
   size = "md",
   className,
 }: PriceDisplayProps) {
-  const formatter = new Intl.NumberFormat("ar", {
+  const formatter = new Intl.NumberFormat(getLocale(), {
     style: "currency",
     currency: currency.toUpperCase(),
     minimumFractionDigits: price % 1 === 0 ? 0 : 2,
@@ -34,7 +35,7 @@ export function PriceDisplay({
   if (isFree) {
     return (
       <span className={cn(sizeClasses[size], "font-semibold text-green-600 dark:text-green-400", className)}>
-        مجاني
+        Free
       </span>
     )
   }

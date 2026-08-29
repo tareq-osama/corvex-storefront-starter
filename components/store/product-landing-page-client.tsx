@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import Link from "next/link"
-import { ArrowLeft, Check, ChevronDown, Gem, ShieldCheck, Sparkles, Truck } from "lucide-react"
+import { ArrowLeft, Check, ChevronDown, Package, ShieldCheck, Sparkles, Truck } from "lucide-react"
 import { Skeleton } from "@/components/ui/skeleton"
 import { PriceDisplay } from "@/components/store/price-display"
 import { ProductGrid } from "@/components/store/product-grid"
@@ -10,11 +10,12 @@ import { VariantSelector } from "@/components/store/variant-selector"
 import { useCartContext } from "@/components/store/cart-context"
 import { useProduct } from "@/lib/hooks/use-products"
 import { useProductLiveSync } from "@/lib/hooks/use-live-sync"
-import { getDressMeta } from "@/lib/dress-meta"
+import { getProductAccent } from "@/lib/product-accent"
 import { toProxiedImageSrc } from "@/lib/image"
 import { getProductMedia } from "@/lib/product-media"
 import { normalizeProductDescriptionHtml } from "@/lib/product-description"
 import { cn } from "@/lib/utils"
+import { getLocale } from "@/lib/locale"
 import type { ProductVariant, StoreProductDetailResponse } from "@/lib/types/store"
 
 interface ProductLandingPageClientProps {
@@ -24,23 +25,23 @@ interface ProductLandingPageClientProps {
 }
 
 const TRUST_POINTS = [
-  { icon: Truck, label: "شحن سريع", detail: "توصيل آمن ومعتنى به حتى باب منزلك." },
-  { icon: ShieldCheck, label: "دفع آمن", detail: "حماية كاملة للدفع وتجربة شراء بسيطة." },
-  { icon: Check, label: "جودة مضمونة", detail: "خامات فاخرة وتفاصيل مصنوعة بعناية." },
+  { icon: Truck, label: "Fast Shipping", detail: "Safe, careful delivery right to your door." },
+  { icon: ShieldCheck, label: "Secure Payment", detail: "Fully protected checkout and a simple buying experience." },
+  { icon: Check, label: "Guaranteed Quality", detail: "Premium materials and carefully crafted details." },
 ]
 
 const FAQS = [
   {
-    q: "هل يتوفر جدول مقاسات؟",
-    a: "نعمل على توفير جدول مقاسات مفصل لكل فستان. للاستفسار عن مقاس محدد، تواصلي معنا قبل الطلب.",
+    q: "Is a size guide available?",
+    a: "We provide a detailed size guide for each product. If you have a question about a specific size, contact us before ordering.",
   },
   {
-    q: "متى يمكنني ارتداء هذا الفستان؟",
-    a: "يناسب هذا التصميم الحفلات والمناسبات الرسمية وحفلات الزفاف — إطلالة فاخرة تليق بأهم لحظاتك.",
+    q: "What can I use this product for?",
+    a: "This product suits everyday use as well as special occasions — a versatile pick for whatever you need it for.",
   },
   {
-    q: "هل يمكن تنسيقه بألوان أخرى من المجموعة؟",
-    a: "بالطبع — تصفحي كل الفساتين لاكتشاف الألوان والقصّات المتوفرة الأخرى.",
+    q: "Is this available in other colors?",
+    a: "Yes — browse our full catalog to see the other available colors and styles.",
   },
 ]
 
@@ -60,7 +61,7 @@ export function ProductLandingPageClient({
   const [addError, setAddError] = useState<string | null>(null)
 
   const product = data?.product ?? null
-  const meta = getDressMeta(product)
+  const meta = getProductAccent(product)
   const relatedProducts = data?.relatedProducts ?? []
   const descriptionHtml = useMemo(
     () => normalizeProductDescriptionHtml(product?.description),
@@ -82,13 +83,13 @@ export function ProductLandingPageClient({
   if (initialNotFound || error || !product) {
     return (
       <div className="site-container py-24 text-center">
-        <h1 className="font-display text-2xl font-bold text-graphite">المنتج غير موجود</h1>
-        <p className="mt-2 text-sm text-graphite/50">هذا الفستان غير متاح أو تم إزالته من المجموعة.</p>
+        <h1 className="font-display text-2xl font-bold text-graphite">Product not found</h1>
+        <p className="mt-2 text-sm text-graphite/50">This product is unavailable or has been removed from the catalog.</p>
         <Link
           href="/products"
           className="mt-8 inline-flex items-center gap-2 rounded-full bg-deep-teal px-6 py-3 text-sm font-semibold text-mineral-white transition-colors hover:bg-crystal-aqua hover:text-graphite"
         >
-          تصفحي المجموعة <ArrowLeft className="h-4 w-4" />
+          Browse products <ArrowLeft className="h-4 w-4" />
         </Link>
       </div>
     )
@@ -109,7 +110,7 @@ export function ProductLandingPageClient({
   const primaryImage = heroMedia[0]
   const secondaryImages = heroMedia.slice(1)
 
-  const formattedPrice = new Intl.NumberFormat("ar", {
+  const formattedPrice = new Intl.NumberFormat(getLocale(), {
     style: "currency",
     currency: displayCurrency,
     maximumFractionDigits: 0,
@@ -126,14 +127,14 @@ export function ProductLandingPageClient({
       <section className="site-container py-6 md:py-10">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-[13px] text-graphite/50">
           <nav className="flex min-w-0 items-center gap-2">
-            <Link href="/" className="shrink-0 hover:text-graphite">الرئيسية</Link>
+            <Link href="/" className="shrink-0 hover:text-graphite">Home</Link>
             <span>/</span>
-            <Link href="/products" className="shrink-0 hover:text-graphite">المتجر</Link>
+            <Link href="/products" className="shrink-0 hover:text-graphite">Store</Link>
             <span>/</span>
             <span className="truncate text-graphite/75">{product.name}</span>
           </nav>
           <Link href={`/products/${handle}`} className="rounded-full bg-white px-3 py-1.5 text-deep-teal shadow-sm">
-            صفحة المنتج الحالية
+            View standard product page
           </Link>
         </div>
 
@@ -150,11 +151,11 @@ export function ProductLandingPageClient({
                 />
               ) : (
                 <div className={cn("flex h-full items-center justify-center", meta.tint)}>
-                  <Gem className={cn("h-24 w-24", meta.accent)} strokeWidth={1.4} />
+                  <Package className={cn("h-24 w-24", meta.accent)} strokeWidth={1.4} />
                 </div>
               )}
               <div className="absolute right-4 top-4 rounded-full bg-white/85 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-deep-teal backdrop-blur">
-                معاينة صفحة الهبوط
+                Landing Page Preview
               </div>
             </div>
 
@@ -190,7 +191,7 @@ export function ProductLandingPageClient({
                 </span>
                 {product.requires_shipping && (
                   <span className="rounded-full bg-graphite/[0.04] px-3 py-1.5 text-[11px] font-medium text-graphite/55">
-                    يشمل الشحن
+                    Includes Shipping
                   </span>
                 )}
               </div>
@@ -212,7 +213,7 @@ export function ProductLandingPageClient({
                   className="font-display text-deep-teal"
                 />
                 <p className="text-left text-[11px] leading-relaxed text-graphite/45">
-                  فستان سهرة<br />LEVELSEVIN
+                  Premium Quality
                 </p>
               </div>
 
@@ -236,15 +237,15 @@ export function ProductLandingPageClient({
                 {isAdding ? (
                   <>
                     <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                    جارٍ الإضافة...
+                    Adding...
                   </>
                 ) : isOutOfStock ? (
-                  "غير متوفر حاليًا"
+                  "Out of Stock"
                 ) : needsVariantSelection ? (
-                  "اختاري الخيارات"
+                  "Select options"
                 ) : (
                   <>
-                    أضيفي إلى السلة <span className="opacity-72">- {formattedPrice}</span>
+                    Add to Cart <span className="opacity-72">- {formattedPrice}</span>
                   </>
                 )}
               </button>
@@ -266,9 +267,9 @@ export function ProductLandingPageClient({
 
       <section className="site-container grid gap-3 py-6 md:grid-cols-3 md:py-10">
         {[
-          ["حرفية", "كل قطعة مصممة بعناية فائقة، من اختيار القماش إلى أدق التفاصيل."],
-          ["أناقة", "قصّة مدروسة تبرز جمال الإطلالة في كل مناسبة."],
-          ["تميّز", "تصميم لا يتكرر، مصنوع ليُروى عنه بعد كل سهرة."],
+          ["Craftsmanship", "Every piece is designed with meticulous care, from material selection to the finest details."],
+          ["Style", "Thoughtfully designed to look great wherever you use it."],
+          ["Distinction", "A design that stands out, made to be remembered."],
         ].map(([title, body]) => (
           <div key={title} className="rounded-[24px] bg-white p-6 shadow-sm">
             <p className="font-display text-2xl font-bold tracking-normal text-graphite">{title}</p>
@@ -281,9 +282,9 @@ export function ProductLandingPageClient({
         <section className="site-container py-6 md:py-12">
           <div className="grid gap-8 rounded-[28px] bg-white p-6 md:grid-cols-[0.72fr_1fr] md:p-10">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-deep-teal">لماذا هذا التصميم مميز</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-deep-teal">Why this product stands out</p>
               <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-normal text-graphite md:text-4xl">
-                كل التفاصيل قبل أن تقرري.
+                All the details before you decide.
               </h2>
             </div>
             <div
@@ -312,13 +313,13 @@ export function ProductLandingPageClient({
         <section className="site-container py-8 md:py-16">
           <div className="mb-8 flex items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-deep-teal">ما زلتِ تترددين؟</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-deep-teal">Still deciding?</p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-normal text-graphite md:text-4xl">
-                قارني بين تصاميم المجموعة.
+                Compare other products.
               </h2>
             </div>
             <Link href="/products" className="hidden text-sm font-semibold text-deep-teal md:inline-flex">
-              عرض كل الفساتين
+              View all products
             </Link>
           </div>
           <ProductGrid products={relatedProducts.slice(0, 3)} columns={3} />
@@ -332,7 +333,7 @@ export function ProductLandingPageClient({
           disabled={isAdding || isOutOfStock || needsVariantSelection}
           className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-deep-teal px-5 text-sm font-semibold text-mineral-white disabled:opacity-50"
         >
-          {isAdding ? "جارٍ الإضافة..." : isOutOfStock ? "غير متوفر حاليًا" : needsVariantSelection ? "اختاري الخيارات" : `أضيفي إلى السلة - ${formattedPrice}`}
+          {isAdding ? "Adding..." : isOutOfStock ? "Out of Stock" : needsVariantSelection ? "Select options" : `Add to Cart - ${formattedPrice}`}
         </button>
       </div>
     </div>

@@ -21,8 +21,10 @@ import type { ShippingMethod, ShippingMethodsResponse, CheckoutResponse } from "
 
 // ─── Step indicator ────────────────────────────────────────────────────────────
 
-const DIGITAL_STEPS = ["الدفع", "تم"]
-const PHYSICAL_STEPS = ["العنوان", "الشحن", "الدفع", "تم"]
+const DEFAULT_CURRENCY = process.env.NEXT_PUBLIC_DEFAULT_CURRENCY || "USD"
+
+const DIGITAL_STEPS = ["Payment", "Done"]
+const PHYSICAL_STEPS = ["Address", "Shipping", "Payment", "Done"]
 
 function CheckoutSteps({ steps, current }: { steps: string[]; current: number }) {
   return (
@@ -85,12 +87,12 @@ function OrderSummary({ discountAmount = 0, shippingAmount = 0, discountCode, on
         body: JSON.stringify({ code: codeInput }),
       })
       const data = await res.json()
-      if (!res.ok) { setCodeError(data.error || "كود غير صالح"); return }
+      if (!res.ok) { setCodeError(data.error || "Invalid code"); return }
       if (data.cart) qc.setQueryData(cartKeys.detail, data.cart)
       onApplyDiscount?.(data.code, data.discountAmount, data.discountCodeId)
       setCodeInput("")
     } catch {
-      setCodeError("تعذّر تطبيق الكود")
+      setCodeError("Could not apply the code")
     } finally {
       setApplying(false)
     }
@@ -99,7 +101,7 @@ function OrderSummary({ discountAmount = 0, shippingAmount = 0, discountCode, on
   return (
     <div className="rounded-xl border border-border overflow-hidden sticky top-24">
       <div className="px-4 py-3 bg-muted/30 border-b border-border">
-        <h3 className="text-sm font-semibold">ملخص الطلب</h3>
+        <h3 className="text-sm font-semibold">Order Summary</h3>
       </div>
       <div className="divide-y divide-border/40">
         {items.map((item) => {
@@ -108,7 +110,7 @@ function OrderSummary({ discountAmount = 0, shippingAmount = 0, discountCode, on
             <div key={item.id} className="flex items-center gap-3 px-4 py-3">
               <div className="h-10 w-10 shrink-0 rounded-md bg-muted overflow-hidden">
                 {imageUrl ? (
-                  <img src={imageUrl} alt={item.product?.name ?? "منتج"} className="h-full w-full object-cover" />
+                  <img src={imageUrl} alt={item.product?.name ?? "Product"} className="h-full w-full object-cover" />
                 ) : (
                   <div className="h-full w-full flex items-center justify-center">
                     <ShoppingBag className="h-4 w-4 text-muted-foreground/40" />
@@ -116,9 +118,9 @@ function OrderSummary({ discountAmount = 0, shippingAmount = 0, discountCode, on
                 )}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-medium truncate">{item.product?.name ?? `فستان رقم ${item.product_id}`}</p>
+                <p className="text-xs font-medium truncate">{item.product?.name ?? `Product #${item.product_id}`}</p>
                 {item.variant && <p className="text-[10px] text-muted-foreground">{item.variant.title}</p>}
-                <p className="text-[10px] text-muted-foreground">الكمية: {item.quantity}</p>
+                <p className="text-[10px] text-muted-foreground">Qty: {item.quantity}</p>
               </div>
               <PriceDisplay price={item.unit_price * item.quantity} currency={item.currency} size="sm" />
             </div>
@@ -127,29 +129,29 @@ function OrderSummary({ discountAmount = 0, shippingAmount = 0, discountCode, on
       </div>
       <div className="px-4 py-3 space-y-2 border-t border-border">
         <div className="flex justify-between text-xs text-muted-foreground">
-          <span>المجموع الفرعي</span>
-          <span><PriceDisplay price={cart?.subtotal ?? 0} currency={items[0]?.currency ?? "TRY"} size="sm" /></span>
+          <span>Subtotal</span>
+          <span><PriceDisplay price={cart?.subtotal ?? 0} currency={items[0]?.currency ?? DEFAULT_CURRENCY} size="sm" /></span>
         </div>
         {shippingAmount > 0 && (
           <div className="flex justify-between text-xs text-muted-foreground">
-            <span>الشحن</span>
-            <span><PriceDisplay price={shippingAmount} currency={items[0]?.currency ?? "TRY"} size="sm" /></span>
+            <span>Shipping</span>
+            <span><PriceDisplay price={shippingAmount} currency={items[0]?.currency ?? DEFAULT_CURRENCY} size="sm" /></span>
           </div>
         )}
         {discountAmount > 0 && (
           <div className="flex justify-between text-xs text-green-600 dark:text-green-400">
-            <span>الخصم {discountCode && `(${discountCode})`}</span>
-            <span>-<PriceDisplay price={discountAmount} currency={items[0]?.currency ?? "TRY"} size="sm" /></span>
+            <span>Discount {discountCode && `(${discountCode})`}</span>
+            <span>-<PriceDisplay price={discountAmount} currency={items[0]?.currency ?? DEFAULT_CURRENCY} size="sm" /></span>
           </div>
         )}
         <div className="flex justify-between items-baseline pt-1 border-t border-border/60">
-          <span className="text-sm font-semibold">الإجمالي</span>
-          <PriceDisplay price={total} currency={items[0]?.currency ?? "TRY"} size="md" className="font-semibold" />
+          <span className="text-sm font-semibold">Total</span>
+          <PriceDisplay price={total} currency={items[0]?.currency ?? DEFAULT_CURRENCY} size="md" className="font-semibold" />
         </div>
       </div>
       {onApplyDiscount && !discountCode && (
         <div className="px-4 pb-4 space-y-1.5">
-          <Label className="text-xs text-muted-foreground">كود الخصم</Label>
+          <Label className="text-xs text-muted-foreground">Discount code</Label>
           <div className="flex gap-2">
             <Input
               value={codeInput}
@@ -158,7 +160,7 @@ function OrderSummary({ discountAmount = 0, shippingAmount = 0, discountCode, on
               className="h-8 text-xs flex-1"
             />
             <Button size="sm" variant="outline" onClick={applyDiscount} disabled={applying} className="h-8 text-xs cursor-pointer">
-              {applying ? "..." : "تطبيق"}
+              {applying ? "..." : "Apply"}
             </Button>
           </div>
           {codeError && <p className="text-xs text-destructive">{codeError}</p>}
@@ -185,24 +187,24 @@ type PlaceOrderResult = { clientSecret: string | null; free?: boolean; error?: s
 // error category (card_error, validation_error, invalid_request_error, ...).
 function getPaymentErrorMessage(error: { type?: string; code?: string; decline_code?: string; message?: string }): string {
   const declineMessages: Record<string, string> = {
-    insufficient_funds: "رصيد بطاقتك غير كافٍ. يرجى تجربة بطاقة أخرى.",
-    lost_card: "لا يمكن استخدام هذه البطاقة لهذه العملية. تواصلي مع البنك أو جرّبي بطاقة أخرى.",
-    stolen_card: "لا يمكن استخدام هذه البطاقة لهذه العملية. تواصلي مع البنك أو جرّبي بطاقة أخرى.",
-    expired_card: "انتهت صلاحية بطاقتك. يرجى استخدام بطاقة أخرى.",
-    incorrect_cvc: "رمز الأمان الذي أدخلتِه غير صحيح.",
-    incorrect_number: "رقم البطاقة الذي أدخلتِه غير صالح.",
-    invalid_cvc: "رمز الأمان غير صالح.",
-    invalid_expiry_month: "شهر انتهاء الصلاحية على بطاقتك غير صالح.",
-    invalid_expiry_year: "سنة انتهاء الصلاحية على بطاقتك غير صالحة.",
-    processing_error: "حدث خطأ أثناء معالجة بطاقتك. يرجى المحاولة مرة أخرى بعد قليل.",
-    do_not_honor: "رفض البنك هذه العملية. تواصلي مع البنك أو جرّبي بطاقة أخرى.",
-    generic_decline: "تم رفض بطاقتك. تواصلي مع البنك أو جرّبي بطاقة أخرى.",
-    fraudulent: "تم رفض هذه العملية لأسباب أمنية. يرجى تجربة بطاقة أخرى.",
-    call_issuer: "تم رفض بطاقتك. تواصلي مع البنك لمزيد من المعلومات.",
-    pickup_card: "لا يمكن استخدام هذه البطاقة لهذه العملية. تواصلي مع البنك أو جرّبي بطاقة أخرى.",
-    card_not_supported: "هذه البطاقة لا تدعم هذا النوع من الشراء. يرجى تجربة بطاقة أخرى.",
-    currency_not_supported: "هذه البطاقة لا تدعم عملة هذا الشراء. يرجى تجربة بطاقة أخرى.",
-    withdrawal_count_limit_exceeded: "تجاوزت هذه البطاقة حد السحب المسموح به. يرجى تجربة بطاقة أخرى.",
+    insufficient_funds: "Your card has insufficient funds. Please try another card.",
+    lost_card: "This card can't be used for this transaction. Contact your bank or try another card.",
+    stolen_card: "This card can't be used for this transaction. Contact your bank or try another card.",
+    expired_card: "Your card has expired. Please use another card.",
+    incorrect_cvc: "The security code you entered is incorrect.",
+    incorrect_number: "The card number you entered is invalid.",
+    invalid_cvc: "The security code is invalid.",
+    invalid_expiry_month: "Your card's expiration month is invalid.",
+    invalid_expiry_year: "Your card's expiration year is invalid.",
+    processing_error: "An error occurred while processing your card. Please try again shortly.",
+    do_not_honor: "Your bank declined this transaction. Contact your bank or try another card.",
+    generic_decline: "Your card was declined. Contact your bank or try another card.",
+    fraudulent: "This transaction was declined for security reasons. Please try another card.",
+    call_issuer: "Your card was declined. Contact your bank for more information.",
+    pickup_card: "This card can't be used for this transaction. Contact your bank or try another card.",
+    card_not_supported: "This card doesn't support this type of purchase. Please try another card.",
+    currency_not_supported: "This card doesn't support this purchase's currency. Please try another card.",
+    withdrawal_count_limit_exceeded: "This card has exceeded its allowed withdrawal limit. Please try another card.",
   }
 
   if (error.decline_code && declineMessages[error.decline_code]) {
@@ -210,12 +212,12 @@ function getPaymentErrorMessage(error: { type?: string; code?: string; decline_c
   }
 
   const codeMessages: Record<string, string> = {
-    card_declined: "تم رفض بطاقتك. يرجى تجربة بطاقة أخرى أو التواصل مع البنك.",
+    card_declined: "Your card was declined. Please try another card or contact your bank.",
     expired_card: declineMessages.expired_card,
     incorrect_cvc: declineMessages.incorrect_cvc,
     incorrect_number: declineMessages.incorrect_number,
     processing_error: declineMessages.processing_error,
-    authentication_required: "يتطلب البنك تحققًا إضافيًا لهذه العملية. يرجى المحاولة مرة أخرى.",
+    authentication_required: "Your bank requires additional verification for this transaction. Please try again.",
   }
 
   if (error.code && codeMessages[error.code]) {
@@ -224,11 +226,11 @@ function getPaymentErrorMessage(error: { type?: string; code?: string; decline_c
 
   // card_error / validation_error messages from Stripe are already customer-safe
   if (error.type === "card_error" || error.type === "validation_error") {
-    return error.message ?? "يرجى مراجعة بيانات الدفع والمحاولة مرة أخرى."
+    return error.message ?? "Please review your payment details and try again."
   }
 
   // invalid_request_error, api_error, etc. are technical/config issues — don't surface raw text
-  return "تعذّر إتمام عملية الدفع. حاولي مرة أخرى، أو تواصلي مع الدعم إذا استمرت المشكلة."
+  return "Payment could not be completed. Please try again, or contact support if the problem continues."
 }
 
 function StripePaymentForm({
@@ -257,24 +259,24 @@ function StripePaymentForm({
         if (orderError) { setError(orderError); return }
         if (free) onSuccess()
       } catch (e) {
-        setError(e instanceof Error ? e.message : "حدث خطأ ما")
+        setError(e instanceof Error ? e.message : "Something went wrong")
       } finally {
         setProcessing(false)
       }
     }
     return (
       <div className="space-y-5">
-        <p className="text-sm text-muted-foreground">هذا الطلب مغطى بالكامل بخصمك — لا حاجة للدفع.</p>
+        <p className="text-sm text-muted-foreground">This order is fully covered by your discount — no payment needed.</p>
         {error && <p className="text-sm text-destructive flex items-center gap-1.5"><AlertCircle className="h-4 w-4 shrink-0" />{error}</p>}
         <div className="flex items-center justify-between pt-2">
-          <Button variant="ghost" onClick={onBack} disabled={processing} className="cursor-pointer">رجوع</Button>
+          <Button variant="ghost" onClick={onBack} disabled={processing} className="cursor-pointer">Back</Button>
           <Button onClick={handleFreeConfirm} disabled={processing} className="min-w-[140px] cursor-pointer">
             {processing ? (
               <span className="flex items-center gap-2">
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                جارٍ إتمام الطلب...
+                Placing order...
               </span>
-            ) : "إتمام الطلب — مجانًا"}
+            ) : "Place Order — Free"}
           </Button>
         </div>
       </div>
@@ -287,12 +289,12 @@ function StripePaymentForm({
       <div className="rounded-xl border border-destructive/20 bg-destructive/5 p-5 flex items-start gap-3">
         <AlertCircle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
         <div>
-          <p className="text-sm font-semibold text-destructive">نظام الدفع غير متاح</p>
+          <p className="text-sm font-semibold text-destructive">Payment system unavailable</p>
           <p className="text-xs text-muted-foreground mt-1">
-            تعذّر تحميل معالج الدفع. يرجى إعادة تحميل الصفحة والمحاولة مرة أخرى، أو التواصل مع الدعم.
+            The payment processor failed to load. Please reload the page and try again, or contact support.
           </p>
           <Button variant="ghost" size="sm" onClick={onBack} className="mt-3 h-7 text-xs cursor-pointer">
-            → رجوع
+            → Back
           </Button>
         </div>
       </div>
@@ -326,7 +328,7 @@ function StripePaymentForm({
       }
 
       if (!clientSecret) {
-        setError("تعذّر تهيئة عملية الدفع. حاولي مرة أخرى.")
+        setError("Could not set up payment. Please try again.")
         return
       }
 
@@ -349,10 +351,10 @@ function StripePaymentForm({
       } else if (paymentIntent?.status === "succeeded") {
         onSuccess()
       } else {
-        setError("تعذّر تأكيد الدفع. حاولي مرة أخرى.")
+        setError("Could not confirm payment. Please try again.")
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "فشلت عملية الدفع. حاولي مرة أخرى.")
+      setError(e instanceof Error ? e.message : "Payment failed. Please try again.")
     } finally {
       setProcessing(false)
     }
@@ -368,7 +370,7 @@ function StripePaymentForm({
         </div>
       )}
       <div className="flex items-center justify-between pt-2">
-        <Button variant="ghost" onClick={onBack} disabled={processing} className="cursor-pointer">رجوع</Button>
+        <Button variant="ghost" onClick={onBack} disabled={processing} className="cursor-pointer">Back</Button>
         <Button
           onClick={handleSubmit}
           disabled={processing || !stripe}
@@ -377,9 +379,9 @@ function StripePaymentForm({
           {processing ? (
             <span className="flex items-center gap-2">
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-              جارٍ المعالجة...
+              Processing...
             </span>
-          ) : "إتمام الطلب"}
+          ) : "Place Order"}
         </Button>
       </div>
     </div>
@@ -457,7 +459,7 @@ export default function CheckoutPage() {
   }, [cart?.subtotal, shippingAmount, discountAmount])
 
   const currency = useMemo(() => {
-    return (items[0]?.currency ?? "TRY").toLowerCase()
+    return (items[0]?.currency ?? DEFAULT_CURRENCY).toLowerCase()
   }, [items])
 
   // Elements options — deferred intent (no clientSecret; Stripe collects card details,
@@ -493,10 +495,10 @@ export default function CheckoutPage() {
 
   const validateAddress = () => {
     const errs: Record<string, string> = {}
-    if (!address.address_line1.trim()) errs.address_line1 = "مطلوب"
-    if (!address.city.trim()) errs.city = "مطلوب"
-    if (!address.postal_code.trim()) errs.postal_code = "مطلوب"
-    if (!address.country.trim()) errs.country = "مطلوب"
+    if (!address.address_line1.trim()) errs.address_line1 = "Required"
+    if (!address.city.trim()) errs.city = "Required"
+    if (!address.postal_code.trim()) errs.postal_code = "Required"
+    if (!address.country.trim()) errs.country = "Required"
     setAddressErrors(errs)
     return Object.keys(errs).length === 0
   }
@@ -518,7 +520,7 @@ export default function CheckoutPage() {
         }),
       })
       const data: CheckoutResponse & { error?: string } = await res.json()
-      if (!res.ok) return { clientSecret: null, error: data.error || "تعذّر إتمام عملية الشراء. حاولي مرة أخرى." }
+      if (!res.ok) return { clientSecret: null, error: data.error || "Could not complete your purchase. Please try again." }
 
       setOrderId(data.orderId)
       setOrderNumber(data.orderNumber)
@@ -531,7 +533,7 @@ export default function CheckoutPage() {
 
       return { clientSecret: data.clientSecret ?? null }
     } catch (e) {
-      return { clientSecret: null, error: e instanceof Error ? e.message : "تعذّر إتمام عملية الشراء. حاولي مرة أخرى." }
+      return { clientSecret: null, error: e instanceof Error ? e.message : "Could not complete your purchase. Please try again." }
     }
   }, [address, hasPhysical, selectedMethodId, discountCodeId, queryClient])
 
@@ -553,9 +555,9 @@ export default function CheckoutPage() {
   if (isEmpty && stepKey !== "done") {
     return (
       <div className="max-w-md mx-auto px-4 py-20 text-center space-y-4">
-        <h1 className="text-xl font-semibold">سلتك فارغة</h1>
+        <h1 className="text-xl font-semibold">Your cart is empty</h1>
         <Button variant="outline" asChild className="cursor-pointer">
-          <Link href="/products">تصفحي المنتجات</Link>
+          <Link href="/products">Browse Products</Link>
         </Button>
       </div>
     )
@@ -567,17 +569,17 @@ export default function CheckoutPage() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
-        <Link href="/" className="hover:text-foreground">الرئيسية</Link>
+        <Link href="/" className="hover:text-foreground">Home</Link>
         <span>/</span>
-        <Link href="/cart" className="hover:text-foreground">السلة</Link>
+        <Link href="/cart" className="hover:text-foreground">Cart</Link>
         <span>/</span>
-        <span className="text-foreground">الدفع</span>
+        <span className="text-foreground">Checkout</span>
       </nav>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-8 items-start">
         {/* Left: Steps */}
         <div className="lg:order-first order-last">
-          <h1 className="text-2xl font-bold mb-6">إتمام الطلب</h1>
+          <h1 className="text-2xl font-bold mb-6">Checkout</h1>
           <CheckoutSteps steps={steps} current={currentStepIdx} />
 
           {/* Address step */}
@@ -585,20 +587,20 @@ export default function CheckoutPage() {
             <div className="space-y-5">
               <h2 className="text-base font-semibold flex items-center gap-2">
                 <Truck className="h-4 w-4 text-muted-foreground" />
-                عنوان الشحن
+                Shipping Address
               </h2>
               <AddressForm data={address} onChange={(d) => setAddress((prev) => ({ ...prev, ...d }))} errors={addressErrors} />
               <div className="flex items-center gap-2">
                 <input type="checkbox" id="save-addr" checked={saveAddress} onChange={(e) => setSaveAddress(e.target.checked)} className="h-4 w-4 accent-primary cursor-pointer" />
-                <label htmlFor="save-addr" className="text-sm text-muted-foreground cursor-pointer">حفظ العنوان للطلبات القادمة</label>
+                <label htmlFor="save-addr" className="text-sm text-muted-foreground cursor-pointer">Save this address for future orders</label>
               </div>
               <div className="flex justify-between pt-2">
-                <Button variant="ghost" onClick={() => router.push('/cart')} className="cursor-pointer">العودة إلى السلة</Button>
+                <Button variant="ghost" onClick={() => router.push('/cart')} className="cursor-pointer">Back to Cart</Button>
                 <Button
                   onClick={() => { if (validateAddress()) setStepKey("shipping") }}
                   className="cursor-pointer"
                 >
-                  المتابعة إلى الشحن
+                  Continue to Shipping
                 </Button>
               </div>
             </div>
@@ -609,12 +611,12 @@ export default function CheckoutPage() {
             <div className="space-y-5">
               <h2 className="text-base font-semibold flex items-center gap-2">
                 <Truck className="h-4 w-4 text-muted-foreground" />
-                طريقة الشحن
+                Shipping Method
               </h2>
               {shippingMethods.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-border/60 py-8 text-center">
-                  <p className="text-sm text-muted-foreground">لا توجد طرق شحن متاحة.</p>
-                  <p className="text-xs text-muted-foreground/60 mt-1">تواصلي مع المتجر لمعرفة خيارات الشحن.</p>
+                  <p className="text-sm text-muted-foreground">No shipping methods available.</p>
+                  <p className="text-xs text-muted-foreground/60 mt-1">Contact the store for shipping options.</p>
                 </div>
               ) : (
                 <div className="space-y-2">
@@ -635,12 +637,12 @@ export default function CheckoutPage() {
                           {method.description && <p className="text-xs text-muted-foreground">{method.description}</p>}
                           {(method.min_delivery_days || method.max_delivery_days) && (
                             <p className="text-xs text-muted-foreground">
-                              {method.min_delivery_days}–{method.max_delivery_days} أيام عمل
+                              {method.min_delivery_days}–{method.max_delivery_days} business days
                             </p>
                           )}
                         </div>
                         <span className="text-sm font-semibold">
-                          {isFree ? <span className="text-green-600 dark:text-green-400">مجاني</span> : `${price.toFixed(2)} ₺`}
+                          {isFree ? <span className="text-green-600 dark:text-green-400">Free</span> : `${price.toFixed(2)} ₺`}
                         </span>
                       </label>
                     )
@@ -648,14 +650,14 @@ export default function CheckoutPage() {
                 </div>
               )}
               <div className="flex justify-between pt-2">
-                <Button variant="ghost" onClick={() => setStepKey("address")} className="cursor-pointer">رجوع</Button>
+                <Button variant="ghost" onClick={() => setStepKey("address")} className="cursor-pointer">Back</Button>
                 {/* Navigate to payment step — order is NOT created yet */}
                 <Button
                   onClick={() => setStepKey("payment")}
                   disabled={!selectedMethodId}
                   className="cursor-pointer"
                 >
-                  المتابعة إلى الدفع
+                  Continue to Payment
                 </Button>
               </div>
             </div>
@@ -666,17 +668,17 @@ export default function CheckoutPage() {
             <div className="space-y-5">
               <h2 className="text-base font-semibold flex items-center gap-2">
                 <CreditCard className="h-4 w-4 text-muted-foreground" />
-                الدفع
+                Payment
               </h2>
 
               {!stripePromise ? (
                 <div className="rounded-xl border border-destructive/20 bg-destructive/5 p-5 flex items-start gap-3">
                   <AlertCircle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-sm font-semibold text-destructive">نظام الدفع غير مُهيأ</p>
+                    <p className="text-sm font-semibold text-destructive">Payment system not configured</p>
                     <p className="text-xs text-muted-foreground mt-1">
-                      مطلوب مفتاح Stripe العلني. يرجى ضبط{" "}
-                      <code className="font-mono">NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY</code> في بيئة التشغيل.
+                      A Stripe publishable key is required. Please set{" "}
+                      <code className="font-mono">NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY</code> in the runtime environment.
                     </p>
                   </div>
                 </div>
@@ -703,22 +705,22 @@ export default function CheckoutPage() {
                 <Check className="h-8 w-8 text-green-600 dark:text-green-400" />
               </div>
               <div className="space-y-1">
-                <h2 className="text-xl font-bold">تم تأكيد الطلب!</h2>
+                <h2 className="text-xl font-bold">Order confirmed!</h2>
                 {orderNumber && (
                   <p className="text-muted-foreground text-sm">
-                    تم تقديم الطلب <span className="font-semibold text-foreground">{orderNumber}</span>.
+                    Order <span className="font-semibold text-foreground">{orderNumber}</span> has been placed.
                   </p>
                 )}
-                <p className="text-sm text-muted-foreground">ستصلك رسالة تأكيد قريبًا.</p>
+                <p className="text-sm text-muted-foreground">A confirmation email will arrive shortly.</p>
               </div>
               <div className="flex items-center justify-center gap-3">
                 {orderId && (
                   <Button variant="outline" asChild className="cursor-pointer">
-                    <Link href={`/account/orders/${orderId}`}>عرض الطلب</Link>
+                    <Link href={`/account/orders/${orderId}`}>View Order</Link>
                   </Button>
                 )}
                 <Button asChild className="cursor-pointer">
-                  <Link href="/products">متابعة التسوق</Link>
+                  <Link href="/products">Continue Shopping</Link>
                 </Button>
               </div>
             </div>

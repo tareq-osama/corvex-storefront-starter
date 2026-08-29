@@ -19,7 +19,7 @@ function PasswordStrength({ password }: { password: string }) {
   ]
   const passed = checks.filter(Boolean).length
   const colors = ["bg-destructive", "bg-orange-400", "bg-yellow-400", "bg-green-500"]
-  const labels = ["", "ضعيفة", "متوسطة", "قوية"]
+  const labels = ["", "Weak", "Medium", "Strong"]
 
   if (!password) return null
 
@@ -37,7 +37,7 @@ function PasswordStrength({ password }: { password: string }) {
         ))}
       </div>
       <p className={cn("text-[10px]", passed < 2 ? "text-muted-foreground" : passed === 2 ? "text-yellow-500" : "text-green-600 dark:text-green-400")}>
-        {labels[passed] && `قوة كلمة المرور: ${labels[passed]}`}
+        {labels[passed] && `Password strength: ${labels[passed]}`}
       </p>
     </div>
   )
@@ -68,7 +68,7 @@ function SignupContent() {
     clearErrors()
 
     if (password.length < 8) {
-      setError("يجب أن تتكون كلمة المرور من ٨ أحرف على الأقل.")
+      setError("Password must be at least 8 characters long.")
       setFieldErrors({ password: true })
       return
     }
@@ -77,9 +77,9 @@ function SignupContent() {
       await register.mutateAsync({ email: email.trim().toLowerCase(), name: name.trim(), password })
       router.push(next)
     } catch (err) {
-      const message = err instanceof Error ? err.message : "حدث خطأ ما. حاولي مرة أخرى."
+      const message = err instanceof Error ? err.message : "Something went wrong. Please try again."
       if (message.toLowerCase().includes("already exists")) {
-        setError("يوجد حساب مسجّل بهذا البريد الإلكتروني بالفعل. يرجى تسجيل الدخول بدلًا من ذلك.")
+        setError("An account with this email already exists. Please log in instead.")
         setFieldErrors({ email: true })
       } else {
         setError(message)
@@ -96,9 +96,9 @@ function SignupContent() {
             <BrandMark className="h-7" />
           </Link>
           <div>
-            <h1 className="font-display text-xl font-semibold text-graphite">إنشاء حساب جديد</h1>
+            <h1 className="font-display text-xl font-semibold text-graphite">Create a new account</h1>
             <p className="text-sm text-graphite/50 mt-1">
-              انضمي إلى LEVELSEVIN
+              Join us and start shopping
             </p>
           </div>
         </div>
@@ -107,7 +107,7 @@ function SignupContent() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Name */}
             <div className="space-y-1.5">
-              <Label htmlFor="name" className="text-xs font-medium">الاسم <span className="text-muted-foreground">(اختياري)</span></Label>
+              <Label htmlFor="name" className="text-xs font-medium">Name <span className="text-muted-foreground">(optional)</span></Label>
               <div className="relative">
                 <User className="absolute end-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
@@ -115,7 +115,7 @@ function SignupContent() {
                   type="text"
                   value={name}
                   onChange={e => setName(e.target.value)}
-                  placeholder="اسمك"
+                  placeholder="Your name"
                   className="pe-9 h-11"
                   disabled={register.isPending}
                 />
@@ -125,7 +125,7 @@ function SignupContent() {
             {/* Email */}
             <div className="space-y-1.5">
               <Label htmlFor="email" className="text-xs font-medium">
-                البريد الإلكتروني <span className="text-destructive">*</span>
+                Your email <span className="text-destructive">*</span>
               </Label>
               <div className="relative">
                 <Mail className={cn(
@@ -152,7 +152,7 @@ function SignupContent() {
             {/* Password */}
             <div className="space-y-1.5">
               <Label htmlFor="password" className="text-xs font-medium">
-                كلمة المرور <span className="text-destructive">*</span>
+                Password <span className="text-destructive">*</span>
               </Label>
               <div className="relative">
                 <Lock className={cn(
@@ -164,7 +164,7 @@ function SignupContent() {
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={e => { setPassword(e.target.value); clearErrors() }}
-                  placeholder="٨ أحرف على الأقل"
+                  placeholder="At least 8 characters"
                   className={cn(
                     "pe-9 ps-10 h-11",
                     fieldErrors.password && "border-destructive focus-visible:ring-destructive/30"
@@ -178,7 +178,7 @@ function SignupContent() {
                   onClick={() => setShowPassword(v => !v)}
                   className="absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                   tabIndex={-1}
-                  aria-label={showPassword ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword
                     ? <EyeOff className="h-4 w-4" />
@@ -203,11 +203,11 @@ function SignupContent() {
               {register.isPending ? (
                 <span className="flex items-center gap-2">
                   <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                  جارٍ إنشاء الحساب…
+                  Creating account…
                 </span>
               ) : (
                 <span className="flex items-center gap-2">
-                  إنشاء حساب
+                  Sign Up
                   <ArrowLeft className="h-4 w-4" />
                 </span>
               )}
@@ -220,14 +220,14 @@ function SignupContent() {
             </div>
             <div className="relative flex justify-center">
               <span className="bg-white px-2 text-[11px] text-muted-foreground">
-                لديك حساب بالفعل؟
+                Already have an account?
               </span>
             </div>
           </div>
 
           <Button variant="outline" className="w-full h-10" asChild>
             <Link href={`/login${nextParam ? `?next=${encodeURIComponent(nextParam)}` : ""}`}>
-              تسجيل الدخول
+              Log In
             </Link>
           </Button>
         </div>

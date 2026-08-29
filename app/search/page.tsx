@@ -35,19 +35,19 @@ function SearchPageContent() {
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
         <Link href="/" className="hover:text-foreground transition-colors">
-          الرئيسية
+          Home
         </Link>
         <span>/</span>
-        <span className="text-foreground">نتائج البحث</span>
+        <span className="text-foreground">Search results</span>
       </nav>
 
-      <h1 className="text-2xl font-bold mb-6">البحث عن فستان</h1>
+      <h1 className="text-2xl font-bold mb-6">Search</h1>
 
       {/* Search input */}
       <div className="max-w-md mb-8">
         <Input
           type="text"
-          placeholder="ابحثي عن فستان..."
+          placeholder="Search products..."
           value={query}
           onChange={e => setQuery(e.target.value)}
           className="h-10"
@@ -57,13 +57,13 @@ function SearchPageContent() {
 
       {/* Results */}
       {debouncedQuery.length === 0 ? (
-        <p className="text-muted-foreground text-sm">اكتبي كلمة للبحث عن فستان.</p>
+        <p className="text-muted-foreground text-sm">Type a keyword to search products.</p>
       ) : isLoading ? (
         <ProductGridSkeleton count={8} />
       ) : (
         <>
           <p className="text-sm text-muted-foreground mb-6">
-            {total === 1 ? "نتيجة واحدة" : `${total} نتيجة`} لـ «{debouncedQuery}»
+            {total === 1 ? "1 result" : `${total} results`} for &ldquo;{debouncedQuery}&rdquo;
           </p>
           <ProductGrid products={data?.products ?? []} />
         </>
