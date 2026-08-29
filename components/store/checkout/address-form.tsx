@@ -23,7 +23,7 @@ export const emptyAddress: AddressData = {
   city: "",
   state: "",
   postal_code: "",
-  country: "US",
+  country: "",
   phone: "",
 }
 
@@ -50,20 +50,20 @@ export function AddressForm({ data, onChange, errors = {} }: AddressFormProps) {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3">
-        {field("first_name", "First name", { placeholder: "Jane", autoComplete: "given-name" })}
-        {field("last_name", "Last name", { placeholder: "Smith", autoComplete: "family-name" })}
+        {field("first_name", "First Name", { placeholder: "Jane", autoComplete: "given-name" })}
+        {field("last_name", "Last Name", { placeholder: "Doe", autoComplete: "family-name" })}
       </div>
-      {field("address_line1", "Address *", { placeholder: "123 Main St", required: true, autoComplete: "address-line1" })}
-      {field("address_line2", "Apartment, suite, etc.", { placeholder: "Apt 4B", autoComplete: "address-line2" })}
+      {field("address_line1", "Address *", { placeholder: "Street and neighborhood", required: true, autoComplete: "address-line1" })}
+      {field("address_line2", "Apartment, suite, etc. (optional)", { placeholder: "Apt 4B", autoComplete: "address-line2" })}
       <div className="grid grid-cols-2 gap-3">
-        {field("city", "City *", { placeholder: "New York", required: true, autoComplete: "address-level2" })}
-        {field("state", "State / Province", { placeholder: "NY", autoComplete: "address-level1" })}
+        {field("city", "City *", { placeholder: "City", required: true, autoComplete: "address-level2" })}
+        {field("state", "State / Region", { placeholder: "State", autoComplete: "address-level1" })}
       </div>
       <div className="grid grid-cols-2 gap-3">
-        {field("postal_code", "Postal code *", { placeholder: "10001", required: true, autoComplete: "postal-code" })}
-        {field("country", "Country *", { placeholder: "US", required: true, autoComplete: "country" })}
+        {field("postal_code", "Postal Code *", { placeholder: "Postal code", required: true, autoComplete: "postal-code" })}
+        {field("country", "Country *", { placeholder: "e.g. US", required: true, autoComplete: "country" })}
       </div>
-      {field("phone", "Phone (optional)", { placeholder: "+1 555 000 0000", type: "tel", autoComplete: "tel" })}
+      {field("phone", "Phone Number (optional)", { placeholder: "+1 555 000 0000", type: "tel", autoComplete: "tel" })}
     </div>
   )
 }

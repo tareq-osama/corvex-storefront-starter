@@ -54,6 +54,11 @@ export interface CorvexRequestOptions {
   /** Anonymous cart token -> sent as `X-Cart-Session` */
   cartToken?: string | null
   searchParams?: Record<string, string | number | boolean | undefined | null>
+  cache?: RequestCache
+  next?: {
+    revalidate?: number | false
+    tags?: string[]
+  }
 }
 
 function buildUrl(path: string, searchParams?: CorvexRequestOptions['searchParams']): string {
@@ -80,12 +85,21 @@ export async function corvexFetch<T = unknown>(path: string, options: CorvexRequ
   if (options.memberToken) headers['Authorization'] = `Bearer ${options.memberToken}`
   if (options.cartToken) headers['X-Cart-Session'] = options.cartToken
 
-  const res = await fetch(url, {
+  const fetchOptions: RequestInit & { next?: CorvexRequestOptions['next'] } = {
     method: options.method ?? 'GET',
     headers,
     body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
-    cache: 'no-store',
-  })
+  }
+
+  if (options.cache) {
+    fetchOptions.cache = options.cache
+  } else if (!options.next) {
+    fetchOptions.cache = 'no-store'
+  }
+
+  if (options.next) fetchOptions.next = options.next
+
+  const res = await fetch(url, fetchOptions)
 
   const text = await res.text()
   const data = text ? JSON.parse(text) : null

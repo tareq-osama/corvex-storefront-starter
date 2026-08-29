@@ -5,7 +5,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { X, Tag, CheckCircle } from "lucide-react"
-import { cartKeys } from "@/lib/hooks/use-cart"
+import { cartKeys, applyCartTotals } from "@/lib/hooks/use-cart"
 import { cn } from "@/lib/utils"
 import type { Cart } from "@/lib/types/store"
 
@@ -25,8 +25,17 @@ export function DiscountCodeInput({
   const [error, setError] = useState<string | null>(null)
   const [justApplied, setJustApplied] = useState(false)
 
-  function updateCartCache(cart: Cart) {
-    qc.setQueryData(cartKeys.detail, cart)
+  function mergeAndCache(serverCart: Cart, overrides?: Partial<Cart>) {
+    // Preserve items from the current cache in case the server response omits them
+    const existing = qc.getQueryData<Cart>(cartKeys.detail)
+    const merged: Cart = {
+      ...(existing ?? {}),
+      ...serverCart,
+      ...(overrides ?? {}),
+      // Keep existing items if server returned none (some endpoints omit them)
+      items: serverCart.items?.length ? serverCart.items : (existing?.items ?? []),
+    }
+    qc.setQueryData(cartKeys.detail, applyCartTotals(merged))
   }
 
   function invalidateCart() {
@@ -56,16 +65,21 @@ export function DiscountCodeInput({
       } else {
         setInput("")
         setJustApplied(true)
-        // Immediately update the cart cache with the full returned cart
         if (data.cart) {
-          updateCartCache(data.cart)
+          // Corvex returns discount fields at the top level; embed them in the
+          // cart object in case the backend doesn't include them there directly.
+          mergeAndCache(data.cart, {
+            discount_amount: data.cart.discount_amount || data.discountAmount || 0,
+            discount_code: data.cart.discount_code || data.code || null,
+            discount_code_id: data.cart.discount_code_id ?? data.discountCodeId ?? null,
+          })
         } else {
           invalidateCart()
         }
         setTimeout(() => setJustApplied(false), 2000)
       }
     } catch {
-      setError("Failed to apply code. Please try again.")
+      setError("Couldn't apply the code. Please try again.")
     } finally {
       setIsLoading(false)
     }
@@ -79,12 +93,16 @@ export function DiscountCodeInput({
       const res = await fetch('/api/bff/cart/discount', { method: "DELETE" })
       const data = await res.json()
       if (data.cart) {
-        updateCartCache(data.cart)
+        mergeAndCache(data.cart, {
+          discount_amount: 0,
+          discount_code: null,
+          discount_code_id: null,
+        })
       } else {
         invalidateCart()
       }
     } catch {
-      setError("Failed to remove code.")
+      setError("Couldn't remove the code.")
     } finally {
       setIsLoading(false)
     }
@@ -92,17 +110,24 @@ export function DiscountCodeInput({
 
   if (appliedCode) {
     return (
-      <div className={cn("flex items-center gap-2 rounded-md bg-green-500/8 border border-green-500/20 px-2.5 py-2 text-sm", className)}>
-        <Tag className="h-3.5 w-3.5 text-green-600 dark:text-green-400 shrink-0" />
-        <span className="font-medium text-green-700 dark:text-green-400 font-mono">{appliedCode}</span>
-        <span className="text-muted-foreground text-xs">applied</span>
+      <div className={cn(
+        "flex items-center gap-2 rounded-lg border px-3 py-2 text-sm",
+        "bg-secondary border-primary/25",
+        className
+      )}>
+        <Tag className="h-3.5 w-3.5 text-primary shrink-0" />
+        <span className="font-mono font-semibold text-primary tracking-wide">{appliedCode}</span>
+        <span className="text-muted-foreground text-xs">· Applied</span>
         <button
           onClick={handleRemove}
           disabled={isLoading}
-          className="ml-auto text-muted-foreground hover:text-destructive transition-colors disabled:opacity-50"
+          className="ml-auto text-muted-foreground/60 hover:text-destructive transition-colors disabled:opacity-50"
           aria-label="Remove discount code"
         >
-          <X className="h-3.5 w-3.5" />
+          {isLoading
+            ? <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent inline-block" />
+            : <X className="h-3.5 w-3.5" />
+          }
         </button>
       </div>
     )

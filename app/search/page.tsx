@@ -28,19 +28,20 @@ function SearchPageContent() {
   }, [query])
 
   const { data, isLoading } = useProductSearch(debouncedQuery)
+  const total = data?.total ?? 0
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="site-container py-8">
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
         <Link href="/" className="hover:text-foreground transition-colors">
           Home
         </Link>
         <span>/</span>
-        <span className="text-foreground">Search</span>
+        <span className="text-foreground">Search results</span>
       </nav>
 
-      <h1 className="text-2xl font-bold mb-6">Search Products</h1>
+      <h1 className="text-2xl font-bold mb-6">Search</h1>
 
       {/* Search input */}
       <div className="max-w-md mb-8">
@@ -56,13 +57,13 @@ function SearchPageContent() {
 
       {/* Results */}
       {debouncedQuery.length === 0 ? (
-        <p className="text-muted-foreground text-sm">Type to search for products.</p>
+        <p className="text-muted-foreground text-sm">Type a keyword to search products.</p>
       ) : isLoading ? (
         <ProductGridSkeleton count={8} />
       ) : (
         <>
           <p className="text-sm text-muted-foreground mb-6">
-            {data?.total ?? 0} result{(data?.total ?? 0) !== 1 ? "s" : ""} for &quot;{debouncedQuery}&quot;
+            {total === 1 ? "1 result" : `${total} results`} for &ldquo;{debouncedQuery}&rdquo;
           </p>
           <ProductGrid products={data?.products ?? []} />
         </>

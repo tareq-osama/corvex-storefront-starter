@@ -70,21 +70,21 @@ export function VariantSelector({
   const stockInfo = useMemo(() => {
     if (!selectedVariant) return null
     if (selectedVariant.inventory_quantity === null) return null
-    if (selectedVariant.inventory_quantity <= 0) return { text: "Out of stock", color: "text-destructive" }
-    if (selectedVariant.inventory_quantity <= 5) return { text: `Only ${selectedVariant.inventory_quantity} left`, color: "text-amber-600 dark:text-amber-400" }
-    return { text: "In stock", color: "text-green-600 dark:text-green-400" }
+    if (selectedVariant.inventory_quantity <= 0) return { text: "Out of Stock", color: "text-destructive" }
+    if (selectedVariant.inventory_quantity <= 5) return { text: `Only ${selectedVariant.inventory_quantity} left`, color: "text-tropical" }
+    return { text: "In Stock", color: "text-mint" }
   }, [selectedVariant])
 
   if (optionDefinitions.length === 0) return null
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {optionDefinitions.map(def => (
         <div key={def.id}>
-          <label className="text-sm font-medium mb-2 block">
+          <label className="text-[11px] font-semibold uppercase tracking-wider text-graphite/50 mb-3 block">
             {def.name}
             {selectedOptions[def.name] && (
-              <span className="font-normal text-muted-foreground ml-1.5">
+              <span className="font-medium text-graphite/70 ml-1.5 normal-case tracking-normal">
                 — {selectedOptions[def.name]}
               </span>
             )}
@@ -100,12 +100,12 @@ export function VariantSelector({
                   onClick={() => handleOptionSelect(def.name, value)}
                   disabled={!available}
                   className={cn(
-                    "px-3 py-1.5 text-sm border rounded-md transition-all",
+                    "px-4 py-2 text-[13px] border rounded-full transition-all",
                     isSelected
-                      ? "border-foreground bg-foreground text-background font-medium"
+                      ? "border-deep-teal bg-deep-teal text-mineral-white font-semibold"
                       : available
-                        ? "border-border hover:border-foreground/50"
-                        : "border-border/40 text-muted-foreground/40 cursor-not-allowed line-through"
+                        ? "border-graphite/[0.08] text-graphite hover:border-deep-teal/40"
+                        : "border-graphite/[0.06] text-graphite/30 cursor-not-allowed line-through"
                   )}
                 >
                   {value}
@@ -117,7 +117,7 @@ export function VariantSelector({
       ))}
 
       {stockInfo && (
-        <p className={cn("text-xs", stockInfo.color)}>
+        <p className={cn("text-[12px] font-medium", stockInfo.color)}>
           {stockInfo.text}
         </p>
       )}

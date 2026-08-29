@@ -38,8 +38,17 @@ export function useCategories() {
 
 /**
  * Fetch a single category with its products.
+ *
+ * `initialData` — from a server-fetched first page (default sort) — lets
+ * the very first render show real content instead of a loading skeleton,
+ * which matters for both the H1/heading appearing in the server HTML and
+ * for not flashing a skeleton on every visit.
  */
-export function useCategory(slug: string, filters?: { sort?: string; page?: number }) {
+export function useCategory(
+  slug: string,
+  filters?: { sort?: string; page?: number },
+  initialData?: { category: ProductCategory } & StoreProductListResponse
+) {
   const params = new URLSearchParams()
   if (filters?.sort) params.set('sort', filters.sort)
   if (filters?.page) params.set('page', String(filters.page))
@@ -52,6 +61,10 @@ export function useCategory(slug: string, filters?: { sort?: string; page?: numb
         `/api/bff/categories/${slug}${qs ? `?${qs}` : ''}`
       ),
     enabled: !!slug,
+    initialData:
+      (filters?.sort ?? 'newest') === 'newest' && (filters?.page ?? 1) === 1
+        ? initialData
+        : undefined,
     staleTime: 2 * 60 * 1000,
   })
 }

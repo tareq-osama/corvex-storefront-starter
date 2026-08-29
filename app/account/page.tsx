@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useProfile, useUpdateProfile } from "@/lib/hooks/use-account"
 import { Check } from "lucide-react"
+import { getLocale } from "@/lib/locale"
 
 export default function AccountProfilePage() {
   const { data: member, isLoading } = useProfile()
@@ -56,7 +57,7 @@ export default function AccountProfilePage() {
           <p className="text-xs text-muted-foreground">{member?.email}</p>
           {member?.created_at && (
             <p className="text-[11px] text-muted-foreground/60 mt-0.5">
-              Member since {new Date(member.created_at).toLocaleDateString(undefined, { year: "numeric", month: "long" })}
+              Member since {new Date(member.created_at).toLocaleDateString(getLocale(), { year: "numeric", month: "long" })}
             </p>
           )}
         </div>
@@ -65,7 +66,7 @@ export default function AccountProfilePage() {
       <form onSubmit={handleSave} className="space-y-5 max-w-md">
         <div className="space-y-1.5">
           <Label htmlFor="email" className="text-xs font-medium">
-            Email address
+            Your email
           </Label>
           <Input
             id="email"
@@ -73,25 +74,25 @@ export default function AccountProfilePage() {
             disabled
             className="h-10 bg-muted/50"
           />
-          <p className="text-xs text-muted-foreground">Email cannot be changed.</p>
+          <p className="text-xs text-muted-foreground">Your email address cannot be changed.</p>
         </div>
 
         <div className="space-y-1.5">
           <Label htmlFor="full_name" className="text-xs font-medium">
-            Full name
+            Full Name
           </Label>
           <Input
             id="full_name"
             name="full_name"
             defaultValue={member?.full_name ?? ""}
-            placeholder="Jane Smith"
+            placeholder="Jane Doe"
             className="h-10"
           />
         </div>
 
         <div className="flex items-center gap-3">
           <Button type="submit" disabled={update.isPending} className="h-9">
-            {update.isPending ? "Saving…" : "Save changes"}
+            {update.isPending ? "Saving…" : "Save Changes"}
           </Button>
           {saved && (
             <span className="flex items-center gap-1.5 text-xs text-green-600 dark:text-green-400">

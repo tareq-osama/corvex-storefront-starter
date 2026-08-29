@@ -1,0 +1,13 @@
+# Storefront
+
+> A storefront built on Corvex CMS — a headless commerce and content platform.
+
+This site's products, pages, and content are managed by the store owner through their Corvex CMS dashboard and served through this template. Product names, descriptions, and categories reflect that store's own catalog, not this template's default content.
+
+## Site structure
+- /: Homepage — featured collection and store highlights
+- /products: Full product catalog with filtering and sorting
+- /categories/[slug]: Category browsing
+- /search: Product search
+- /cart, /checkout: Purchase flow
+- /account: Order history, addresses, digital downloads

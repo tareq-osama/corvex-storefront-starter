@@ -7,7 +7,10 @@ import { StoreHeader } from "./store-header"
 import { StoreFooter } from "./store-footer"
 import { CartProvider } from "./cart-context"
 import { CartDrawer } from "./cart-drawer"
+import { SmoothScrollProvider } from "./smooth-scroll-provider"
+import { WhatsappButton } from "./whatsapp-button"
 import { Toaster } from "@/components/ui/toaster"
+import type { WorkspaceInfo } from "@/lib/corvex/workspace"
 
 const QUERY_OPTIONS = {
   defaultOptions: {
@@ -25,30 +28,35 @@ function isBareAuthPage(pathname: string) {
   return BARE_PAGE_SEGMENTS.some(seg => pathname === seg || pathname.startsWith(seg))
 }
 
-export function StoreShell({ children }: { children: React.ReactNode }) {
+export function StoreShell({ children, workspace }: { children: React.ReactNode; workspace: WorkspaceInfo }) {
   const pathname = usePathname()
   const [queryClient] = useState(() => new QueryClient(QUERY_OPTIONS))
 
   if (isBareAuthPage(pathname)) {
     return (
       <QueryClientProvider client={queryClient}>
-        {children}
-        <Toaster />
+        <SmoothScrollProvider>
+          {children}
+          <Toaster />
+        </SmoothScrollProvider>
       </QueryClientProvider>
     )
   }
 
   return (
     <QueryClientProvider client={queryClient}>
-      <CartProvider>
-        <div className="min-h-screen bg-background flex flex-col">
-          <StoreHeader />
-          <main className="flex-1">{children}</main>
-          <StoreFooter />
-        </div>
-        <CartDrawer />
-        <Toaster />
-      </CartProvider>
+      <SmoothScrollProvider>
+        <CartProvider>
+          <div className="min-h-screen bg-background flex flex-col">
+            <StoreHeader workspace={workspace} />
+            <main className="flex-1">{children}</main>
+            <StoreFooter workspace={workspace} />
+          </div>
+          <CartDrawer />
+          <WhatsappButton />
+          <Toaster />
+        </CartProvider>
+      </SmoothScrollProvider>
     </QueryClientProvider>
   )
 }

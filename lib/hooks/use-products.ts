@@ -55,12 +55,15 @@ export function useProducts(filters?: StoreProductFilters) {
 /**
  * Fetch single product by handle with images, categories, related products.
  */
-export function useProduct(handle: string) {
+export function useProduct(handle: string, initialData?: StoreProductDetailResponse) {
   return useQuery({
     queryKey: productKeys.detail(handle),
     queryFn: () => fetchJson<StoreProductDetailResponse>(`/api/bff/products/${handle}`),
     enabled: !!handle,
-    staleTime: 2 * 60 * 1000,
+    initialData,
+    staleTime: 5 * 60 * 1000,
+    gcTime: 10 * 60 * 1000,
+    refetchOnMount: false,
   })
 }
 

@@ -13,6 +13,11 @@
 # testing
 /coverage
 
+#references
+/references
+/output  
+
+
 # next.js
 /.next/
 /out/
@@ -36,6 +41,9 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# mcp config (contains live API tokens — see .mcp.json.example)
+.mcp.json
 
 # typescript
 *.tsbuildinfo

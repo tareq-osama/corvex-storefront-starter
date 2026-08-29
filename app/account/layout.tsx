@@ -63,11 +63,11 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
           Home
         </Link>
         <span>/</span>
-        <span className="text-foreground">Account</span>
+        <span className="text-foreground">My Account</span>
       </nav>
 
-      <div className="flex gap-8">
-        {/* Sidebar */}
+      <div className="flex flex-col sm:flex-row sm:gap-8">
+        {/* Sidebar — desktop only */}
         <aside className="w-52 shrink-0 hidden sm:block">
           {/* User info */}
           <div className="flex items-center gap-2.5 px-3 py-3 mb-3 rounded-xl bg-muted/40">
@@ -106,38 +106,45 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
               className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors w-full text-left text-muted-foreground hover:text-destructive hover:bg-muted mt-2"
             >
               <LogOut className="h-4 w-4 shrink-0" />
-              Sign out
+              Log Out
             </button>
           </nav>
         </aside>
 
-        {/* Mobile tab nav */}
-        <div className="sm:hidden w-full">
-          <div className="flex gap-1 overflow-x-auto pb-2 mb-6 border-b border-border">
-            {NAV_ITEMS.map((item) => {
-              const isActive = pathname === item.href || (item.href !== "/account" && pathname.startsWith(item.href))
-              const Icon = item.icon
-              return (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className={cn(
-                    "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs whitespace-nowrap transition-colors shrink-0",
-                    isActive
-                      ? "bg-primary text-primary-foreground font-medium"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                  )}
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                  {item.label}
-                </Link>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* Content */}
+        {/* Content — wraps mobile tabs on small screens */}
         <div className="flex-1 min-w-0">
+          {/* Mobile tab nav */}
+          <div className="sm:hidden overflow-x-auto pb-1 mb-6 border-b border-border">
+            <div className="flex gap-1 w-max">
+              {NAV_ITEMS.map((item) => {
+                const isActive = pathname === item.href || (item.href !== "/account" && pathname.startsWith(item.href))
+                const Icon = item.icon
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className={cn(
+                      "flex items-center gap-1.5 px-3 py-2 rounded-md text-xs whitespace-nowrap transition-colors shrink-0",
+                      isActive
+                        ? "bg-primary text-primary-foreground font-medium"
+                        : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                    )}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    {item.label}
+                  </Link>
+                )
+              })}
+              <button
+                onClick={handleSignOut}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-md text-xs whitespace-nowrap transition-colors shrink-0 text-muted-foreground hover:text-destructive hover:bg-muted"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                Log Out
+              </button>
+            </div>
+          </div>
+
           {children}
         </div>
       </div>

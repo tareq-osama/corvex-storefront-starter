@@ -106,10 +106,10 @@ export default function AddressesPage() {
             onClick={() => setMode("list")}
             className="text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
-            ← Addresses
+            → Addresses
           </button>
           <span className="text-muted-foreground">/</span>
-          <h1 className="text-lg font-semibold">{mode === "add" ? "New address" : "Edit address"}</h1>
+          <h1 className="text-lg font-semibold">{mode === "add" ? "New Address" : "Edit Address"}</h1>
         </div>
 
         <div className="max-w-md space-y-5">
@@ -141,7 +141,7 @@ export default function AddressesPage() {
               disabled={create.isPending || update.isPending}
               className="h-9"
             >
-              {create.isPending || update.isPending ? "Saving…" : "Save address"}
+              {create.isPending || update.isPending ? "Saving…" : "Save Address"}
             </Button>
             <Button variant="ghost" onClick={() => setMode("list")} className="h-9">
               Cancel
@@ -158,13 +158,13 @@ export default function AddressesPage() {
         <h1 className="text-xl font-semibold">Addresses</h1>
         <Button onClick={openAdd} size="sm" className="h-8 gap-1.5">
           <Plus className="h-3.5 w-3.5" />
-          Add address
+          Add Address
         </Button>
       </div>
 
       {addresses.length === 0 ? (
         <div className="text-center py-16 text-sm text-muted-foreground border border-dashed border-border rounded-xl">
-          No saved addresses yet.
+          No addresses saved yet.
         </div>
       ) : (
         <div className="space-y-3">
@@ -172,11 +172,11 @@ export default function AddressesPage() {
             <div
               key={addr.id}
               className={cn(
-                "rounded-xl border p-4 flex items-start justify-between gap-4",
+                "rounded-xl border p-4 flex items-start justify-between gap-3",
                 addr.is_default ? "border-primary/40 bg-primary/5" : "border-border"
               )}
             >
-              <div className="space-y-0.5 text-sm">
+              <div className="space-y-0.5 text-sm min-w-0 flex-1">
                 {addr.label && (
                   <p className="font-medium flex items-center gap-1.5">
                     {addr.label}
@@ -206,7 +206,7 @@ export default function AddressesPage() {
                     className="h-7 px-2 text-xs"
                     onClick={() => handleSetDefault(addr.id)}
                   >
-                    Set default
+                    Set as Default
                   </Button>
                 )}
                 <Button

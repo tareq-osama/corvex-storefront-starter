@@ -1,101 +1,76 @@
-"use client"
+import type { Metadata } from "next"
+import { HashScrollHandler } from "@/components/home/hash-scroll-handler"
+import { HeroSection } from "@/components/home/hero-section"
+import { fetchHeroVideoSlides } from "@/lib/corvex/hero-videos"
+import { FeaturedCollection } from "@/components/home/featured-collection"
+import { CategoryShowcase } from "@/components/home/category-showcase"
+import { CollectionMarquee } from "@/components/home/collection-marquee"
+import { InstagramSection } from "@/components/home/instagram-section"
+import { StorySection } from "@/components/home/story-section"
+import { FaqSection } from "@/components/home/faq-section"
+import { NewsletterCta } from "@/components/home/newsletter-cta"
 
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { ProductGrid, ProductGridSkeleton } from "@/components/store/product-grid"
-import { useProducts } from "@/lib/hooks/use-products"
-import { useCategories } from "@/lib/hooks/use-categories"
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+}
 
-export default function HomePage() {
-  const { data: featuredData, isLoading: featuredLoading } = useProducts({ featured: true, limit: 4 })
-  const { data: allData, isLoading: allLoading } = useProducts({ limit: 8 })
-  const { data: categoriesData } = useCategories()
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What makes your products stand out?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Every product in our store is carefully selected and quality-checked, so you can shop with confidence.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can I get help finding the right product for me?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Of course — if you have questions about a specific product, reach out to us directly before completing your order.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Is delivery available in my area?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes, we offer delivery to most areas. Shipping details and estimated delivery times are shown at checkout.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is your return policy?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "If you're not satisfied with your order, contact us and we'll be happy to help with a return or exchange.",
+      },
+    },
+  ],
+}
 
-  const featuredProducts = featuredData?.products ?? []
-  const allProducts = allData?.products ?? []
-  const categories = categoriesData?.categories?.filter(c => c.product_count > 0) ?? []
+export default async function HomePage() {
+  const heroSlides = await fetchHeroVideoSlides()
 
   return (
-    <div className="space-y-16 pb-16">
-      {/* Hero */}
-      <section className="bg-muted/30 border-b border-border/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 text-center">
-          <h1 className="text-3xl md:text-5xl font-bold tracking-tight">
-            Welcome to our store
-          </h1>
-          <p className="mt-4 text-lg text-muted-foreground max-w-xl mx-auto">
-            Browse our collection of products and find something you love.
-          </p>
-          <div className="mt-8">
-            <Link href="/products">
-              <Button size="lg" className="h-11 px-8">
-                Browse Products
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Products */}
-      {(featuredLoading || featuredProducts.length > 0) && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-semibold">Featured</h2>
-            <Link
-              href="/products?featured=true"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              View all
-            </Link>
-          </div>
-          {featuredLoading ? (
-            <ProductGridSkeleton count={4} />
-          ) : (
-            <ProductGrid products={featuredProducts} />
-          )}
-        </section>
-      )}
-
-      {/* Categories */}
-      {categories.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-xl font-semibold mb-6">Categories</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-            {categories.map(category => (
-              <Link
-                key={category.id}
-                href={`/categories/${category.slug}`}
-                className="group rounded-xl border border-border/50 bg-card p-5 transition-all hover:border-border hover:shadow-sm"
-              >
-                <h3 className="text-sm font-medium group-hover:text-primary transition-colors">
-                  {category.name}
-                </h3>
-                <p className="text-xs text-muted-foreground mt-1">
-                  {category.product_count} product{category.product_count !== 1 ? "s" : ""}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* All Products */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-semibold">All Products</h2>
-          <Link
-            href="/products"
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            View all
-          </Link>
-        </div>
-        {allLoading ? (
-          <ProductGridSkeleton count={8} />
-        ) : (
-          <ProductGrid products={allProducts} />
-        )}
-      </section>
+    <div className="overflow-x-clip">
+      <HashScrollHandler />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <HeroSection slides={heroSlides} />
+      <FeaturedCollection />
+      <CategoryShowcase />
+      <CollectionMarquee />
+      <InstagramSection />
+      <StorySection />
+      <FaqSection />
+      <NewsletterCta />
     </div>
   )
 }

@@ -5,14 +5,17 @@ import type { StoreProductListResponse } from '@/lib/types/store'
 /**
  * GET /api/bff/products
  *
- * Public — proxies to Corvex's product listing endpoint with the same
- * query params (category, search, sort, page, limit, featured, type).
+ * Public — proxies to Corvex's product listing endpoint, which already
+ * supports `category` (by real category slug), `sort`, `page`, `limit` and
+ * `featured` server-side.
  */
 export async function GET(request: NextRequest) {
-  const searchParams = Object.fromEntries(request.nextUrl.searchParams)
+  const searchParams = request.nextUrl.searchParams
 
   try {
-    const data = await corvexFetch<StoreProductListResponse>(storePath('/products'), { searchParams })
+    const data = await corvexFetch<StoreProductListResponse>(storePath('/products'), {
+      searchParams: Object.fromEntries(searchParams),
+    })
     return NextResponse.json(data)
   } catch (error) {
     if (error instanceof CorvexApiError) {

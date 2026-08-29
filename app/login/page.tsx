@@ -2,15 +2,18 @@
 
 import { useState, Suspense } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
-import { ArrowRight, Mail, Lock, Eye, EyeOff } from "lucide-react"
+import Image from "next/image"
+import Link from "next/link"
+import { ArrowLeft, Mail, Lock, Eye, EyeOff } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
-import Link from "next/link"
 import { useLogin } from "@/lib/hooks/use-auth"
 import { cn } from "@/lib/utils"
+import { toProxiedImageSrc } from "@/lib/image"
+import { BrandMark } from "@/components/store/brand-mark"
 
-const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "Store"
+const LOGIN_IMAGE = "/v/vault-uploads/1787856758480-ru4hrz.png"
 
 function LoginContent() {
   const searchParams = useSearchParams()
@@ -50,131 +53,154 @@ function LoginContent() {
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
-      <div className="w-full max-w-sm space-y-8">
-        {/* Brand */}
-        <div className="text-center space-y-3">
-          <div className="h-12 w-12 mx-auto rounded-2xl bg-primary flex items-center justify-center text-primary-foreground font-bold text-xl shadow-sm">
-            {SITE_NAME[0]}
-          </div>
-          <div>
-            <h1 className="text-xl font-semibold">Welcome back</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Sign in to {SITE_NAME}
-            </p>
-          </div>
-        </div>
-
-        {/* Form card */}
-        <div className="bg-card rounded-2xl border border-border shadow-sm p-6 space-y-5">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Email */}
-            <div className="space-y-1.5">
-              <Label htmlFor="email" className="text-xs font-medium">Email</Label>
-              <div className="relative">
-                <Mail className={cn(
-                  "absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 transition-colors",
-                  fieldErrors.email ? "text-destructive" : "text-muted-foreground"
-                )} />
-                <Input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={e => { setEmail(e.target.value); clearErrors() }}
-                  placeholder="you@example.com"
-                  className={cn(
-                    "pl-9 h-11",
-                    fieldErrors.email && "border-destructive focus-visible:ring-destructive/30"
-                  )}
-                  required
-                  disabled={login.isPending}
-                  autoComplete="email"
-                />
-              </div>
-            </div>
-
-            {/* Password */}
-            <div className="space-y-1.5">
-              <Label htmlFor="password" className="text-xs font-medium">Password</Label>
-              <div className="relative">
-                <Lock className={cn(
-                  "absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 transition-colors",
-                  fieldErrors.password ? "text-destructive" : "text-muted-foreground"
-                )} />
-                <Input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  value={password}
-                  onChange={e => { setPassword(e.target.value); clearErrors() }}
-                  placeholder="Your password"
-                  className={cn(
-                    "pl-9 pr-10 h-11",
-                    fieldErrors.password && "border-destructive focus-visible:ring-destructive/30"
-                  )}
-                  required
-                  disabled={login.isPending}
-                  autoComplete="current-password"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(v => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                  tabIndex={-1}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                >
-                  {showPassword
-                    ? <EyeOff className="h-4 w-4" />
-                    : <Eye className="h-4 w-4" />
-                  }
-                </button>
-              </div>
-            </div>
-
-            {/* Error */}
-            {error && (
-              <div className="flex items-start gap-2 rounded-lg bg-destructive/10 border border-destructive/20 px-3 py-2.5">
-                <svg className="h-3.5 w-3.5 text-destructive shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clipRule="evenodd" />
-                </svg>
-                <p className="text-xs text-destructive">{error}</p>
-              </div>
-            )}
-
-            <Button type="submit" className="w-full h-11" disabled={login.isPending || !email || !password}>
-              {login.isPending ? (
-                <span className="flex items-center gap-2">
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                  Signing in…
-                </span>
-              ) : (
-                <span className="flex items-center gap-2">
-                  Sign in
-                  <ArrowRight className="h-4 w-4" />
-                </span>
-              )}
-            </Button>
-          </form>
-
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-border" />
-            </div>
-            <div className="relative flex justify-center">
-              <span className="bg-card px-2 text-[11px] text-muted-foreground">
-                New here?
-              </span>
-            </div>
-          </div>
-
-          <Button variant="outline" className="w-full h-10" asChild>
-            <Link href={`/signup${nextParam ? `?next=${encodeURIComponent(nextParam)}` : ""}`}>
-              Create an account
-            </Link>
-          </Button>
+    <div className="min-h-screen grid lg:grid-cols-2">
+      {/* Photo column */}
+      <div className="relative hidden lg:block bg-graphite">
+        <Image
+          src={toProxiedImageSrc(LOGIN_IMAGE) ?? LOGIN_IMAGE}
+          alt="Featured product"
+          fill
+          priority
+          unoptimized
+          sizes="50vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 p-10 xl:p-14">
+          <p className="font-display text-2xl xl:text-3xl font-bold text-white leading-[1.3] max-w-md">
+            Quality products, delivered with care.
+          </p>
+          <p className="mt-3 text-sm text-white/70 max-w-sm leading-relaxed">
+            Sign in to continue shopping and manage your account.
+          </p>
         </div>
       </div>
 
-      <p className="mt-10 text-[10px] text-muted-foreground/40">Powered by Corvex CMS</p>
+      {/* Form column */}
+      <div className="flex flex-col items-center justify-center p-6 sm:p-10 bg-mineral-white">
+        <div className="w-full max-w-sm space-y-8">
+          {/* Brand */}
+          <div className="text-center space-y-4">
+            <Link href="/" className="inline-flex items-center justify-center">
+              <BrandMark className="h-7" />
+            </Link>
+            <div>
+              <h1 className="font-display text-xl font-semibold text-graphite">Welcome back</h1>
+              <p className="text-sm text-graphite/50 mt-1">
+                Log in to continue shopping
+              </p>
+            </div>
+          </div>
+
+          {/* Form card */}
+          <div className="bg-white rounded-2xl border border-graphite/[0.08] shadow-sm p-6 space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Email */}
+              <div className="space-y-1.5">
+                <Label htmlFor="email" className="text-xs font-medium">Your email</Label>
+                <div className="relative">
+                  <Mail className={cn(
+                    "absolute end-3 top-1/2 -translate-y-1/2 h-4 w-4 transition-colors",
+                    fieldErrors.email ? "text-destructive" : "text-muted-foreground"
+                  )} />
+                  <Input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={e => { setEmail(e.target.value); clearErrors() }}
+                    placeholder="you@example.com"
+                    className={cn(
+                      "pe-9 h-11",
+                      fieldErrors.email && "border-destructive focus-visible:ring-destructive/30"
+                    )}
+                    required
+                    disabled={login.isPending}
+                    autoComplete="email"
+                  />
+                </div>
+              </div>
+
+              {/* Password */}
+              <div className="space-y-1.5">
+                <Label htmlFor="password" className="text-xs font-medium">Password</Label>
+                <div className="relative">
+                  <Lock className={cn(
+                    "absolute end-3 top-1/2 -translate-y-1/2 h-4 w-4 transition-colors",
+                    fieldErrors.password ? "text-destructive" : "text-muted-foreground"
+                  )} />
+                  <Input
+                    id="password"
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={e => { setPassword(e.target.value); clearErrors() }}
+                    placeholder="Password"
+                    className={cn(
+                      "pe-9 ps-10 h-11",
+                      fieldErrors.password && "border-destructive focus-visible:ring-destructive/30"
+                    )}
+                    required
+                    disabled={login.isPending}
+                    autoComplete="current-password"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(v => !v)}
+                    className="absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                    tabIndex={-1}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    {showPassword
+                      ? <EyeOff className="h-4 w-4" />
+                      : <Eye className="h-4 w-4" />
+                    }
+                  </button>
+                </div>
+              </div>
+
+              {/* Error */}
+              {error && (
+                <div className="flex items-start gap-2 rounded-lg bg-destructive/10 border border-destructive/20 px-3 py-2.5">
+                  <svg className="h-3.5 w-3.5 text-destructive shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clipRule="evenodd" />
+                  </svg>
+                  <p className="text-xs text-destructive">{error}</p>
+                </div>
+              )}
+
+              <Button type="submit" className="w-full h-11" disabled={login.isPending || !email || !password}>
+                {login.isPending ? (
+                  <span className="flex items-center gap-2">
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+                    Logging in…
+                  </span>
+                ) : (
+                  <span className="flex items-center gap-2">
+                    Log In
+                    <ArrowLeft className="h-4 w-4" />
+                  </span>
+                )}
+              </Button>
+            </form>
+
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-border" />
+              </div>
+              <div className="relative flex justify-center">
+                <span className="bg-white px-2 text-[11px] text-muted-foreground">
+                  New here?
+                </span>
+              </div>
+            </div>
+
+            <Button variant="outline" className="w-full h-10" asChild>
+              <Link href={`/signup${nextParam ? `?next=${encodeURIComponent(nextParam)}` : ""}`}>
+                Sign Up
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }

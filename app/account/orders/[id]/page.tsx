@@ -7,7 +7,10 @@ import { OrderStatusBadge } from "@/components/store/order-status-badge"
 import { PriceDisplay } from "@/components/store/price-display"
 import { useOrder } from "@/lib/hooks/use-orders"
 import { toProxiedImageSrc } from "@/lib/image"
+import { getLocale } from "@/lib/locale"
 import type { ShippingAddressSnapshot } from "@/lib/types/account"
+
+const DEFAULT_CURRENCY = process.env.NEXT_PUBLIC_DEFAULT_CURRENCY || "USD"
 
 function AddressBlock({ address, label }: { address: ShippingAddressSnapshot | null; label: string }) {
   if (!address) return null
@@ -47,7 +50,7 @@ export default function OrderDetailPage({
       <div className="text-center py-20 space-y-4">
         <p className="text-muted-foreground">Order not found.</p>
         <Button variant="outline" size="sm" asChild>
-          <Link href="/account/orders">Back to orders</Link>
+          <Link href="/account/orders">Back to Orders</Link>
         </Button>
       </div>
     )
@@ -55,7 +58,7 @@ export default function OrderDetailPage({
 
   const order = data.order
   const items = order.items ?? []
-  const currency = order.currency ?? "USD"
+  const currency = order.currency ?? DEFAULT_CURRENCY
 
   return (
     <div>
@@ -65,7 +68,7 @@ export default function OrderDetailPage({
           href="/account/orders"
           className="text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
-          ← Orders
+          → Orders
         </Link>
         <span className="text-muted-foreground">/</span>
         <h1 className="text-lg font-semibold">Order #{order.order_number}</h1>
@@ -75,8 +78,8 @@ export default function OrderDetailPage({
       <div className="flex flex-wrap items-center gap-3 mb-6">
         <OrderStatusBadge status={order.status} />
         <OrderStatusBadge status={order.payment_status} type="payment" />
-        <span className="text-xs text-muted-foreground ml-auto">
-          Placed {new Date(order.created_at).toLocaleDateString(undefined, {
+        <span className="text-xs text-muted-foreground mr-auto">
+          Ordered on {new Date(order.created_at).toLocaleDateString(getLocale(), {
             year: "numeric", month: "long", day: "numeric",
           })}
         </span>
@@ -85,7 +88,7 @@ export default function OrderDetailPage({
       {/* Items */}
       <div className="border border-border rounded-xl overflow-hidden mb-6">
         <div className="px-4 py-3 border-b border-border bg-muted/40">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Items</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Products</p>
         </div>
         <div className="divide-y divide-border">
           {items.map((item) => {
@@ -163,7 +166,7 @@ export default function OrderDetailPage({
         {/* Addresses */}
         <div className="border border-border rounded-xl p-4 space-y-4">
           {order.shipping_address && (
-            <AddressBlock address={order.shipping_address} label="Ship to" />
+            <AddressBlock address={order.shipping_address} label="Shipping Address" />
           )}
           {order.billing_address && (
             <AddressBlock address={order.billing_address} label="Billing" />
@@ -176,7 +179,7 @@ export default function OrderDetailPage({
 
       <div className="mt-6 flex gap-3">
         <Button variant="outline" size="sm" asChild>
-          <Link href="/products">Continue shopping</Link>
+          <Link href="/products">Continue Shopping</Link>
         </Button>
       </div>
     </div>

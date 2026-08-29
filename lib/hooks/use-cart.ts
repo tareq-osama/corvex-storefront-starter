@@ -1,14 +1,11 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
 import type { Cart } from '@/lib/types/store'
-
-// ─── Query Key Factory ───────────────────────────────────────────────────────
 
 export const cartKeys = {
   all: ['cart'] as const,
   detail: ['cart', 'detail'] as const,
 }
-
-// ─── Fetch Helper ────────────────────────────────────────────────────────────
 
 async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, init)
@@ -19,11 +16,14 @@ async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
   return res.json()
 }
 
-// ─── Hooks ───────────────────────────────────────────────────────────────────
+/** Recalculate cart totals after a local items change */
+export function applyCartTotals(cart: Cart): Cart {
+  const subtotal = cart.items.reduce((s, i) => s + i.unit_price * i.quantity, 0)
+  const item_count = cart.items.reduce((s, i) => s + i.quantity, 0)
+  const total = Math.max(0, subtotal - cart.discount_amount)
+  return { ...cart, subtotal, total, item_count }
+}
 
-/**
- * Fetch the current cart.
- */
 export function useCart() {
   return useQuery({
     queryKey: cartKeys.detail,
@@ -33,12 +33,8 @@ export function useCart() {
   })
 }
 
-/**
- * Add an item to the cart.
- */
 export function useAddToCart() {
   const queryClient = useQueryClient()
-
   return useMutation({
     mutationFn: (params: { productId: number; variantId?: number | null; quantity?: number }) =>
       fetchJson<{ cart: Cart }>('/api/bff/cart/items', {
@@ -46,18 +42,13 @@ export function useAddToCart() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(params),
       }).then(r => r.cart),
-    onSuccess: (cart) => {
-      queryClient.setQueryData(cartKeys.detail, cart)
-    },
+    onSuccess: (cart) => { queryClient.setQueryData(cartKeys.detail, cart) },
+    onError: () => { queryClient.invalidateQueries({ queryKey: cartKeys.detail }) },
   })
 }
 
-/**
- * Update the quantity of a cart item.
- */
 export function useUpdateCartItem() {
   const queryClient = useQueryClient()
-
   return useMutation({
     mutationFn: (params: { itemId: number; quantity: number }) =>
       fetchJson<{ cart: Cart }>(`/api/bff/cart/items/${params.itemId}`, {
@@ -65,25 +56,26 @@ export function useUpdateCartItem() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ quantity: params.quantity }),
       }).then(r => r.cart),
-    onSuccess: (cart) => {
-      queryClient.setQueryData(cartKeys.detail, cart)
+    // No onMutate — optimistic patch is done synchronously in the component
+    onSuccess: (cart) => { queryClient.setQueryData(cartKeys.detail, cart) },
+    onError: () => {
+      toast.error('Failed to update quantity')
+      queryClient.invalidateQueries({ queryKey: cartKeys.detail })
     },
   })
 }
 
-/**
- * Remove an item from the cart.
- */
 export function useRemoveCartItem() {
   const queryClient = useQueryClient()
-
   return useMutation({
     mutationFn: (itemId: number) =>
       fetchJson<{ cart: Cart }>(`/api/bff/cart/items/${itemId}`, {
         method: 'DELETE',
       }).then(r => r.cart),
-    onSuccess: (cart) => {
-      queryClient.setQueryData(cartKeys.detail, cart)
+    onSuccess: (cart) => { queryClient.setQueryData(cartKeys.detail, cart) },
+    onError: () => {
+      toast.error('Failed to remove item')
+      queryClient.invalidateQueries({ queryKey: cartKeys.detail })
     },
   })
 }

@@ -2,15 +2,14 @@
 
 import { useState, Suspense } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
-import { ArrowRight, Mail, User, Lock, Eye, EyeOff } from "lucide-react"
+import { ArrowLeft, Mail, User, Lock, Eye, EyeOff } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import Link from "next/link"
 import { useRegister } from "@/lib/hooks/use-auth"
 import { cn } from "@/lib/utils"
-
-const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "Store"
+import { BrandMark } from "@/components/store/brand-mark"
 
 function PasswordStrength({ password }: { password: string }) {
   const checks = [
@@ -20,7 +19,7 @@ function PasswordStrength({ password }: { password: string }) {
   ]
   const passed = checks.filter(Boolean).length
   const colors = ["bg-destructive", "bg-orange-400", "bg-yellow-400", "bg-green-500"]
-  const labels = ["", "Weak", "Fair", "Strong"]
+  const labels = ["", "Weak", "Medium", "Strong"]
 
   if (!password) return null
 
@@ -69,7 +68,7 @@ function SignupContent() {
     clearErrors()
 
     if (password.length < 8) {
-      setError("Password must be at least 8 characters.")
+      setError("Password must be at least 8 characters long.")
       setFieldErrors({ password: true })
       return
     }
@@ -80,7 +79,7 @@ function SignupContent() {
     } catch (err) {
       const message = err instanceof Error ? err.message : "Something went wrong. Please try again."
       if (message.toLowerCase().includes("already exists")) {
-        setError("An account with this email already exists. Please sign in instead.")
+        setError("An account with this email already exists. Please log in instead.")
         setFieldErrors({ email: true })
       } else {
         setError(message)
@@ -89,35 +88,35 @@ function SignupContent() {
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen bg-mineral-white flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-sm space-y-8">
         {/* Brand */}
-        <div className="text-center space-y-3">
-          <div className="h-12 w-12 mx-auto rounded-2xl bg-primary flex items-center justify-center text-primary-foreground font-bold text-xl shadow-sm">
-            {SITE_NAME[0]}
-          </div>
+        <div className="text-center space-y-4">
+          <Link href="/" className="inline-flex items-center justify-center">
+            <BrandMark className="h-7" />
+          </Link>
           <div>
-            <h1 className="text-xl font-semibold">Create your account</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Join {SITE_NAME}
+            <h1 className="font-display text-xl font-semibold text-graphite">Create a new account</h1>
+            <p className="text-sm text-graphite/50 mt-1">
+              Join us and start shopping
             </p>
           </div>
         </div>
 
-        <div className="bg-card rounded-2xl border border-border shadow-sm p-6 space-y-5">
+        <div className="bg-white rounded-2xl border border-graphite/[0.08] shadow-sm p-6 space-y-5">
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Name */}
             <div className="space-y-1.5">
               <Label htmlFor="name" className="text-xs font-medium">Name <span className="text-muted-foreground">(optional)</span></Label>
               <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <User className="absolute end-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   id="name"
                   type="text"
                   value={name}
                   onChange={e => setName(e.target.value)}
                   placeholder="Your name"
-                  className="pl-9 h-11"
+                  className="pe-9 h-11"
                   disabled={register.isPending}
                 />
               </div>
@@ -126,11 +125,11 @@ function SignupContent() {
             {/* Email */}
             <div className="space-y-1.5">
               <Label htmlFor="email" className="text-xs font-medium">
-                Email <span className="text-destructive">*</span>
+                Your email <span className="text-destructive">*</span>
               </Label>
               <div className="relative">
                 <Mail className={cn(
-                  "absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 transition-colors",
+                  "absolute end-3 top-1/2 -translate-y-1/2 h-4 w-4 transition-colors",
                   fieldErrors.email ? "text-destructive" : "text-muted-foreground"
                 )} />
                 <Input
@@ -140,7 +139,7 @@ function SignupContent() {
                   onChange={e => { setEmail(e.target.value); clearErrors() }}
                   placeholder="you@example.com"
                   className={cn(
-                    "pl-9 h-11",
+                    "pe-9 h-11",
                     fieldErrors.email && "border-destructive focus-visible:ring-destructive/30"
                   )}
                   required
@@ -157,7 +156,7 @@ function SignupContent() {
               </Label>
               <div className="relative">
                 <Lock className={cn(
-                  "absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 transition-colors",
+                  "absolute end-3 top-1/2 -translate-y-1/2 h-4 w-4 transition-colors",
                   fieldErrors.password ? "text-destructive" : "text-muted-foreground"
                 )} />
                 <Input
@@ -165,9 +164,9 @@ function SignupContent() {
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={e => { setPassword(e.target.value); clearErrors() }}
-                  placeholder="Min. 8 characters"
+                  placeholder="At least 8 characters"
                   className={cn(
-                    "pl-9 pr-10 h-11",
+                    "pe-9 ps-10 h-11",
                     fieldErrors.password && "border-destructive focus-visible:ring-destructive/30"
                   )}
                   required
@@ -177,7 +176,7 @@ function SignupContent() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(v => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                  className="absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                   tabIndex={-1}
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
@@ -208,8 +207,8 @@ function SignupContent() {
                 </span>
               ) : (
                 <span className="flex items-center gap-2">
-                  Create account
-                  <ArrowRight className="h-4 w-4" />
+                  Sign Up
+                  <ArrowLeft className="h-4 w-4" />
                 </span>
               )}
             </Button>
@@ -220,7 +219,7 @@ function SignupContent() {
               <div className="w-full border-t border-border" />
             </div>
             <div className="relative flex justify-center">
-              <span className="bg-card px-2 text-[11px] text-muted-foreground">
+              <span className="bg-white px-2 text-[11px] text-muted-foreground">
                 Already have an account?
               </span>
             </div>
@@ -228,13 +227,11 @@ function SignupContent() {
 
           <Button variant="outline" className="w-full h-10" asChild>
             <Link href={`/login${nextParam ? `?next=${encodeURIComponent(nextParam)}` : ""}`}>
-              Sign in instead
+              Log In
             </Link>
           </Button>
         </div>
       </div>
-
-      <p className="mt-10 text-[10px] text-muted-foreground/40">Powered by Corvex CMS</p>
     </div>
   )
 }

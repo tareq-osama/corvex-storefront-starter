@@ -1,66 +1,193 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { cn } from "@/lib/utils"
-import { Badge } from "@/components/ui/badge"
-import { PriceDisplay } from "./price-display"
-import { toProxiedImageSrc } from "@/lib/image"
-import type { StoreProduct } from "@/lib/types/store"
+import { useRef, useState, useCallback } from "react";
+import Link from "next/link";
+import { Package } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { getColorSwatches, getProductAccent } from "@/lib/product-accent";
+import { toProxiedImageSrc } from "@/lib/image";
+import { getProductMedia } from "@/lib/product-media";
+import { getLocale } from "@/lib/locale";
+import type { StoreProduct } from "@/lib/types/store";
 
 interface ProductCardProps {
-  product: StoreProduct
-  className?: string
+  product: StoreProduct;
+  className?: string;
+}
+
+function formatPrice(price: number, currency: string): string {
+  try {
+    return new Intl.NumberFormat(getLocale(), { style: "currency", currency, maximumFractionDigits: 0 }).format(price);
+  } catch {
+    return `${price} ${currency}`;
+  }
 }
 
 export function ProductCard({ product, className }: ProductCardProps) {
-  const imageUrl = toProxiedImageSrc(product.thumbnail_url)
+  const meta = getProductAccent(product);
+  const swatches = getColorSwatches(product);
+  const media = getProductMedia(product);
+  const imageSources = media.map((item) => toProxiedImageSrc(item.url) ?? item.url);
+  const hasDiscount = product.compare_at_price != null && product.compare_at_price > product.price;
+  const discountPct = hasDiscount
+    ? Math.round((1 - product.price / product.compare_at_price!) * 100)
+    : null;
+
+  const [isHovering, setIsHovering] = useState(false);
+  // float position in image-index space: 0 = first image, 1 = second, etc.
+  const [position, setPosition] = useState(0);
+
+  const cardRef = useRef<HTMLAnchorElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+  const targetRef = useRef(0);
+  const currentRef = useRef(0);
+  const rafRef = useRef<number | null>(null);
+
+  const animate = useCallback(() => {
+    const diff = targetRef.current - currentRef.current;
+    if (Math.abs(diff) > 0.0008) {
+      currentRef.current += diff * 0.07;
+      setPosition(currentRef.current);
+      rafRef.current = requestAnimationFrame(animate);
+    } else {
+      currentRef.current = targetRef.current;
+      setPosition(targetRef.current);
+      rafRef.current = null;
+    }
+  }, []);
+
+  const handleMouseEnter = useCallback(() => {
+    setIsHovering(true);
+    if (cardRef.current) {
+      rectRef.current = cardRef.current.getBoundingClientRect();
+    }
+  }, []);
+
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent) => {
+      if (!rectRef.current || imageSources.length <= 1) return;
+      const ratio = (e.clientX - rectRef.current.left) / rectRef.current.width;
+      const zone = Math.floor(ratio * imageSources.length);
+      targetRef.current = Math.min(Math.max(zone, 0), imageSources.length - 1);
+      if (!rafRef.current) {
+        rafRef.current = requestAnimationFrame(animate);
+      }
+    },
+    [imageSources.length, animate],
+  );
+
+  const resetHover = useCallback(() => {
+    setIsHovering(false);
+    targetRef.current = 0;
+    if (!rafRef.current) {
+      rafRef.current = requestAnimationFrame(animate);
+    }
+  }, [animate]);
+
+  const activeImageIndex = Math.min(
+    Math.round(position),
+    imageSources.length - 1,
+  );
 
   return (
     <Link
+      ref={cardRef}
       href={`/products/${product.handle}`}
-      className={cn(
-        "group block rounded-xl border border-border/50 bg-card overflow-hidden transition-all hover:border-border hover:shadow-md",
-        className
-      )}
+      onMouseEnter={handleMouseEnter}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={resetHover}
+      onFocus={() => setIsHovering(true)}
+      onBlur={resetHover}
+      className={cn("group relative flex flex-col", className)}
     >
-      {/* Image */}
-      <div className="aspect-[4/3] bg-muted/30 overflow-hidden">
-        {imageUrl ? (
-          <img
-            src={imageUrl}
-            alt={product.name}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-          />
+      <div
+        className={cn(
+          "relative aspect-[4/5] overflow-hidden bg-graphite/[0.03]",
+          imageSources.length === 0 && meta.tint,
+        )}
+      >
+        {hasDiscount && (
+          <span className="absolute top-3 start-3 z-10 rounded-full bg-graphite px-2.5 py-1 text-[10px] font-semibold text-mineral-white">
+            {discountPct}% Off
+          </span>
+        )}
+
+        {imageSources.length > 0 ? (
+          <>
+            {/* Strip: no CSS transition — RAF lerp handles smoothness */}
+            <div
+              className="flex h-full w-full"
+              style={{ transform: `translateX(${position * 100}%)` }}
+            >
+              {imageSources.map((src, index) => (
+                <img
+                  key={`${src}-${index}`}
+                  src={src}
+                  alt={index === 0 ? product.name : `${product.name} – alternate view`}
+                  className="h-full w-full shrink-0 object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                />
+              ))}
+            </div>
+
+            {/* Scrub position dots */}
+            {imageSources.length > 1 && isHovering && (
+              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1">
+                {imageSources.map((_, i) => (
+                  <div
+                    key={i}
+                    className={cn(
+                      "h-1 rounded-full transition-all duration-150",
+                      i === activeImageIndex
+                        ? "w-4 bg-white"
+                        : "w-1 bg-white/40",
+                    )}
+                  />
+                ))}
+              </div>
+            )}
+          </>
         ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <svg className="h-10 w-10 text-muted-foreground/20" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z" />
-            </svg>
+          <div className="flex h-full items-center justify-center">
+            <Package
+              className={cn("h-14 w-14", meta.accent)}
+              strokeWidth={1.25}
+              fill="currentColor"
+              fillOpacity={0.12}
+            />
           </div>
         )}
       </div>
 
-      {/* Info */}
-      <div className="p-4 space-y-2">
-        {product.subtitle && (
-          <p className="text-xs text-muted-foreground line-clamp-1">{product.subtitle}</p>
-        )}
-        <h3 className="text-sm font-medium leading-tight line-clamp-2 group-hover:text-primary transition-colors">
+      <div className="pt-4">
+        <h3 className="font-display font-semibold text-graphite text-[15px] sm:text-lg leading-snug">
           {product.name}
         </h3>
-        <div className="flex items-center justify-between gap-2">
-          <PriceDisplay
-            price={product.price}
-            compareAtPrice={product.compare_at_price}
-            currency={product.currency}
-            isFree={product.is_free}
-            size="sm"
-          />
-          {product.requires_shipping && (
-            <Badge variant="outline" className="text-[10px] font-normal">Physical</Badge>
+        <div className="flex items-center gap-2 mt-1.5">
+          <span className="text-graphite text-sm font-semibold">
+            {formatPrice(product.price, product.currency)}
+          </span>
+          {hasDiscount && (
+            <span className="text-graphite/35 text-xs line-through">
+              {formatPrice(product.compare_at_price!, product.currency)}
+            </span>
           )}
         </div>
+
+        {swatches.length > 0 && (
+          <div className="flex items-center gap-1.5 mt-2.5">
+            {swatches.map((s) => (
+              <span
+                key={s.key}
+                title={s.label}
+                className="h-3.5 w-3.5 rounded-full border border-graphite/15"
+                style={{ backgroundColor: s.swatch }}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </Link>
-  )
+  );
 }

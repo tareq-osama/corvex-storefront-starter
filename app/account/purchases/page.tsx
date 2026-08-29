@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { usePurchases } from "@/lib/hooks/use-account"
 import { toProxiedImageSrc } from "@/lib/image"
+import { getLocale } from "@/lib/locale"
 import type { Purchase } from "@/lib/types/account"
 import { Download, FileText, ChevronDown, ChevronUp, Lock } from "lucide-react"
 
@@ -44,15 +45,15 @@ function PurchaseRow({ purchase }: { purchase: Purchase }) {
             {purchase.product?.name ?? `Product #${purchase.product_id}`}
           </p>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Purchased{" "}
-            {new Date(purchase.purchased_at).toLocaleDateString(undefined, {
+            Purchased on{" "}
+            {new Date(purchase.purchased_at).toLocaleDateString(getLocale(), {
               year: "numeric",
               month: "short",
               day: "numeric",
             })}
             {purchase.files.length > 0 && (
-              <span className="ml-2 text-green-600 dark:text-green-400">
-                · {purchase.files.length} file{purchase.files.length !== 1 ? "s" : ""}
+              <span className="mr-2 text-green-600 dark:text-green-400">
+                · {purchase.files.length} {purchase.files.length !== 1 ? "files" : "file"}
               </span>
             )}
           </p>
@@ -83,9 +84,9 @@ function PurchaseRow({ purchase }: { purchase: Purchase }) {
               <Download className="h-3.5 w-3.5" />
               {purchase.files.length} files
               {expanded ? (
-                <ChevronUp className="h-3 w-3 ml-0.5" />
+                <ChevronUp className="h-3 w-3 mr-0.5" />
               ) : (
-                <ChevronDown className="h-3 w-3 ml-0.5" />
+                <ChevronDown className="h-3 w-3 mr-0.5" />
               )}
             </Button>
           ) : (
@@ -145,14 +146,14 @@ export default function PurchasesPage() {
 
   return (
     <div>
-      <h1 className="text-xl font-semibold mb-6">Purchases & Downloads</h1>
+      <h1 className="text-xl font-semibold mb-6">Purchases &amp; Downloads</h1>
 
       {purchases.length === 0 ? (
         <div className="text-center py-16 text-sm text-muted-foreground border border-dashed border-border rounded-xl space-y-3">
           <Download className="h-10 w-10 mx-auto text-muted-foreground/20" />
           <p>No digital purchases yet.</p>
           <Button variant="outline" size="sm" asChild>
-            <Link href="/products">Browse products</Link>
+            <Link href="/products">Browse Products</Link>
           </Button>
         </div>
       ) : (
